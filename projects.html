@@ -501,6 +501,71 @@
       margin-bottom: 0.4rem;
     }
 
+   
+    .project-qr {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .project-qr[hidden] {
+      display: none;
+    }
+
+    .project-qr-link {
+      flex-shrink: 0;
+      display: block;
+      line-height: 0;
+      padding: 10px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 2px solid var(--cyan);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .project-qr-link:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 24px rgba(79, 142, 247, .35);
+    }
+
+    .project-qr-link img {
+      width: 130px;
+      height: 130px;
+      display: block;
+    }
+
+    .project-qr-text {
+      min-width: 0;
+    }
+
+    .project-qr-title {
+      font-family: var(--font-mono);
+      font-size: .78rem;
+      color: var(--cyan);
+      letter-spacing: .08em;
+      margin-bottom: .35rem;
+    }
+
+    .project-qr-url {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--muted);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .project-qr {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
     body.modal-locked {
       overflow: hidden;
     }
@@ -639,6 +704,16 @@
         <p class="project-detail-badge" id="projectModalBadge"></p>
         <div class="project-detail-tech" id="projectModalTech"></div>
         <div class="project-detail-links" id="projectModalLinks"></div>
+        <div class="project-qr" id="projectModalQr" hidden>
+          <a class="project-qr-link" id="projectModalQrLink" href="#" target="_blank" rel="noopener"
+            aria-label="Open live site">
+            <img id="projectModalQrImg" src="" alt="QR code linking to the live site" width="130" height="130" />
+          </a>
+          <div class="project-qr-text">
+            <p class="project-qr-title">Scan to open the live site</p>
+            <p class="project-qr-url" id="projectModalQrUrl"></p>
+          </div>
+        </div>
         <div class="project-modal-content" id="projectModalContent"></div>
       </div>
     </div>
@@ -1163,6 +1238,41 @@
     const projectModalTech = document.getElementById('projectModalTech');
     const projectModalLinks = document.getElementById('projectModalLinks');
     const projectModalContent = document.getElementById('projectModalContent');
+    const projectModalQr = document.getElementById('projectModalQr');
+    const projectModalQrLink = document.getElementById('projectModalQrLink');
+    const projectModalQrImg = document.getElementById('projectModalQrImg');
+    const projectModalQrUrl = document.getElementById('projectModalQrUrl');
+
+    // QR colors: portfolio blue (#1a56db) on white keeps strong contrast so phone cameras scan reliably
+    const QR_FG = '1a56db';
+    const QR_BG = 'ffffff';
+
+    function buildQrUrl(target) {
+      return 'https://api.qrserver.com/v1/create-qr-code/'
+        + '?size=300x300&format=svg&qzone=2&ecc=M'
+        + '&color=' + QR_FG
+        + '&bgcolor=' + QR_BG
+        + '&data=' + encodeURIComponent(target);
+    }
+
+    function updateProjectQr(card) {
+      // Only projects with a live GitHub Pages link get a QR code
+      // (match the hostname, since some repo links like github.com/.../x.github.io also contain "github.io")
+      const liveLink = Array.from(card.querySelectorAll('.project-detail-link[href]')).find(a => {
+        try { return new URL(a.href).hostname.endsWith('.github.io'); }
+        catch { return false; }
+      });
+      if (!liveLink) {
+        projectModalQr.hidden = true;
+        projectModalQrImg.removeAttribute('src');
+        return;
+      }
+      const liveUrl = liveLink.href;
+      projectModalQrImg.src = buildQrUrl(liveUrl);
+      projectModalQrLink.href = liveUrl;
+      projectModalQrUrl.textContent = liveUrl.replace(/^https?:\/\//, '');
+      projectModalQr.hidden = false;
+    }
 
     projectCards.forEach(card => {
       card.addEventListener('click', () => openProjectModal(card));
@@ -1194,6 +1304,7 @@
       projectModalTech.innerHTML = tech;
       projectModalLinks.innerHTML = links;
       projectModalContent.innerHTML = tpl ? tpl.innerHTML : '';
+      updateProjectQr(card);
 
       projectModal.classList.add('open');
       document.body.classList.add('modal-locked');
