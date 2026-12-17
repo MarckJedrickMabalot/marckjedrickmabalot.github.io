@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Portfolio of Marck Jedrick S. Mabalot — BSIT student, developer, and leader specializing in software development, cybersecurity, and AI."/>
   <title>Marck Jedrick S. Mabalot — Portfolio</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
@@ -54,7 +55,7 @@
     :root.light-mode .lightbox { background: rgba(15, 23, 42, 0.92); }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
     body {
       background: var(--bg);
@@ -95,6 +96,11 @@
       transition: color .2s;
     }
     .nav-links a:hover { color: var(--cyan); }
+    .nav-links a.active { color: var(--cyan); position: relative; }
+    .nav-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -4px;
+      height: 2px; background: var(--cyan); border-radius: 2px;
+    }
     .nav-toggle { display: none; background: none; border: none; color: var(--cyan); font-size: 1.4rem; cursor: pointer; }
     .theme-toggle {
       background: transparent; border: 1px solid var(--border);
@@ -102,7 +108,7 @@
       cursor: pointer; transition: background 0.3s, transform 0.2s;
       font-size: 1rem;
     }
-    .theme-toggle:hover { background: rgba(0,255,231,.08); transform: translateY(-2px); }
+    .theme-toggle:hover { background: rgba(79,142,247,.1); transform: translateY(-2px); }
     .nav-right { display: flex; align-items: center; gap: 1rem; }
 
     @media (max-width: 768px) {
@@ -470,6 +476,24 @@
       filter: brightness(1.05) contrast(1.05) saturate(1.1);
     }
 
+    /* ── BACK TO TOP ── */
+    .back-to-top {
+      position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 900;
+      width: 44px; height: 44px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(10,22,40,.85);
+      color: var(--cyan); display: grid; place-items: center;
+      cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s, transform .25s, background .2s, border-color .2s;
+      backdrop-filter: blur(8px);
+    }
+    .back-to-top:hover { background: rgba(79,142,247,.12); border-color: var(--cyan); transform: translateY(-2px); }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    :root.light-mode .back-to-top { background: rgba(255,255,255,.9); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
     @media (max-width: 768px) {
       .hero-inner { flex-direction: column-reverse; align-items: flex-start; gap: 2rem; }
       .hero-photo-orbit { width: 160px; height: 160px; }
@@ -543,6 +567,12 @@
       font-family: var(--font-mono); color: var(--cyan);
       font-size: .75rem; letter-spacing: .25em;
       text-transform: uppercase; margin-bottom: .5rem;
+      display: inline-flex; align-items: center; gap: .8rem;
+    }
+    .section-label::after {
+      content: ''; display: inline-block; height: 1px; width: 48px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      opacity: .7;
     }
     .section-title {
       font-size: clamp(1.6rem, 4vw, 2.4rem);
@@ -622,14 +652,6 @@
     .info-card .info-item.is-link::after { content: '\2197'; margin-left: auto; color: var(--muted); font-size: .85rem; transition: color .2s, transform .2s; }
     .info-card .info-item.is-link:hover { background: rgba(79,142,247,.08); transform: translateX(3px); }
     .info-card .info-item.is-link:hover::after { color: var(--cyan); transform: translate(2px,-2px); }
-    .info-cta {
-      margin-top: 1.3rem; display: flex; align-items: center; justify-content: center; gap: .55rem;
-      font-family: var(--font-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--cyan); text-decoration: none; padding: .8rem 1rem; border-radius: 6px;
-      border: 1px solid rgba(79,142,247,.35); background: rgba(79,142,247,.07);
-      transition: background .2s, transform .2s, box-shadow .2s;
-    }
-    .info-cta:hover { background: rgba(79,142,247,.16); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(79,142,247,.15); }
     @media (max-width: 480px) { .about-focus { grid-template-columns: 1fr; } .stat-num { font-size: 1.55rem; } }
 
     /* ── SKILLS ── */
@@ -671,7 +693,8 @@
       transition: transform .25s, box-shadow .25s;
       display: flex; gap: 1.5rem; align-items: flex-start;
     }
-    .exp-card:hover { transform: translateX(6px); box-shadow: -4px 0 24px rgba(0,255,231,.12); }
+    .exp-card:hover { transform: translateX(6px); box-shadow: -4px 0 24px rgba(79,142,247,.18); }
+    :root.light-mode .exp-card:hover { box-shadow: -4px 0 24px rgba(26,86,219,.12); }
     .exp-logo {
       width: 52px; height: 52px; border-radius: 8px;
       object-fit: contain; background: var(--surface);
@@ -752,7 +775,7 @@
       padding: .65rem 1.4rem; text-decoration: none;
       transition: background .2s, border-color .2s, transform .2s;
     }
-    .projects-viewall a:hover { background: rgba(0,255,231,.08); border-color: var(--cyan); transform: translateY(-2px); }
+    .projects-viewall a:hover { background: rgba(79,142,247,.1); border-color: var(--cyan); transform: translateY(-2px); }
     .proj-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -760,7 +783,7 @@
       transition: transform .3s, box-shadow .3s;
       display: flex; flex-direction: column;
     }
-    .proj-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,255,231,.1); }
+    .proj-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(79,142,247,.14); }
     .proj-img {
       width: 100%; height: 180px; object-fit: cover;
       filter: brightness(.8) saturate(.8);
@@ -789,7 +812,7 @@
       padding: .35rem .8rem; border-radius: 4px;
       text-decoration: none; transition: background .2s, border-color .2s;
     }
-    .proj-link:hover { background: rgba(0,255,231,.08); border-color: var(--cyan); color: var(--cyan); }
+    .proj-link:hover { background: rgba(79,142,247,.1); border-color: var(--cyan); color: var(--cyan); }
     .proj-link.disabled { opacity: .4; pointer-events: none; cursor: default; }
 
     /* ── COMPETITIONS ── */
@@ -804,7 +827,7 @@
       display: flex; flex-direction: column;
       cursor: pointer;
     }
-    .comp-item:hover { border-color: var(--cyan); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,255,231,.1); }
+    .comp-item:hover { border-color: var(--cyan); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(79,142,247,.14); }
     .comp-thumb {
       width: 100%; height: 180px;
       object-fit: cover; object-position: center;
@@ -834,7 +857,7 @@
     .lightbox img {
       max-width: 90vw; max-height: 85vh;
       border-radius: 8px; border: 1px solid var(--border);
-      box-shadow: 0 0 60px rgba(0,255,231,.15);
+      box-shadow: 0 0 60px rgba(79,142,247,.2);
     }
     .lightbox-close {
       position: absolute; top: 1.2rem; right: 1.5rem;
@@ -872,13 +895,13 @@
 <!-- ── NAVBAR ── -->
 <nav>
   <a href="index.html" class="nav-brand">
-    <img src="Assets/Images/Logo.png" alt="Logo" class="nav-brand-logo"/>
+    <img src="Assets/Images/Logo.png" alt="Marck Jedrick Mabalot logo" class="nav-brand-logo"/>
   </a>
   <div class="nav-right">
-    <button class="theme-toggle" id="themeToggle"><i class="bi bi-moon"></i></button>
-    <button class="nav-toggle" id="navToggle"><i class="bi bi-list"></i></button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-moon"></i></button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-controls="navLinks" aria-expanded="false"><i class="bi bi-list"></i></button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="education.html">Education</a></li>
       <li><a href="experiences.html">Experiences</a></li>
@@ -966,7 +989,7 @@
 
           <!-- Actual photo -->
           <div class="hero-photo-wrap" id="heroPhotoWrap">
-            <img src="Assets/Images/Profile_Picture.jpg" alt="Marck Jedrick S. Mabalot" class="hero-photo"/>
+            <img src="Assets/Images/Profile_Picture.jpg" alt="Marck Jedrick S. Mabalot" class="hero-photo" decoding="async"/>
           </div>
         </div>
       </div>
@@ -1011,6 +1034,8 @@
           <div class="info-item is-link"><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/marck-jedrick-mabalot-145821403/" target="_blank" rel="noopener">linkedin.com/in/marck-jedrick-mabalot</a></div>
           <div class="info-item is-link"><i class="bi bi-facebook"></i><a href="https://www.facebook.com/MarckJedSM" target="_blank" rel="noopener">facebook.com/MarckJedSM</a></div>
           <div class="info-item is-link"><i class="bi bi-instagram"></i><a href="https://www.instagram.com/attex.h/" target="_blank" rel="noopener">instagram.com/attex.h</a></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1068,13 +1093,13 @@
     <h2 class="section-title reveal">Work &amp; Leadership</h2>
 
     <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-vp.jpg'); --exp-pos:center 55%;">
-      <img src="Assets/Images/comsocLogo.jpg" alt="Computer Society Logo" class="exp-logo"/>
+      <img src="Assets/Images/comsocLogo.jpg" alt="Computer Society Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">Vice President for External Affairs</p>
         <p class="exp-org">Computer Society – PUP Sto. Tomas Campus &nbsp;|&nbsp; 2026 – 2027 | <a href="https://www.facebook.com/PUPSTCCS" target="_blank" style="color:var(--cyan)">FB Page</a></p>
         <div class="exp-desc">
           <ul>
-            <li>Secured sponsorships to fund the society’s major events and competitions..</li>
+            <li>Secured sponsorships to fund the society’s major events and competitions.</li>
             <li>Directed end-to-end event planning, logistics, and on-site execution.</li>
             <li>Mentored committee heads to build the organization's leadership pipeline.</li>
             <li>Built partnerships with student organizations, industry contacts, and external stakeholders.</li>
@@ -1092,7 +1117,7 @@
     </div>
 
     <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-erc.jpg'); --exp-pos:center 40%;">
-      <img src="Assets/Images/ERC.png" alt="ERC Logo" class="exp-logo"/>
+      <img src="Assets/Images/ERC.png" alt="ERC Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">Head of Educational &amp; Research Committee</p>
         <p class="exp-org">Computer Society – PUP Sto. Tomas Campus &nbsp;|&nbsp; 2025 – 2026 | <a href="https://www.facebook.com/PUPSTCCS" target="_blank" style="color:var(--cyan)">FB Page</a></p>
@@ -1115,7 +1140,7 @@
     </div>
 
     <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-liq.jpg'); --exp-pos:center 25%;">
-      <img src="Assets/Images/LIQ.jpg" alt="LIQ Logo" class="exp-logo"/>
+      <img src="Assets/Images/LIQ.jpg" alt="LIQ Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">Co-Founder / Project Manager</p>
         <p class="exp-org">LIQ Solutions (Startup) &nbsp;&bull;&nbsp; <a href="https://www.facebook.com/profile.php?id=61573990467672" target="_blank" style="color:var(--cyan)">FB Page</a></p>
@@ -1139,7 +1164,7 @@
     </div>
 
     <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-mant.jpg'); --exp-pos:center 35%;">
-      <img src="Assets/Images/MgaApoNiTomasLogo.jpg" alt="Mga Apo ni Tomas Logo" class="exp-logo"/>
+      <img src="Assets/Images/MgaApoNiTomasLogo.jpg" alt="Mga Apo ni Tomas Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">President</p>
         <p class="exp-org">Mga Apo ni Tomas Youth Organization &nbsp;|&nbsp; 2024 – Present &nbsp;&bull;&nbsp; <a href="https://www.facebook.com/profile.php?id=61573639553277" target="_blank" style="color:var(--cyan)">FB Page</a></p>
@@ -1175,7 +1200,7 @@
     <div class="projects-grid">
       
       <div class="proj-card reveal" data-category="webdev">
-  <img src="Assets/Images/Bento.png" alt="Bento" class="proj-img"/>
+  <img src="Assets/Images/Bento.png" alt="Bento" class="proj-img" loading="lazy" decoding="async"/>
   <div class="proj-body">
     <p class="proj-badge">Web Dev Activity</p>
     <h3 class="proj-title">Bento Layout</h3>
@@ -1184,10 +1209,10 @@
       <span>HTML/CSS</span><span>Bootstrap</span>
     </div>
     <div class="proj-footer">
-      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity1Bento" target="_blank" rel="noopener">
+      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity1Bento" target="_blank" rel="noopener" class="proj-link">
         <i class="bi bi-github"></i> Repo
       </a>
-      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity1Bento/bento.html" target="_blank" rel="noopener">
+      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity1Bento/bento.html" target="_blank" rel="noopener" class="proj-link">
         <i class="bi bi-box-arrow-up-right"></i> Live
       </a>
     </div>
@@ -1196,7 +1221,7 @@
 
 
       <div class="proj-card reveal" data-category="webdev">
-  <img src="Assets/Images/Json.png" alt="Json" class="proj-img"/>
+  <img src="Assets/Images/Json.png" alt="Json" class="proj-img" loading="lazy" decoding="async"/>
   <div class="proj-body">
     <p class="proj-badge">Web Dev Activity</p>
     <h3 class="proj-title">Json</h3>
@@ -1205,10 +1230,10 @@
       <span>HTML/CSS</span><span>JavaScript</span><span>JSON</span>
     </div>
     <div class="proj-footer">
-      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity2Json" target="_blank" rel="noopener">
+      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity2Json" target="_blank" rel="noopener" class="proj-link">
         <i class="bi bi-github"></i> Repo
       </a>
-      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity2Json/index.html" target="_blank" rel="noopener">
+      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity2Json/index.html" target="_blank" rel="noopener" class="proj-link">
         <i class="bi bi-box-arrow-up-right"></i> Live
       </a>
     </div>
@@ -1216,7 +1241,7 @@
 </div>
 
       <div class="proj-card reveal" data-category="webdev">
-  <img src="Assets/Images/API.png" alt="API" class="proj-img"/>
+  <img src="Assets/Images/API.png" alt="API" class="proj-img" loading="lazy" decoding="async"/>
   <div class="proj-body">
     <p class="proj-badge">Web Dev Activity</p>
     <h3 class="proj-title">API</h3>
@@ -1225,10 +1250,10 @@
       <span>HTML/CSS</span><span>JavaScript</span><span>REST API</span>
     </div>
     <div class="proj-footer">
-      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity3API" target="_blank" rel="noopener">
+      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity3API" target="_blank" rel="noopener" class="proj-link">
         <i class="bi bi-github"></i> Repo
       </a>
-      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity3API/index.html" target="_blank" rel="noopener">
+      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity3API/index.html" target="_blank" rel="noopener" class="proj-link">
         <i class="bi bi-box-arrow-up-right"></i> Live
       </a>
     </div>
@@ -1237,7 +1262,7 @@
 
       <!-- SagipQ -->
       <div class="proj-card reveal" data-category="competition">
-        <img src="Assets/Images/Sagipq.png" alt="SagipQ Hackathon" class="proj-img"/>
+        <img src="Assets/Images/Sagipq.png" alt="SagipQ Hackathon" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">🏆 3rd Runner Up – PUP Hackathon 2025</p>
           <h3 class="proj-title">SagipQ</h3>
@@ -1254,7 +1279,7 @@
 
       <!-- Fronesis -->
       <div class="proj-card reveal" data-category="competition">
-        <img src="Assets/Images/Fronesis.png" alt="Fronesis" class="proj-img"/>
+        <img src="Assets/Images/Fronesis.png" alt="Fronesis" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">AI Ready ASEAN Youth Challenge 2026</p>
           <h3 class="proj-title">Fronesis</h3>
@@ -1271,7 +1296,7 @@
 
 <!-- NexGrid -->
       <div class="proj-card reveal" data-category="competition">
-        <img src="Assets/Images/nexgrid.png" alt="NexGrid" class="proj-img"/>
+        <img src="Assets/Images/nexgrid.png" alt="NexGrid" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">🏆 4th Runner Up – PUP Hackathon 2026</p>
           <h3 class="proj-title">NexGrid</h3>
@@ -1289,7 +1314,7 @@
 
       <!-- Cathedread -->
       <div class="proj-card reveal" data-category="coursework">
-        <img src="Assets/Images/Cathedread.png" alt="Cathedread Game" class="proj-img" style="object-position:center;"/>
+        <img src="Assets/Images/Cathedread.png" alt="Cathedread Game" class="proj-img" loading="lazy" decoding="async" style="object-position:center;"/>
         <div class="proj-body">
           <p class="proj-badge">Computer Programming 2 – 2025</p>
           <h3 class="proj-title">Cathedread</h3>
@@ -1305,7 +1330,7 @@
 
       <!-- Jed's Armory -->
       <div class="proj-card reveal" data-category="coursework">
-        <img src="Assets/Images/JedsArmory.png" alt="Jed's Armory" class="proj-img"/>
+        <img src="Assets/Images/JedsArmory.png" alt="Jed's Armory" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">Computer Programming 3 – Web Development</p>
           <h3 class="proj-title">Jed's Armory</h3>
@@ -1321,7 +1346,7 @@
 
       <!-- Attex Luxury Watches -->
       <div class="proj-card reveal" data-category="personal">
-        <img src="Assets/Images/AttexLuxuryWatches.png" alt="Attex Luxury Watches" class="proj-img"/>
+        <img src="Assets/Images/AttexLuxuryWatches.png" alt="Attex Luxury Watches" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">Hobby / For Fun</p>
           <h3 class="proj-title">Attex Luxury Watches</h3>
@@ -1337,7 +1362,7 @@
 
       <!-- The Archmage's Ledger -->
       <div class="proj-card reveal" data-category="personal">
-        <img src="Assets/Images/ArchmagesLedger.png" alt="The Archmage's Ledger" class="proj-img"/>
+        <img src="Assets/Images/ArchmagesLedger.png" alt="The Archmage's Ledger" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">Hobby / For Fun – OOP PHP</p>
           <h3 class="proj-title">The Archmage's Ledger</h3>
@@ -1353,7 +1378,7 @@
 
       <!-- Comsoc Night -->
       <div class="proj-card reveal" data-category="personal">
-        <img src="Assets/Images/GameForGF.jpg" alt="Comsoc Night" class="proj-img"/>
+        <img src="Assets/Images/GameForGF.jpg" alt="Comsoc Night" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">❤️ Gift for my Girlfriend</p>
           <h3 class="proj-title">Comsoc Night</h3>
@@ -1369,7 +1394,7 @@
 
       <!-- Cybersphere -->
       <div class="proj-card reveal" data-category="coursework">
-        <img src="Assets/Images/cybersphere.png" alt="Cybersphere" class="proj-img"/>
+        <img src="Assets/Images/cybersphere.png" alt="Cybersphere" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">Final Project – OOP, Integrated Programming &amp; Info Management</p>
           <h3 class="proj-title">Cybersphere</h3>
@@ -1400,72 +1425,72 @@
     <h2 class="section-title reveal">Achievements &amp; Competitions</h2>
     <div class="comp-list">
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg')">
-        <img src="Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg" alt="Uthack" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg', this);}">
+        <img src="Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg" alt="Uthack" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">🎖️</span><span class="comp-name">PUP Hackathon Uthack ang Puhunan 2026</span></p>
           <p class="comp-result">4th Runner Up &bull; 2026</p>
         </div>
       </div>
       
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg')">
-        <img src="Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg" alt="Uthack" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg', this);}">
+        <img src="Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg" alt="Uthack" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">🥉</span><span class="comp-name">PUP Hackathon Uthack ang Puhunan</span></p>
           <p class="comp-result">3rd Runner Up &bull; 2025</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg')">
-        <img src="Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg" alt="Trend Micro CTF" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this);}">
+        <img src="Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg" alt="Trend Micro CTF" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">🚩</span><span class="comp-name">Trend Micro University Capture the Flag</span></p>
           <p class="comp-result">84th Place – Preliminary Competitor &bull; 2025</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/UACDebateCategory.jpg')">
-        <img src="Assets/Images/UACDebateCategory.jpg" alt="Debate Competition" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/UACDebateCategory.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/UACDebateCategory.jpg', this);}">
+        <img src="Assets/Images/UACDebateCategory.jpg" alt="Debate Competition" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">🥈</span><span class="comp-name">University Academic Competition – Debate Category</span></p>
           <p class="comp-result">2nd Place Overall &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/AIReadyASEANYouthChallenge.png')">
-        <img src="Assets/Images/AIReadyASEANYouthChallenge.png" alt="AI Ready ASEAN" class="comp-thumb" style="object-fit:contain;background:#fff;padding:12px;"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/AIReadyASEANYouthChallenge.png', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/AIReadyASEANYouthChallenge.png', this);}">
+        <img src="Assets/Images/AIReadyASEANYouthChallenge.png" alt="AI Ready ASEAN" class="comp-thumb" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:12px;"/>
         <div class="comp-body">
           <p><span class="comp-icon">🌏</span><span class="comp-name">AI Ready ASEAN Youth Challenge</span></p>
           <p class="comp-result">Participant &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg')">
-        <img src="Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg" alt="BITS x DOST" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg', this);}">
+        <img src="Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg" alt="BITS x DOST" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">🎤</span><span class="comp-name">BITS x DOST Student Pitching Competition</span></p>
           <p class="comp-result">Participant &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/MCGIBiblePreaching.jpg')">
-        <img src="Assets/Images/MCGIBiblePreaching.jpg" alt="MCGI Bible Preaching" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/MCGIBiblePreaching.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/MCGIBiblePreaching.jpg', this);}">
+        <img src="Assets/Images/MCGIBiblePreaching.jpg" alt="MCGI Bible Preaching" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">✝️</span><span class="comp-name">MCGI Bible Preaching Competition</span></p>
           <p class="comp-result">2nd Place &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/BestCounterSept.jpg')">
-        <img src="Assets/Images/BestCounterSept.jpg" alt="Best Counter September" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/BestCounterSept.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/BestCounterSept.jpg', this);}">
+        <img src="Assets/Images/BestCounterSept.jpg" alt="Best Counter September" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">🏆</span><span class="comp-name">Best Counter September 17, 2024</span></p>
           <p class="comp-result">Jolibee Crew Award &bull; 2024</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" onclick="openLightbox('Assets/Images/BestCounterJan.jpg')">
-        <img src="Assets/Images/BestCounterJan.jpg" alt="Best Counter January" class="comp-thumb"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/BestCounterJan.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/BestCounterJan.jpg', this);}">
+        <img src="Assets/Images/BestCounterJan.jpg" alt="Best Counter January" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <p><span class="comp-icon">🏆</span><span class="comp-name">Best Counter January 8, 2025</span></p>
           <p class="comp-result">Jolibee Crew Award &bull; 2025</p>
@@ -1477,16 +1502,18 @@
 </section>
 
 <!-- ── LIGHTBOX ── -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Close image preview" onclick="closeLightbox()">&times;</button>
   <img id="lightbox-img" src="" alt=""/>
 </div>
 
 <!-- ── FOOTER ── -->
 <footer>
   <p>Designed &amp; Built by <a href="#hero">Marck Jedrick S. Mabalot</a></p>
-  <p style="margin-top:.4rem;">mabalotmarckjedrick@gmail.com</p>
+  <p style="margin-top:.4rem;"><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></p>
 </footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
@@ -1506,17 +1533,24 @@
   });
 
   function updateThemeIcon() {
-    themeToggle.innerHTML = document.documentElement.classList.contains('light-mode')
-      ? '<i class="bi bi-sun"></i>'
-      : '<i class="bi bi-moon"></i>';
+    const isLight = document.documentElement.classList.contains('light-mode');
+    themeToggle.innerHTML = isLight ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('aria-pressed', String(isLight));
   }
 
   // Navbar Toggle
-  document.getElementById('navToggle').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
   });
   document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   // Intersection Observer for reveals
@@ -1547,13 +1581,17 @@
   });
 
   // Lightbox functions
-  function openLightbox(src) {
+  let lastLightboxTrigger = null;
+  function openLightbox(src, triggerEl) {
     const lightboxImg = document.getElementById('lightbox-img');
     const lightbox = document.getElementById('lightbox');
     if (lightboxImg && lightbox) {
+      lastLightboxTrigger = triggerEl || document.activeElement;
       lightboxImg.src = src;
+      lightboxImg.alt = triggerEl ? (triggerEl.querySelector('img')?.alt || 'Preview image') : 'Preview image';
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
+      lightbox.querySelector('.lightbox-close').focus();
     }
   }
   function closeLightbox() {
@@ -1561,8 +1599,14 @@
     if (lightbox) {
       lightbox.classList.remove('open');
       document.body.style.overflow = '';
+      if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+        lastLightboxTrigger.focus();
+      }
     }
   }
+  document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
   // Hero Particles
@@ -1636,6 +1680,7 @@
 
   // Click spark effect
   document.getElementById('hero').addEventListener('click', (e) => {
+    if (e.target.closest('a, button')) return;
     const colors = ['#4F8EF7', '#34d399', '#a78bfa'];
     for (let i = 0; i < 8; i++) {
       const spark = document.createElement('div');
@@ -1651,6 +1696,13 @@
       setTimeout(() => spark.remove(), 600);
     }
   });
+
+  // Back to top
+  const backToTop = document.getElementById('backToTop');
+  const toggleBackToTop = () => backToTop.classList.toggle('show', window.scrollY > 500);
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 </script>
 <script>
 /* About stats: count real items on the page, animate when scrolled into view */
