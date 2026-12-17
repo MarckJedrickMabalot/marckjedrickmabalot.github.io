@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Marck Jedrick S. Mabalot — Education</title>
+  <meta name="description" content="CV and academic roadmap of Marck Jedrick S. Mabalot — senior high school honors, BSIT studies, leadership, and recognitions." />
+  <title>Marck Jedrick S. Mabalot — CV</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
-  <link rel="icon" type="image/png" href="Assets/Images/Logo.png">
+  <link rel="icon" type="image/png" href="Assets/Images/brand/Logo.png">
   <style>
     :root {
       --bg: #040810;
@@ -18,6 +19,7 @@
       --text: #ccd9ec;
       --muted: #5b7899;
       --border: rgba(79,142,247,0.15);
+      --heading: #ffffff;
       --font-display: 'Syne', sans-serif;
       --font-mono: 'Share Tech Mono', monospace;
     }
@@ -30,12 +32,11 @@
       --text: #1e293b;
       --muted: #64748b;
       --border: rgba(26,86,219,0.12);
+      --heading: #1e293b;
     }
     :root.light-mode body::before { opacity: 0.15; }
-    :root.light-mode .education-card:hover { box-shadow: -4px 0 30px rgba(26,86,219,0.13); }
-    :root.light-mode .grade-tag { background: rgba(16,185,129,.08); border-color: rgba(16,185,129,.25); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       background: var(--bg);
       color: var(--text);
@@ -56,9 +57,7 @@
       padding: .9rem 1.5rem;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .light-mode nav {
-      background: rgba(248, 250, 252, 0.9);
-    }
+    .light-mode nav { background: rgba(248, 250, 252, 0.9); }
     .nav-brand { display: flex; align-items: center; text-decoration: none; }
     .nav-brand-logo {
       height: 36px; width: auto; border-radius: 4px;
@@ -72,7 +71,11 @@
       transition: color .2s;
     }
     .nav-links a:hover { color: var(--cyan); }
-    .nav-links a.active { color: var(--cyan); }
+    .nav-links a.active { color: var(--cyan); position: relative; }
+    .nav-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -4px;
+      height: 2px; background: var(--cyan); border-radius: 2px;
+    }
     .nav-toggle { display: none; background: none; border: none; color: var(--cyan); font-size: 1.4rem; cursor: pointer; }
     .theme-toggle {
       background: transparent; border: 1px solid var(--border);
@@ -83,9 +86,7 @@
     .theme-toggle:hover { background: rgba(79,142,247,.10); transform: translateY(-2px); }
     @media (max-width: 768px) {
       .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(4,8,16,.97); padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); gap: 1rem; }
-      .light-mode .nav-links {
-        background: rgba(248, 250, 252, 0.97);
-      }
+      .light-mode .nav-links { background: rgba(248, 250, 252, 0.97); }
       .nav-links.open { display: flex; }
       .nav-toggle { display: block; }
     }
@@ -96,68 +97,168 @@
       text-transform: uppercase; margin-bottom: .5rem;
     }
     .section-title {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 800; color: #fff; margin-bottom: 2.5rem;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+      color: var(--heading); line-height: 1.1; margin-bottom: .8rem;
     }
-    .light-mode .section-title {
-      color: #1e293b;
+    .cv-hero {
+      display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 2rem; align-items: end;
+      max-width: 1100px; margin: 0 auto 3rem;
+      padding-bottom: 1.8rem; border-bottom: 1px solid var(--border);
     }
-    .education-container {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 2rem;
+    .cv-lead {
+      color: var(--muted); font-size: .98rem; line-height: 1.8;
+      max-width: 720px; margin-top: .8rem;
     }
-    .education-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--cyan);
-      border-radius: 0 12px 12px 0;
-      padding: 2rem;
-      transition: transform .25s, box-shadow .25s;
+    .cv-lead strong { color: var(--text); font-weight: 600; }
+    .cv-facts { display: grid; gap: .7rem; }
+    .cv-fact {
+      display: flex; align-items: center; gap: .9rem;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: .85rem 1rem;
     }
-    .education-card:hover {
-      transform: translateX(6px);
-      box-shadow: -4px 0 30px rgba(79,142,247,.18);
+    .cv-fact i { color: var(--cyan); font-size: 1rem; }
+    .cv-fact-label {
+      font-family: var(--font-mono); font-size: .62rem;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
     }
-    .education-header {
-      display: flex; gap: 1.5rem; align-items: start; flex-wrap: wrap;
-      margin-bottom: 1.5rem;
+    .cv-fact-value { font-size: .88rem; font-weight: 700; color: var(--heading); line-height: 1.35; }
+    @media (max-width: 900px) {
+      .cv-hero { grid-template-columns: 1fr; align-items: start; }
     }
-    .education-img {
-      width: 120px; height: 120px; border-radius: 10px;
-      object-fit: contain; border: 1px solid var(--border);
-      cursor: pointer; transition: filter .3s;
-      background-color: var(--surface2);
-      padding: 10px;
+
+    /* ── ROADMAP ── */
+    .cv-roadmap {
+      position: relative; max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+      gap: 0 1rem;
     }
-    .education-img:hover { filter: brightness(1.1); }
-    .education-school {
-      font-size: 1.5rem; font-weight: 800; color: #fff;
+    .roadmap-rail {
+      position: absolute; top: 12px; bottom: 12px; left: 50%;
+      width: 2px; transform: translateX(-50%);
+      background: linear-gradient(to bottom,
+        transparent 0%, var(--border) 4%, var(--cyan) 15%,
+        var(--cyan) 85%, var(--border) 96%, transparent 100%);
+      opacity: .55;
     }
-    .light-mode .education-school {
-      color: #1e293b;
+    .roadmap-stop {
+      position: relative; grid-column: 1 / -1;
+      display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+      grid-template-columns: subgrid;
+      gap: 0 1rem;
+      margin-bottom: 2.2rem;
     }
-    .light-mode .lightbox {
-      background: rgba(15, 23, 42, 0.92);
+    .roadmap-stop:last-child { margin-bottom: 0; }
+    .roadmap-node {
+      grid-column: 2; justify-self: center;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--surface); border: 1px solid var(--cyan);
+      color: var(--cyan); font-family: var(--font-mono); font-size: .8rem;
+      box-shadow: 0 0 0 7px var(--bg), 0 0 26px rgba(79,142,247,.22);
+      z-index: 2;
     }
-    .education-degree {
+    .roadmap-card {
+      grid-row: 1;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .roadmap-stop:nth-of-type(odd) .roadmap-card { grid-column: 1; }
+    .roadmap-stop:nth-of-type(even) .roadmap-card { grid-column: 3; }
+    .roadmap-card:hover {
+      border-color: var(--cyan); transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(79,142,247,.16);
+    }
+    .roadmap-media {
+      position: relative; height: 250px; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface2), var(--surface));
+    }
+    .roadmap-image-btn {
+      display: block; width: 100%; height: 100%; padding: 0;
+      border: none; background: none; cursor: zoom-in;
+    }
+    .roadmap-image-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+    .roadmap-image {
+      width: 100%; height: 100%; object-fit: cover; object-position: center;
+      display: block; filter: brightness(.9) saturate(.9);
+      transition: filter .35s ease, transform .5s ease;
+    }
+    .roadmap-image-btn:hover .roadmap-image { filter: brightness(1.06) saturate(1.05); transform: scale(1.035); }
+    .roadmap-media.is-logo { background: linear-gradient(180deg, #ffffff 0%, #eaf1fb 100%); }
+    .roadmap-media.is-logo .roadmap-image { object-fit: contain; padding: 22px; }
+    .roadmap-media.is-logo .roadmap-image-btn:hover .roadmap-image { transform: scale(1.02); }
+    .image-hint {
+      position: absolute; right: .75rem; bottom: .75rem;
+      font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em;
+      text-transform: uppercase; color: #dceaff;
+      background: rgba(4,8,16,.72); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px; padding: .3rem .65rem;
+      backdrop-filter: blur(4px); pointer-events: none;
+    }
+    .roadmap-content { padding: 1.4rem 1.5rem 1.6rem; }
+    .roadmap-era {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: var(--font-mono); font-size: .68rem;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--cyan);
+      margin-bottom: .6rem;
+    }
+    .roadmap-era::before { content: ''; width: 20px; height: 1px; background: var(--cyan); }
+    .roadmap-school { font-size: 1.35rem; font-weight: 800; color: var(--heading); line-height: 1.25; }
+    .roadmap-degree {
       color: var(--cyan); font-family: var(--font-mono);
-      font-size: .9rem; margin: .3rem 0 .8rem;
+      font-size: .85rem; margin: .35rem 0 1.1rem;
     }
-    .education-details {
-      color: var(--text); line-height: 1.9;
+    .milestone {
+      padding-top: 1rem; border-top: 1px dashed var(--border);
     }
-    .education-details ul {
-      padding-left: 1.5rem; margin-top: .7rem;
-    }
-    .education-details li {
-      margin-bottom: .5rem;
+    .milestone + .milestone { margin-top: 1.1rem; }
+    .milestone-title {
+      font-family: var(--font-mono); font-size: .76rem;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--text); margin-bottom: .6rem;
     }
     .grade-tag {
-      display: inline-block; padding: .3rem .8rem; border-radius: 4px;
-      background: rgba(57,255,106,.08); border: 1px solid rgba(57,255,106,.2);
+      display: inline-block; padding: .28rem .7rem; border-radius: 999px;
+      background: rgba(52,211,153,.09); border: 1px solid rgba(52,211,153,.24);
       color: var(--green); font-family: var(--font-mono);
-      font-size: .75rem; margin-right: .5rem; margin-top: .5rem;
+      font-size: .68rem; margin: 0 .4rem .5rem 0;
     }
+    .education-details ul { padding-left: 1.25rem; margin-top: .4rem; }
+    .education-details li { margin-bottom: .45rem; line-height: 1.7; font-size: .9rem; }
+    .education-details li::marker { color: var(--cyan); }
+    .roadmap-next {
+      max-width: 1100px; margin: 3rem auto 0; padding-top: 1.6rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .roadmap-next p { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); }
+    .roadmap-next-links { display: flex; gap: .7rem; flex-wrap: wrap; }
+    .roadmap-next-links a {
+      font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em;
+      text-transform: uppercase; text-decoration: none; color: var(--cyan);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: .55rem 1rem; transition: background .2s, border-color .2s;
+    }
+    .roadmap-next-links a:hover { background: rgba(79,142,247,.1); border-color: var(--cyan); }
+    @media (max-width: 900px) {
+      .cv-roadmap { grid-template-columns: 40px minmax(0, 1fr); }
+      .roadmap-rail { left: 20px; opacity: .7; }
+      .roadmap-stop { grid-template-columns: 40px minmax(0, 1fr); }
+      .roadmap-node { grid-column: 1; width: 36px; height: 36px; font-size: .7rem; box-shadow: 0 0 0 5px var(--bg); }
+      .roadmap-stop:nth-of-type(odd) .roadmap-card,
+      .roadmap-stop:nth-of-type(even) .roadmap-card { grid-column: 2; }
+      .roadmap-card { grid-row: 1; }
+      .roadmap-media { height: 220px; }
+    }
+    @media (max-width: 520px) {
+      .roadmap-media { height: 200px; }
+      .roadmap-content { padding: 1.2rem; }
+      .roadmap-school { font-size: 1.15rem; }
+    }
+
+    /* ── LIGHTBOX, FOOTER, MISC ── */
     .lightbox {
       display: none; position: fixed; inset: 0; z-index: 2000;
       background: rgba(4,8,16,.95); backdrop-filter: blur(6px);
@@ -175,132 +276,184 @@
       font-size: 2rem; cursor: pointer; line-height: 1;
     }
     footer {
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 2.5rem 1.5rem; text-align: center;
     }
     footer p { color: var(--muted); font-family: var(--font-mono); font-size: .78rem; }
     footer a { color: var(--cyan); text-decoration: none; }
+    .back-to-top {
+      position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 900;
+      width: 44px; height: 44px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(10,22,40,.85);
+      color: var(--cyan); display: grid; place-items: center;
+      cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s, transform .25s, background .2s, border-color .2s;
+      backdrop-filter: blur(8px);
+    }
+    .back-to-top:hover { background: rgba(79,142,247,.12); border-color: var(--cyan); transform: translateY(-2px); }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    :root.light-mode .back-to-top { background: rgba(255,255,255,.9); }
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
     .reveal.visible { opacity: 1; transform: none; }
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
   </style>
 </head>
 <body>
 <nav>
   <a href="index.html" class="nav-brand">
-    <img src="Assets/Images/Logo.png" alt="Logo" class="nav-brand-logo"/>
+    <img src="Assets/Images/brand/Logo.png" alt="Logo" class="nav-brand-logo"/>
   </a>
   <div class="nav-right">
-    <button class="theme-toggle" id="themeToggle"><i class="bi bi-moon"></i></button>
-    <button class="nav-toggle" id="navToggle"><i class="bi bi-list"></i></button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-moon"></i></button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-controls="navLinks" aria-expanded="false"><i class="bi bi-list"></i></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="education.html" class="active">Education</a></li>
+      <li><a href="education.html" class="active" aria-current="page">CV</a></li>
       <li><a href="experiences.html">Experiences</a></li>
       <li><a href="achievements.html">Achievements</a></li>
     </ul>
   </div>
 </nav>
 
-<section id="education-page" style="padding-top: 8rem;">
+<section id="cv-page" style="padding-top: 8rem;">
   <div class="container">
-    <p class="section-label reveal">01 // Education</p>
-    <h2 class="section-title reveal">My Academic Journey</h2>
-    <div class="education-container">
-      
-      <!-- Senior High School -->
-      <div class="education-card reveal">
-        <div class="education-header">
-          <img src="Assets/Images/SHSGraduation.jpg" alt="SHS Graduation" class="education-img" onclick="openLightbox('Assets/Images/SHSGraduation.jpg')"/>
-          <div>
-            <h3 class="education-school">Tanauan City Academy</h3>
-            <p class="education-degree">Senior High School</p>
-          </div>
-        </div>
-        <div class="education-details">
-          <div>
-            <span class="grade-tag">Grade 11</span>
-            <span class="grade-tag">With Honors</span>
-            <span class="grade-tag">93 AVG</span>
-            <ul>
-              <li>Student Body Council ICT representative</li>
-            </ul>
-          </div>
-          <div style="margin-top: 1.2rem;">
-            <span class="grade-tag">Grade 12</span>
-            <span class="grade-tag">With High Honors</span>
-            <span class="grade-tag">95 AVG</span>
-            <span class="grade-tag">Class Rank 2</span>
-            <ul>
-              <li>Class President</li>
-              <li>Best in Work Immersion</li>
-              <li>Best Literature Trifecta</li>
-              <li>Best Position Paper</li>
-              <li>Exemplary Performance in Practical Research 2</li>
-              <li>Best in Attendance</li>
-            </ul>
-          </div>
-        </div>
+    <div class="cv-hero reveal">
+      <div>
+        <p class="section-label">CV // Academic Roadmap</p>
+        <h1 class="section-title">The road so far.</h1>
+        <p class="cv-lead">From a honors-track senior high student to a BSIT undergraduate active in leadership and research — here is the path that shaped how I learn, build, and lead. Follow it stop by stop.</p>
       </div>
-
-      <!-- College -->
-      <div class="education-card reveal">
-        <div class="education-header">
-          <img src="Assets/Images/PUPLogo.png" alt="PUP Logo" class="education-img" onclick="openLightbox('Assets/Images/PUPLogo.png')"/>
-          <div>
-            <h3 class="education-school">Polytechnic University of the Philippines</h3>
-            <p class="education-degree">Bachelor of Science in Information Technology</p>
-          </div>
-        </div>
-        <div class="education-details">
-          <div>
-            <span class="grade-tag">1st Year</span>
-            <span class="grade-tag">Top 8</span>
-            <span class="grade-tag">GWA 1.565</span>
-            <span class="grade-tag">Dean's Lister</span>
-            <ul>
-              <li>COMSOC Documentation and Report Committee - Outstanding Service Awardee 2025</li>
-              <li>Best Debater in Purposive Communications</li>
-            </ul>
-          </div>
-          <div style="margin-top: 1.2rem;">
-            <span class="grade-tag">2nd Year</span>
-            <span class="grade-tag">Deans Lister</span>
-            <span class="grade-tag">Top 11</span>
-            <span class="grade-tag">GWA 1.55</span>
-            <ul>
-              <li>Head of the Educational and Research Committee under Computer Society</li>
-            </ul>
-          </div>
-          <div style="margin-top: 1.2rem;">
-            <span class="grade-tag">3rd Year</span>
-            <ul>
-              <li>Vice President for External Affairs under Computer Society</li>
-              <li>Class Vice President</li>
-            </ul>
-          </div>
-        </div>
+      <div class="cv-facts" aria-label="CV at a glance">
+        <div class="cv-fact"><i class="bi bi-mortarboard" aria-hidden="true"></i><div><span class="cv-fact-label">Current degree</span><div class="cv-fact-value">BS in Information Technology</div></div></div>
+        <div class="cv-fact"><i class="bi bi-award" aria-hidden="true"></i><div><span class="cv-fact-label">High school standing</span><div class="cv-fact-value">With High Honors · Class Rank 2</div></div></div>
+        <div class="cv-fact"><i class="bi bi-people" aria-hidden="true"></i><div><span class="cv-fact-label">Leadership</span><div class="cv-fact-value">Class President · Committee Head · VP External</div></div></div>
       </div>
+    </div>
 
+    <div class="cv-roadmap">
+      <div class="roadmap-rail" aria-hidden="true"></div>
+
+      <article class="roadmap-stop reveal">
+        <div class="roadmap-node" aria-hidden="true">01</div>
+        <div class="roadmap-card">
+          <div class="roadmap-media">
+            <button class="roadmap-image-btn" type="button" aria-label="Enlarge SHS graduation photo" onclick="openLightbox('Assets/Images/education/SHSGraduation.jpg', this)">
+              <img src="Assets/Images/education/SHSGraduation.jpg" alt="Senior High School graduation" class="roadmap-image" loading="lazy" decoding="async"/>
+              <span class="image-hint"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> Click to enlarge</span>
+            </button>
+          </div>
+          <div class="roadmap-content">
+            <p class="roadmap-era">Stage 01 · Grades 11 &amp; 12</p>
+            <h2 class="roadmap-school">Tanauan City Academy</h2>
+            <p class="roadmap-degree">Senior High School</p>
+            <div class="education-details">
+              <div class="milestone">
+                <p class="milestone-title">Grade 11</p>
+                <span class="grade-tag">Grade 11</span>
+                <span class="grade-tag">With Honors</span>
+                <span class="grade-tag">93 AVG</span>
+                <ul>
+                  <li>Student Body Council ICT representative</li>
+                </ul>
+              </div>
+              <div class="milestone">
+                <p class="milestone-title">Grade 12</p>
+                <span class="grade-tag">Grade 12</span>
+                <span class="grade-tag">With High Honors</span>
+                <span class="grade-tag">95 AVG</span>
+                <span class="grade-tag">Class Rank 2</span>
+                <ul>
+                  <li>Class President</li>
+                  <li>Best in Work Immersion</li>
+                  <li>Best Literature Trifecta</li>
+                  <li>Best Position Paper</li>
+                  <li>Exemplary Performance in Practical Research 2</li>
+                  <li>Best in Attendance</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="roadmap-stop reveal">
+        <div class="roadmap-node" aria-hidden="true">02</div>
+        <div class="roadmap-card">
+          <div class="roadmap-media is-logo">
+            <button class="roadmap-image-btn" type="button" aria-label="Enlarge PUP logo" onclick="openLightbox('Assets/Images/brand/PUPLogo.png', this)">
+              <img src="Assets/Images/brand/PUPLogo.png" alt="Polytechnic University of the Philippines logo" class="roadmap-image" loading="lazy" decoding="async"/>
+              <span class="image-hint"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> Click to enlarge</span>
+            </button>
+          </div>
+          <div class="roadmap-content">
+            <p class="roadmap-era">Stage 02 · 1st – 3rd Year</p>
+            <h2 class="roadmap-school">Polytechnic University of the Philippines</h2>
+            <p class="roadmap-degree">Bachelor of Science in Information Technology</p>
+            <div class="education-details">
+              <div class="milestone">
+                <p class="milestone-title">1st Year</p>
+                <span class="grade-tag">1st Year</span>
+                <span class="grade-tag">Top 8</span>
+                <span class="grade-tag">GWA 1.565</span>
+                <span class="grade-tag">Dean's Lister</span>
+                <ul>
+                  <li>COMSOC Documentation and Report Committee — Outstanding Service Awardee 2025</li>
+                  <li>Best Debater in Purposive Communications</li>
+                </ul>
+              </div>
+              <div class="milestone">
+                <p class="milestone-title">2nd Year</p>
+                <span class="grade-tag">2nd Year</span>
+                <span class="grade-tag">Dean's Lister</span>
+                <span class="grade-tag">Top 11</span>
+                <span class="grade-tag">GWA 1.55</span>
+                <ul>
+                  <li>Head of the Educational and Research Committee under Computer Society</li>
+                </ul>
+              </div>
+              <div class="milestone">
+                <p class="milestone-title">3rd Year</p>
+                <span class="grade-tag">3rd Year</span>
+                <ul>
+                  <li>Vice President for External Affairs under Computer Society</li>
+                  <li>Class Vice President</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="roadmap-next reveal">
+      <p>Continue along the roadmap &rarr;</p>
+      <div class="roadmap-next-links">
+        <a href="experiences.html">Leadership &amp; Experience <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a href="projects.html">Projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
   <img id="lightbox-img" src="" alt=""/>
 </div>
 
 <footer>
-  <p>Designed & Built by <a href="index.html">Marck Jedrick S. Mabalot</a></p>
-  <p style="margin-top:.4rem;">mabalotmarckjedrick@gmail.com</p>
+  <p>Designed &amp; Built by <a href="index.html">Marck Jedrick S. Mabalot</a></p>
+  <p style="margin-top:.4rem;"><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></p>
 </footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
@@ -309,43 +462,67 @@
   const savedTheme = localStorage.getItem('portfolioTheme');
   if (savedTheme) {
     document.documentElement.classList.add(savedTheme);
-    updateThemeIcon();
   }
-
+  function updateThemeIcon() {
+    const isLight = document.documentElement.classList.contains('light-mode');
+    themeToggle.innerHTML = isLight ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('aria-pressed', String(isLight));
+  }
+  updateThemeIcon();
   themeToggle.addEventListener('click', () => {
     document.documentElement.classList.toggle('light-mode');
-    const isLight = document.documentElement.classList.contains('light-mode');
-    localStorage.setItem('portfolioTheme', isLight ? 'light-mode' : '');
+    localStorage.setItem('portfolioTheme', document.documentElement.classList.contains('light-mode') ? 'light-mode' : '');
     updateThemeIcon();
   });
 
-  function updateThemeIcon() {
-    themeToggle.innerHTML = document.documentElement.classList.contains('light-mode')
-      ? '<i class="bi bi-sun"></i>'
-      : '<i class="bi bi-moon"></i>';
-  }
-
   // Navbar Toggle
-  document.getElementById('navToggle').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
   });
   document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
   });
+
+  // Reveal on scroll
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
   }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  function openLightbox(src) {
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
+
+  // Lightbox with focus restore
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  let lightboxTrigger = null;
+  function openLightbox(src, trigger) {
+    lightboxTrigger = trigger || null;
+    lightboxImg.src = src;
+    lightboxImg.alt = trigger?.querySelector('img')?.alt || '';
+    lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
+    lightbox.querySelector('.lightbox-close').focus();
   }
   function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
+    lightbox.classList.remove('open');
     document.body.style.overflow = '';
+    lightboxTrigger?.focus();
   }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  lightbox.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+
+  // Back to top
+  const backToTop = document.getElementById('backToTop');
+  const toggleBackToTop = () => backToTop.classList.toggle('show', window.scrollY > 500);
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 </script>
 </body>
 </html>

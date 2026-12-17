@@ -4,12 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Project archive of Marck Jedrick S. Mabalot — web apps, hackathon builds, coursework, and personal projects." />
   <title>Marck Jedrick S. Mabalot — Projects</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <link rel="icon" type="image/png" href="Assets/Images/Logo.png">
+  <link rel="icon" type="image/png" href="Assets/Images/brand/Logo.png">
   <style>
     :root {
       --bg: #040810;
@@ -61,6 +62,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
@@ -139,6 +141,13 @@
 
     .nav-links a.active {
       color: var(--cyan);
+      position: relative;
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 2px; background: var(--cyan); border-radius: 2px;
     }
 
     .nav-toggle {
@@ -207,22 +216,143 @@
     }
 
     .section-title {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
       font-weight: 800;
       color: #fff;
-      margin-bottom: 2.5rem;
+      margin-bottom: .8rem;
+      line-height: 1.1;
     }
 
     .light-mode .section-title {
       color: #1e293b;
     }
 
+    .projects-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: end;
+      margin-bottom: 2rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .projects-lead {
+      color: var(--muted);
+      font-size: .98rem;
+      line-height: 1.8;
+      max-width: 720px;
+      margin-top: .8rem;
+    }
+    .projects-lead strong { color: var(--text); font-weight: 600; }
+    .projects-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .8rem;
+    }
+    .projects-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      min-width: 0;
+    }
+    .projects-stat-num {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: .35rem;
+    }
+    .light-mode .projects-stat-num { color: #1e293b; }
+    .projects-stat-label {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 900px) {
+      .projects-hero { grid-template-columns: 1fr; align-items: start; }
+    }
+    @media (max-width: 520px) {
+      .projects-stats { grid-template-columns: 1fr; }
+    }
+
     /* ---------- Filter bar ---------- */
+    .projects-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
     .project-filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: .6rem;
-      margin-bottom: 2.2rem;
+      margin: 0;
+    }
+    .projects-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .projects-search {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .6rem .85rem;
+      min-width: min(320px, 100%);
+      color: var(--muted);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .projects-search:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(79,142,247,.08);
+    }
+    .projects-search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: .76rem;
+      width: 100%;
+      min-width: 0;
+    }
+    .projects-search input::placeholder { color: var(--muted); }
+    .projects-count {
+      font-family: var(--font-mono);
+      font-size: .74rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .projects-count span { color: var(--cyan); }
+    .projects-empty {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 2rem 1.2rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: .84rem;
+      text-align: center;
+      background: rgba(10,22,40,.35);
+    }
+    .projects-empty.show { display: block; }
+    @media (max-width: 700px) {
+      .projects-toolbar-right { width: 100%; margin-left: 0; justify-content: space-between; }
+      .projects-search { flex: 1; min-width: 0; }
     }
 
     .project-filter-btn {
@@ -388,6 +518,73 @@
 
     .project-detail-card:hover .project-card-expand {
       color: var(--cyan);
+    }
+
+    .project-detail-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(180deg, rgba(79,142,247,.08), transparent 28%), var(--surface);
+    }
+    .project-detail-card.featured .project-detail-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 1.4rem;
+      align-items: stretch;
+      padding: 1.25rem;
+    }
+    .project-detail-card.featured .project-detail-img {
+      height: 100%;
+      min-height: 300px;
+    }
+    .project-detail-card.featured .project-detail-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: .25rem 0;
+    }
+    .project-detail-card.featured .project-detail-meta h2 {
+      font-size: 1.85rem;
+      margin-bottom: .55rem;
+    }
+    .project-detail-card.featured .project-detail-badge { margin-bottom: 1rem; }
+    .project-card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: .75rem;
+    }
+    .project-card-kicker::before {
+      content: '';
+      width: 18px;
+      height: 1px;
+      background: var(--cyan);
+      opacity: .8;
+    }
+    .project-card-summary {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.75;
+      margin: .2rem 0 1rem;
+      max-width: 60ch;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .project-detail-card:not(.featured) .project-card-summary {
+      -webkit-line-clamp: 2;
+      font-size: .84rem;
+      margin-bottom: .9rem;
+    }
+    @media (max-width: 980px) {
+      .project-detail-card.featured { grid-column: span 1; }
+      .project-detail-card.featured .project-detail-header { grid-template-columns: 1fr; }
+      .project-detail-card.featured .project-detail-img { min-height: 220px; }
+      .project-detail-card.featured .project-detail-meta h2 { font-size: 1.4rem; }
     }
 
     /* ---------- Detail modal (full content, opened on click) ---------- */
@@ -588,6 +785,23 @@
       text-decoration: none;
     }
 
+    .back-to-top {
+      position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 900;
+      width: 44px; height: 44px; border-radius: 8px;
+      border: 1px solid var(--border); background: rgba(10,22,40,.85);
+      color: var(--cyan); display: grid; place-items: center;
+      cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity .25s, transform .25s, background .2s, border-color .2s;
+      backdrop-filter: blur(8px);
+    }
+    .back-to-top:hover { background: rgba(79,142,247,.12); border-color: var(--cyan); transform: translateY(-2px); }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    :root.light-mode .back-to-top { background: rgba(255,255,255,.9); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -673,15 +887,15 @@
 <body>
   <nav>
     <a href="index.html" class="nav-brand">
-      <img src="Assets/Images/Logo.png" alt="Logo" class="nav-brand-logo" />
+      <img src="Assets/Images/brand/Logo.png" alt="Logo" class="nav-brand-logo" />
     </a>
     <div class="nav-right">
-      <button class="theme-toggle" id="themeToggle"><i class="bi bi-moon"></i></button>
-      <button class="nav-toggle" id="navToggle"><i class="bi bi-list"></i></button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-moon"></i></button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-controls="navLinks" aria-expanded="false"><i class="bi bi-list"></i></button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html" class="active">Projects</a></li>
-        <li><a href="education.html">Education</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="education.html">CV</a></li>
         <li><a href="experiences.html">Experiences</a></li>
         <li><a href="achievements.html">Achievements</a></li>
       </ul>
@@ -720,23 +934,44 @@
   </div>
   <section id="projects-page" style="padding-top: 8rem;">
     <div class="container">
-      <p class="section-label reveal">01 // Projects</p>
-      <h2 class="section-title reveal">Everything I've Built</h2>
-      <div class="project-filter-bar reveal">
-        <button class="project-filter-btn active" data-filter="all">All</button>
-        <button class="project-filter-btn" data-filter="webdev">Web Dev</button>
-        <button class="project-filter-btn" data-filter="competition">Competitions</button>
-        <button class="project-filter-btn" data-filter="coursework">Coursework</button>
-        <button class="project-filter-btn" data-filter="personal">Personal</button>
+      <div class="projects-hero reveal">
+        <div>
+          <p class="section-label">Project Archive</p>
+          <h2 class="section-title">Builds, experiments,<br/>and case studies.</h2>
+          <p class="projects-lead">A closer look at what I’ve built beyond the homepage highlights — from <strong>hackathon prototypes</strong> and <strong>coursework systems</strong> to personal experiments and a capstone in progress. Open any project for the full story, stack, and links.</p>
+        </div>
+        <div class="projects-stats" aria-label="Project overview">
+          <div class="projects-stat"><span class="projects-stat-num" id="statTotal">0</span><span class="projects-stat-label">Total projects</span></div>
+          <div class="projects-stat"><span class="projects-stat-num" id="statLive">0</span><span class="projects-stat-label">Live demos</span></div>
+          <div class="projects-stat"><span class="projects-stat-num" id="statAwards">0</span><span class="projects-stat-label">Award-winning</span></div>
+        </div>
       </div>
-      <div class="project-detail-container">
+
+      <div class="projects-toolbar reveal">
+        <div class="project-filter-bar" aria-label="Filter projects">
+          <button class="project-filter-btn active" data-filter="all">All</button>
+          <button class="project-filter-btn" data-filter="webdev">Web Dev</button>
+          <button class="project-filter-btn" data-filter="competition">Competitions</button>
+          <button class="project-filter-btn" data-filter="coursework">Coursework</button>
+          <button class="project-filter-btn" data-filter="personal">Personal</button>
+        </div>
+        <div class="projects-toolbar-right">
+          <label class="projects-search" for="projectSearch">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input id="projectSearch" type="search" placeholder="Search projects or tech..." autocomplete="off" />
+          </label>
+          <p class="projects-count"><span id="projectsCount">0</span> / <span id="projectsTotal">0</span> projects</p>
+        </div>
+      </div>
+      <div class="project-detail-container" id="projectsGrid">
         <div class="project-detail-card reveal" data-category="webdev">
           <div class="project-detail-header">
-            <img src="Assets/Images/Bento.png" alt="Bento" class="project-detail-img" />
+            <img src="Assets/Images/projects/Bento.png" alt="Bento" class="project-detail-img" />
             <div class="project-detail-meta">
               <h2>Bento</h2>
               <p class="project-detail-badge">Web Dev – Assignment</p>
               <div class="project-detail-tech"><span>HTML</span><span>CSS</span></div>
+              <p class="project-card-summary">A Terraria-themed bento gallery built for a web development assignment, using HTML, CSS, and Bootstrap.</p>
               <div class="project-detail-links">
                 <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity1Bento" target="_blank"
                   class="project-detail-link"><i class="bi bi-github"></i> Repo</a>
@@ -755,11 +990,12 @@
 
         <div class="project-detail-card reveal" data-category="webdev">
           <div class="project-detail-header">
-            <img src="Assets/Images/Json.png" alt="Json" class="project-detail-img" />
+            <img src="Assets/Images/projects/Json.png" alt="Json" class="project-detail-img" />
             <div class="project-detail-meta">
               <h2>Json</h2>
               <p class="project-detail-badge">Web Dev – Assignment</p>
               <div class="project-detail-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>JSON</span></div>
+              <p class="project-card-summary">A boss-progression guide powered by JSON data, taking players from King Slime to Moon Lord.</p>
               <div class="project-detail-links">
                 <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity2Json" target="_blank"
                   class="project-detail-link"><i class="bi bi-github"></i> Repo</a>
@@ -778,11 +1014,12 @@
 
         <div class="project-detail-card reveal" data-category="webdev">
           <div class="project-detail-header">
-            <img src="Assets/Images/API.png" alt="API" class="project-detail-img" />
+            <img src="Assets/Images/projects/API.png" alt="API" class="project-detail-img" />
             <div class="project-detail-meta">
               <h2>API</h2>
               <p class="project-detail-badge">Web Dev – Assignment</p>
               <div class="project-detail-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>REST API</span></div>
+              <p class="project-card-summary">A live character database that consumes the MediaWiki REST API, with search and paginated records.</p>
               <div class="project-detail-links">
                 <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity3API" target="_blank"
                   class="project-detail-link"><i class="bi bi-github"></i> Repo</a>
@@ -801,7 +1038,7 @@
 
         <div class="project-detail-card reveal" data-category="competition">
           <div class="project-detail-header">
-            <img src="Assets/Images/Sagipq.png" alt="SagipQ" class="project-detail-img"
+            <img src="Assets/Images/projects/Sagipq.png" alt="SagipQ" class="project-detail-img"
               data-video="Assets/Videos/SagipQ.mp4" />
             <div class="project-detail-meta">
               <h2>SagipQ</h2>
@@ -809,6 +1046,7 @@
               <div class="project-detail-tech">
                 <span>Python</span><span>Flask</span><span>MySQL</span><span>HTML/CSS</span><span>JavaScript</span><span>Bootstrap</span>
               </div>
+              <p class="project-card-summary">AI-assisted incident reporting built for faster emergency response and public safety.</p>
               <div class="project-detail-links">
                 <a href="https://youtu.be/yvPCN1qrgyg?si=SDQKDG5Tn3gyTa4c" target="_blank"
                   class="project-detail-link"><i class="bi bi-youtube"></i> Pitch Video</a>
@@ -849,7 +1087,7 @@
 
         <div class="project-detail-card reveal" data-category="competition">
           <div class="project-detail-header">
-            <img src="Assets/Images/Fronesis.png" alt="Fronesis" class="project-detail-img"
+            <img src="Assets/Images/projects/Fronesis.png" alt="Fronesis" class="project-detail-img"
               data-video="Assets/Videos/Fronesis.mp4" />
             <div class="project-detail-meta">
               <h2>Fronesis</h2>
@@ -859,6 +1097,7 @@
                   AI</span><span>AI/ML</span><span>Educational Tech</span><span>Data Analysis</span><span>System
                   Design</span>
               </div>
+              <p class="project-card-summary">An adaptive learning system that personalizes lessons using performance and behavior data.</p>
               <div class="project-detail-links">
                 <a href="https://youtu.be/c4ypLnhL77U?si=NiOvO4pJcjFmzCta" target="_blank"
                   class="project-detail-link"><i class="bi bi-youtube"></i> Pitch Video</a>
@@ -892,13 +1131,14 @@
 
         <div class="project-detail-card reveal" data-category="competition">
           <div class="project-detail-header">
-            <img src="Assets/Images/nexgrid.png" alt="NexGrid" class="project-detail-img" />
+            <img src="Assets/Images/projects/nexgrid.png" alt="NexGrid" class="project-detail-img" />
             <div class="project-detail-meta">
               <h2>NexGrid</h2>
               <p class="project-detail-badge">🏆 4th Runner Up – PUP Hackathon 2026</p>
               <div class="project-detail-tech">
                 <span>Solar Energy</span><span>B2B SaaS</span><span>Blockchain</span><span>Virtual Net Metering</span><span>CleanTech</span>
               </div>
+              <p class="project-card-summary">A solar-energy SaaS platform for Virtual Net Metering with a blockchain audit trail.</p>
               <div class="project-detail-links">
                 <a href="https://youtu.be/TegYeEOQhAc?si=Ky2YFVLSSbSQ67B1" target="_blank"
                   class="project-detail-link"><i class="bi bi-youtube"></i> Pitch Video</a>
@@ -933,9 +1173,49 @@
           </template>
         </div>
 
+        <div class="project-detail-card featured reveal" data-category="coursework" data-pinned="true">
+          <div class="project-detail-header">
+            <img src="Assets/Images/projects/GabAI.png" alt="GabAI" class="project-detail-img" />
+            <div class="project-detail-meta">
+              <p class="project-card-kicker">Capstone ? In progress</p>
+              <h2>GabAI</h2>
+              <p class="project-detail-badge">Capstone Project – Early Development</p>
+              <div class="project-detail-tech">
+                <span>AI</span><span>Voice Assistant</span><span>Web App</span><span>Filipino/Tagalog</span><span>Civic Tech</span>
+              </div>
+              <p class="project-card-summary">An AI-powered voice assistant that guides residents through civil registry request forms in Filipino and prints a ready-to-use copy of the official form.</p>
+              <div class="project-detail-links">
+                <a href="https://github.com/FrancisSaavedra/GabAI" target="_blank" rel="noopener"
+                  class="project-detail-link"><i class="bi bi-github"></i> Repo</a>
+              </div>
+            </div>
+          </div>
+          <div class="project-card-expand"><span>View details</span><i class="bi bi-arrow-right"></i></div><template
+            class="project-detail-content-tpl">
+            <div class="project-detail-content">
+              <p>GabAI is an AI-powered voice assistant for civil registry request forms in Santo Tomas City, Batangas. It helps residents complete requests for certified copies of civil registry documents at the City Civil Registrar’s Office by asking spoken questions in Filipino, one at a time, and producing a typed, print-ready copy that preserves the layout of the office’s official form.</p>
+              <h3>Key Features</h3>
+              <ul>
+                <li>Voice-guided, one-question-at-a-time form filling in Filipino/Tagalog</li>
+                <li>Generates a typed, print-ready copy that matches the official form layout</li>
+                <li>Option to type answers instead of speaking</li>
+                <li>Runs in a web browser on office devices (laptop/tablet with mic, speaker, and printer)</li>
+                <li>Designed with senior citizens in mind to reduce handwriting and tech-barrier issues</li>
+              </ul>
+              <h3>Credits</h3>
+              <ul>
+                <li>Fukuhara, Yoshinobu N.</li>
+                <li><strong>Mabalot, Marck Jedrick S.</strong></li>
+                <li>Saavedra, Francis R.</li>
+                <li>Tambago, Aviel Josh C.</li>
+              </ul>
+            </div>
+          </template>
+        </div>
+
         <div class="project-detail-card reveal" data-category="coursework">
           <div class="project-detail-header">
-            <img src="Assets/Images/Cathedread.png" alt="Cathedread" class="project-detail-img"
+            <img src="Assets/Images/projects/Cathedread.png" alt="Cathedread" class="project-detail-img"
               style="object-position: center;" data-video="Assets/Videos/Cathedread.mp4" />
             <div class="project-detail-meta">
               <h2>Cathedread</h2>
@@ -943,6 +1223,7 @@
               <div class="project-detail-tech">
                 <span>Python</span><span>Pygame</span><span>OOP</span><span>Game Dev</span><span>Raycasting</span>
               </div>
+              <p class="project-card-summary">A Pygame raycasting game built for CP2, with collision handling and player interaction systems.</p>
               <div class="project-detail-links">
                 <a href="#" class="project-detail-link disabled"><i class="bi bi-github"></i> Repo</a>
               </div>
@@ -976,7 +1257,7 @@
 
         <div class="project-detail-card reveal" data-category="coursework">
           <div class="project-detail-header">
-            <img src="Assets/Images/JedsArmory.png" alt="Jed's Armory" class="project-detail-img"
+            <img src="Assets/Images/projects/JedsArmory.png" alt="Jed's Armory" class="project-detail-img"
               data-video="Assets/Videos/JedsArmory.mp4" />
             <div class="project-detail-meta">
               <h2>Jed's Armory</h2>
@@ -984,6 +1265,7 @@
               <div class="project-detail-tech">
                 <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>PHP</span><span>MySQL</span><span>XAMPP</span><span>Figma</span>
               </div>
+              <p class="project-card-summary">A PHP/MySQL inventory system for tracking equipment and records in real time.</p>
               <div class="project-detail-links">
                 <a href="https://github.com/MarckJedrickMabalot/jeds_armory.github.io" target="_blank"
                   class="project-detail-link"><i class="bi bi-github"></i> Repo</a>
@@ -1010,7 +1292,7 @@
 
         <div class="project-detail-card reveal" data-category="personal">
           <div class="project-detail-header">
-            <img src="Assets/Images/AttexLuxuryWatches.png" alt="Attex Luxury Watches" class="project-detail-img"
+            <img src="Assets/Images/projects/AttexLuxuryWatches.png" alt="Attex Luxury Watches" class="project-detail-img"
               data-video="Assets/Videos/AttexLuxuryWatches.mp4" />
             <div class="project-detail-meta">
               <h2>Attex Luxury Watches</h2>
@@ -1018,6 +1300,7 @@
               <div class="project-detail-tech">
                 <span>PHP</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
               </div>
+              <p class="project-card-summary">A fictional premium-watch e-commerce site built as a PHP practice project.</p>
               <div class="project-detail-links">
                 <a href="https://github.com/MarckJedrickMabalot/Attex_Luxury_Watches.github.io" target="_blank"
                   class="project-detail-link"><i class="bi bi-github"></i> Repo</a>
@@ -1042,7 +1325,7 @@
 
         <div class="project-detail-card reveal" data-category="personal">
           <div class="project-detail-header">
-            <img src="Assets/Images/ArchmagesLedger.png" alt="The Archmage's Ledger" class="project-detail-img"
+            <img src="Assets/Images/projects/ArchmagesLedger.png" alt="The Archmage's Ledger" class="project-detail-img"
               data-video="Assets/Videos/ArchmagesLedger.mp4" />
             <div class="project-detail-meta">
               <h2>The Archmage's Ledger</h2>
@@ -1050,6 +1333,7 @@
               <div class="project-detail-tech">
                 <span>PHP (OOP)</span><span>MySQL</span><span>SQLite</span><span>HTML5</span><span>CSS3</span>
               </div>
+              <p class="project-card-summary">An OOP PHP web app with four computational modules wrapped in a high-fantasy interface.</p>
               <div class="project-detail-links">
                 <a href="https://github.com/MarckJedrickMabalot/The-Archmage-s-Ledger" target="_blank"
                   class="project-detail-link"><i class="bi bi-github"></i> Repo</a>
@@ -1076,7 +1360,7 @@
 
         <div class="project-detail-card reveal" data-category="personal">
           <div class="project-detail-header">
-            <img src="Assets/Images/GameForGF.jpg" alt="Comsoc Night" class="project-detail-img"
+            <img src="Assets/Images/projects/GameForGF.jpg" alt="Comsoc Night" class="project-detail-img"
               data-video="Assets/Videos/ComsocNight.mp4" />
             <div class="project-detail-meta">
               <h2>Comsoc Night</h2>
@@ -1084,6 +1368,7 @@
               <div class="project-detail-tech">
                 <span>Python</span><span>Pygame</span><span>Game Dev</span>
               </div>
+              <p class="project-card-summary">A personal Pygame recreation of how I first met my girlfriend ? built as a gift.</p>
               <div class="project-detail-links">
                 <a href="#" class="project-detail-link disabled"><i class="bi bi-github"></i> Repo</a>
               </div>
@@ -1100,7 +1385,7 @@
 
         <div class="project-detail-card reveal" data-category="coursework">
           <div class="project-detail-header">
-            <img src="Assets/Images/cybersphere.png" alt="Cybersphere" class="project-detail-img"
+            <img src="Assets/Images/projects/cybersphere.png" alt="Cybersphere" class="project-detail-img"
               data-video="Assets/Videos/CyberSphere.mp4" />
             <div class="project-detail-meta">
               <h2>Cybersphere</h2>
@@ -1108,6 +1393,7 @@
               <div class="project-detail-tech">
                 <span>PHP</span><span>MySQL</span>
               </div>
+              <p class="project-card-summary">An integrated PHP/MySQL platform connecting tech professionals, recruiters, and e-commerce.</p>
               <div class="project-detail-links">
                 <a href="https://github.com/Yosh-Fukuhara/project" target="_blank" class="project-detail-link"><i
                     class="bi bi-github"></i> Repo</a>
@@ -1141,14 +1427,17 @@
           </template>
         </div>
 
+        <p class="projects-empty" id="projectsEmpty">No projects match that filter. Try another category or clear the search.</p>
       </div>
     </div>
   </section>
 
   <footer>
     <p>Designed &amp; Built by <a href="index.html">Marck Jedrick S. Mabalot</a></p>
-    <p style="margin-top:.4rem;">mabalotmarckjedrick@gmail.com</p>
+    <p style="margin-top:.4rem;"><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></p>
   </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -1168,17 +1457,24 @@
     });
 
     function updateThemeIcon() {
-      themeToggle.innerHTML = document.documentElement.classList.contains('light-mode')
-        ? '<i class="bi bi-sun"></i>'
-        : '<i class="bi bi-moon"></i>';
+      const isLight = document.documentElement.classList.contains('light-mode');
+      themeToggle.innerHTML = isLight ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      themeToggle.setAttribute('aria-pressed', String(isLight));
     }
 
     // Navbar Toggle
-    document.getElementById('navToggle').addEventListener('click', () => {
-      document.getElementById('navLinks').classList.toggle('open');
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
     document.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
@@ -1213,21 +1509,52 @@
       modalVideo.src = '';
     }
 
-    // Project Filter Bar
+    // Project Filter Bar + search
     const filterBtns = document.querySelectorAll('.project-filter-btn');
-    const projectCards = document.querySelectorAll('.project-detail-card');
+    const projectCards = Array.from(document.querySelectorAll('.project-detail-card'));
+    const projectSearch = document.getElementById('projectSearch');
+    const projectsEmpty = document.getElementById('projectsEmpty');
+    const projectsCount = document.getElementById('projectsCount');
+    let currentFilter = 'all';
+
+    function applyProjectFilters() {
+      const term = (projectSearch?.value || '').trim().toLowerCase();
+      let visible = 0;
+      projectCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const matchesCategory = currentFilter === 'all' || category === currentFilter;
+        const haystack = (card.textContent + ' ' + (card.querySelector('.project-detail-img')?.alt || '') + ' ' + category).toLowerCase();
+        const matchesSearch = !term || haystack.includes(term);
+        const show = matchesCategory && matchesSearch;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      if (projectsCount) projectsCount.textContent = String(visible);
+      if (projectsEmpty) projectsEmpty.classList.toggle('show', visible === 0);
+      projectCards.forEach(el => observer.unobserve(el));
+      projectCards.filter(el => !el.classList.contains('hidden')).forEach(el => observer.observe(el));
+    }
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-        projectCards.forEach(card => {
-          const matches = filter === 'all' || card.getAttribute('data-category') === filter;
-          card.classList.toggle('hidden', !matches);
-        });
+        currentFilter = btn.getAttribute('data-filter');
+        applyProjectFilters();
       });
     });
+    projectSearch?.addEventListener('input', applyProjectFilters);
+
+    // Overview stats: computed from the cards so the archive stays accurate as projects are added.
+    const statTotal = document.getElementById('statTotal');
+    const statLive = document.getElementById('statLive');
+    const statAwards = document.getElementById('statAwards');
+    const projectsTotal = document.getElementById('projectsTotal');
+    if (statTotal) statTotal.textContent = String(projectCards.length);
+    if (projectsTotal) projectsTotal.textContent = String(projectCards.length);
+    if (statLive) statLive.textContent = String(projectCards.filter(c => Array.from(c.querySelectorAll('.project-detail-link')).some(a => /github\.io|vercel\.app/.test(a.href))).length);
+    if (statAwards) statAwards.textContent = String(projectCards.filter(c => /Runner Up|2nd Place|3rd Place|1st Place|🏆|🥈|🥉|🎖️/.test(c.querySelector('.project-detail-badge')?.textContent || '')).length);
+    applyProjectFilters();
 
     // Project Detail Modal — opens full description/features/credits for a card
     const projectModal = document.getElementById('projectModal');
@@ -1337,6 +1664,13 @@
         closeModal();
       }
     });
+
+    // Back to top
+    const backToTop = document.getElementById('backToTop');
+    const toggleBackToTop = () => backToTop.classList.toggle('show', window.scrollY > 500);
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   </script>
 </body>
 

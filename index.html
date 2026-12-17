@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
 
-   <link rel="icon" type="image/png" href="Assets/Images/Logo.png">
+   <link rel="icon" type="image/png" href="Assets/Images/brand/Logo.png">
 
   <style>
     :root {
@@ -578,6 +578,12 @@
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       font-weight: 800; color: #fff; margin-bottom: 2.5rem;
     }
+    .section-subtitle {
+      font-family: var(--font-mono); font-size: .78rem; color: var(--muted);
+      margin: -1.7rem 0 2rem; line-height: 1.7;
+    }
+    .section-subtitle a { color: var(--cyan); text-decoration: none; }
+    .section-subtitle a:hover { text-decoration: underline; }
 
     /* ── ABOUT ── */
     #about { background: var(--surface); }
@@ -817,35 +823,65 @@
 
     /* ── COMPETITIONS ── */
     #competitions { background: var(--surface); }
-    .comp-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-    @media (max-width: 700px) { .comp-list { grid-template-columns: 1fr; } }
+    .comp-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 220px;
+      grid-auto-flow: dense;
+      gap: 1rem;
+    }
     .comp-item {
+      position: relative;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px; overflow: hidden;
+      border-radius: 12px; overflow: hidden;
       transition: border-color .25s, transform .25s, box-shadow .25s;
-      display: flex; flex-direction: column;
       cursor: pointer;
+      min-height: 0;
+      isolation: isolate;
     }
-    .comp-item:hover { border-color: var(--cyan); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(79,142,247,.14); }
+    .comp-item:hover { border-color: var(--cyan); transform: translateY(-4px); box-shadow: 0 14px 34px rgba(79,142,247,.18); }
+    .comp-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    .comp-item.comp-wide { grid-column: span 2; }
+    .comp-item.comp-tall { grid-row: span 2; }
     .comp-thumb {
-      width: 100%; height: 180px;
+      width: 100%; height: 100%;
       object-fit: cover; object-position: center;
       display: block;
-      filter: brightness(.8) saturate(.7);
-      transition: filter .3s;
+      filter: brightness(.88) saturate(.82);
+      transition: filter .35s ease, transform .55s ease;
     }
-    .comp-item:hover .comp-thumb { filter: brightness(1) saturate(1); }
+    .comp-item:hover .comp-thumb { filter: brightness(1) saturate(1); transform: scale(1.03); }
     .comp-thumb-placeholder {
-      width: 100%; height: 180px;
+      width: 100%; height: 100%;
       background: var(--surface2);
       display: flex; align-items: center; justify-content: center;
       font-size: 3rem;
     }
-    .comp-body { padding: 1rem 1.2rem; }
-    .comp-icon { font-size: 1.1rem; margin-right: .4rem; }
-    .comp-name { font-weight: 700; color: #fff; font-size: .93rem; display: inline; }
-    .comp-result { font-family: var(--font-mono); font-size: .76rem; color: var(--cyan); margin-top: .35rem; }
+    .comp-body {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      padding: 3.5rem 1rem 1rem;
+      background: linear-gradient(to top, rgba(4,8,16,.96) 0%, rgba(4,8,16,.72) 42%, rgba(4,8,16,0) 100%);
+      pointer-events: none;
+    }
+    .comp-meta { display: flex; align-items: center; gap: .5rem; margin-bottom: .45rem; flex-wrap: wrap; }
+    .comp-tag {
+      font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em;
+      text-transform: uppercase; color: #d7e7ff;
+      padding: .28rem .55rem; border-radius: 999px;
+      background: rgba(79,142,247,.18); border: 1px solid rgba(79,142,247,.28);
+    }
+    .comp-name { display: block; font-weight: 700; color: #fff; font-size: .95rem; line-height: 1.35; text-shadow: 0 1px 10px rgba(0,0,0,.55); }
+    .comp-item.comp-tall .comp-name { font-size: 1.12rem; max-width: 18ch; }
+    .comp-result { font-family: var(--font-mono); font-size: .72rem; color: #8ec5ff; margin-top: .35rem; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+    @media (max-width: 1100px) {
+      .comp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 210px; }
+    }
+    @media (max-width: 640px) {
+      .comp-list { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+      .comp-item.comp-wide, .comp-item.comp-tall { grid-column: span 1; grid-row: span 1; }
+      .comp-item.comp-tall .comp-name { max-width: none; font-size: 1rem; }
+    }
 
     /* ── LIGHTBOX ── */
     .lightbox {
@@ -895,7 +931,7 @@
 <!-- ── NAVBAR ── -->
 <nav>
   <a href="index.html" class="nav-brand">
-    <img src="Assets/Images/Logo.png" alt="Marck Jedrick Mabalot logo" class="nav-brand-logo"/>
+    <img src="Assets/Images/brand/Logo.png" alt="Marck Jedrick Mabalot logo" class="nav-brand-logo"/>
   </a>
   <div class="nav-right">
     <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-moon"></i></button>
@@ -903,7 +939,7 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html" class="active" aria-current="page">Home</a></li>
       <li><a href="projects.html">Projects</a></li>
-      <li><a href="education.html">Education</a></li>
+      <li><a href="education.html">CV</a></li>
       <li><a href="experiences.html">Experiences</a></li>
       <li><a href="achievements.html">Achievements</a></li>
     </ul>
@@ -989,7 +1025,7 @@
 
           <!-- Actual photo -->
           <div class="hero-photo-wrap" id="heroPhotoWrap">
-            <img src="Assets/Images/Profile_Picture.jpg" alt="Marck Jedrick S. Mabalot" class="hero-photo" decoding="async"/>
+            <img src="Assets/Images/brand/Profile_Picture.jpg" alt="Marck Jedrick S. Mabalot" class="hero-photo" decoding="async"/>
           </div>
         </div>
       </div>
@@ -1020,7 +1056,7 @@
 
         <div class="about-stats reveal">
           <div class="stat"><p class="stat-num"><span data-count="exp-card">0</span></p><p class="stat-label">Leadership Roles</p></div>
-          <div class="stat"><p class="stat-num"><span data-count="proj-card">0</span></p><p class="stat-label">Projects Built</p></div>
+          <div class="stat"><p class="stat-num">13<sup>+</sup></p><p class="stat-label">Projects Built</p></div>
           <div class="stat"><p class="stat-num"><span data-count="skill-tag">0</span></p><p class="stat-label">Skills &amp; Tools</p></div>
         </div>
       </div>
@@ -1092,8 +1128,8 @@
     <p class="section-label reveal">03 // Experience</p>
     <h2 class="section-title reveal">Work &amp; Leadership</h2>
 
-    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-vp.jpg'); --exp-pos:center 55%;">
-      <img src="Assets/Images/comsocLogo.jpg" alt="Computer Society Logo" class="exp-logo" loading="lazy" decoding="async"/>
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/experience/exp-bg-vp.jpg'); --exp-pos:center 55%;">
+      <img src="Assets/Images/brand/comsocLogo.jpg" alt="Computer Society Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">Vice President for External Affairs</p>
         <p class="exp-org">Computer Society – PUP Sto. Tomas Campus &nbsp;|&nbsp; 2026 – 2027 | <a href="https://www.facebook.com/PUPSTCCS" target="_blank" style="color:var(--cyan)">FB Page</a></p>
@@ -1116,8 +1152,8 @@
       </div>
     </div>
 
-    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-erc.jpg'); --exp-pos:center 40%;">
-      <img src="Assets/Images/ERC.png" alt="ERC Logo" class="exp-logo" loading="lazy" decoding="async"/>
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/experience/exp-bg-erc.jpg'); --exp-pos:center 40%;">
+      <img src="Assets/Images/brand/ERC.png" alt="ERC Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">Head of Educational &amp; Research Committee</p>
         <p class="exp-org">Computer Society – PUP Sto. Tomas Campus &nbsp;|&nbsp; 2025 – 2026 | <a href="https://www.facebook.com/PUPSTCCS" target="_blank" style="color:var(--cyan)">FB Page</a></p>
@@ -1139,8 +1175,8 @@
       </div>
     </div>
 
-    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-liq.jpg'); --exp-pos:center 25%;">
-      <img src="Assets/Images/LIQ.jpg" alt="LIQ Logo" class="exp-logo" loading="lazy" decoding="async"/>
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/experience/exp-bg-liq.jpg'); --exp-pos:center 25%;">
+      <img src="Assets/Images/brand/LIQ.jpg" alt="LIQ Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">Co-Founder / Project Manager</p>
         <p class="exp-org">LIQ Solutions (Startup) &nbsp;&bull;&nbsp; <a href="https://www.facebook.com/profile.php?id=61573990467672" target="_blank" style="color:var(--cyan)">FB Page</a></p>
@@ -1163,8 +1199,8 @@
       </div>
     </div>
 
-    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-mant.jpg'); --exp-pos:center 35%;">
-      <img src="Assets/Images/MgaApoNiTomasLogo.jpg" alt="Mga Apo ni Tomas Logo" class="exp-logo" loading="lazy" decoding="async"/>
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/experience/exp-bg-mant.jpg'); --exp-pos:center 35%;">
+      <img src="Assets/Images/brand/MgaApoNiTomasLogo.jpg" alt="Mga Apo ni Tomas Logo" class="exp-logo" loading="lazy" decoding="async"/>
       <div class="exp-body">
         <p class="exp-role">President</p>
         <p class="exp-org">Mga Apo ni Tomas Youth Organization &nbsp;|&nbsp; 2024 – Present &nbsp;&bull;&nbsp; <a href="https://www.facebook.com/profile.php?id=61573639553277" target="_blank" style="color:var(--cyan)">FB Page</a></p>
@@ -1189,59 +1225,18 @@
 <section id="projects">
   <div class="container">
     <p class="section-label reveal">04 // Projects</p>
-    <h2 class="section-title reveal">What I've Built</h2>
+    <h2 class="section-title reveal">Selected Work</h2>
+    <p class="section-subtitle reveal">A few highlights — the full archive is on the <a href="projects.html">Projects page</a>.</p>
     <div class="project-filter-bar reveal">
       <button class="project-filter-btn active" data-filter="all">All</button>
       <button class="project-filter-btn" data-filter="webdev">Web Dev</button>
       <button class="project-filter-btn" data-filter="competition">Competitions</button>
       <button class="project-filter-btn" data-filter="coursework">Coursework</button>
-      <button class="project-filter-btn" data-filter="personal">Personal</button>
     </div>
     <div class="projects-grid">
       
       <div class="proj-card reveal" data-category="webdev">
-  <img src="Assets/Images/Bento.png" alt="Bento" class="proj-img" loading="lazy" decoding="async"/>
-  <div class="proj-body">
-    <p class="proj-badge">Web Dev Activity</p>
-    <h3 class="proj-title">Bento Layout</h3>
-    <p class="proj-desc">Assignment in our website development subject where we were tasked to create an HTML gallery with a bento layout. I chose a Terraria themed gallery for my assignment, incorporated with the storage color pallete which can be seen in game.</p>
-    <div class="proj-tech">
-      <span>HTML/CSS</span><span>Bootstrap</span>
-    </div>
-    <div class="proj-footer">
-      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity1Bento" target="_blank" rel="noopener" class="proj-link">
-        <i class="bi bi-github"></i> Repo
-      </a>
-      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity1Bento/bento.html" target="_blank" rel="noopener" class="proj-link">
-        <i class="bi bi-box-arrow-up-right"></i> Live
-      </a>
-    </div>
-  </div>
-</div>
-
-
-      <div class="proj-card reveal" data-category="webdev">
-  <img src="Assets/Images/Json.png" alt="Json" class="proj-img" loading="lazy" decoding="async"/>
-  <div class="proj-body">
-    <p class="proj-badge">Web Dev Activity</p>
-    <h3 class="proj-title">Json</h3>
-    <p class="proj-desc">Assignment in our website development subject where we were tasked to create an HTML file using JSON. I built a Terraria Boss Progression page, from King Slime all the way to Moon Lord.</p>
-    <div class="proj-tech">
-      <span>HTML/CSS</span><span>JavaScript</span><span>JSON</span>
-    </div>
-    <div class="proj-footer">
-      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity2Json" target="_blank" rel="noopener" class="proj-link">
-        <i class="bi bi-github"></i> Repo
-      </a>
-      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity2Json/index.html" target="_blank" rel="noopener" class="proj-link">
-        <i class="bi bi-box-arrow-up-right"></i> Live
-      </a>
-    </div>
-  </div>
-</div>
-
-      <div class="proj-card reveal" data-category="webdev">
-  <img src="Assets/Images/API.png" alt="API" class="proj-img" loading="lazy" decoding="async"/>
+  <img src="Assets/Images/projects/API.png" alt="API" class="proj-img" loading="lazy" decoding="async"/>
   <div class="proj-body">
     <p class="proj-badge">Web Dev Activity</p>
     <h3 class="proj-title">API</h3>
@@ -1262,7 +1257,7 @@
 
       <!-- SagipQ -->
       <div class="proj-card reveal" data-category="competition">
-        <img src="Assets/Images/Sagipq.png" alt="SagipQ Hackathon" class="proj-img" loading="lazy" decoding="async"/>
+        <img src="Assets/Images/projects/Sagipq.png" alt="SagipQ Hackathon" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">🏆 3rd Runner Up – PUP Hackathon 2025</p>
           <h3 class="proj-title">SagipQ</h3>
@@ -1279,7 +1274,7 @@
 
       <!-- Fronesis -->
       <div class="proj-card reveal" data-category="competition">
-        <img src="Assets/Images/Fronesis.png" alt="Fronesis" class="proj-img" loading="lazy" decoding="async"/>
+        <img src="Assets/Images/projects/Fronesis.png" alt="Fronesis" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">AI Ready ASEAN Youth Challenge 2026</p>
           <h3 class="proj-title">Fronesis</h3>
@@ -1296,7 +1291,7 @@
 
 <!-- NexGrid -->
       <div class="proj-card reveal" data-category="competition">
-        <img src="Assets/Images/nexgrid.png" alt="NexGrid" class="proj-img" loading="lazy" decoding="async"/>
+        <img src="Assets/Images/projects/nexgrid.png" alt="NexGrid" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">🏆 4th Runner Up – PUP Hackathon 2026</p>
           <h3 class="proj-title">NexGrid</h3>
@@ -1312,25 +1307,25 @@
         </div>
       </div>
 
-      <!-- Cathedread -->
+      <!-- GabAI -->
       <div class="proj-card reveal" data-category="coursework">
-        <img src="Assets/Images/Cathedread.png" alt="Cathedread Game" class="proj-img" loading="lazy" decoding="async" style="object-position:center;"/>
+        <img src="Assets/Images/projects/GabAI.png" alt="GabAI" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
-          <p class="proj-badge">Computer Programming 2 – 2025</p>
-          <h3 class="proj-title">Cathedread</h3>
-          <p class="proj-desc">Python Pygame-based game developed as part of CP2 coursework. Implements game mechanics, collision handling, player interaction systems, and graphical interface design.</p>
+          <p class="proj-badge">Capstone Project – Early Development</p>
+          <h3 class="proj-title">GabAI</h3>
+          <p class="proj-desc">An AI-powered voice assistant that helps residents of Santo Tomas City, Batangas complete civil registry request forms. It asks spoken questions in Filipino one at a time and generates a typed, print-ready copy that follows the office’s official form layout.</p>
           <div class="proj-tech">
-            <span>Python</span><span>Pygame</span><span>OOP</span><span>Game Dev</span><span>Raycasting</span>
+            <span>AI</span><span>Voice Assistant</span><span>Web App</span><span>Filipino/Tagalog</span><span>Civic Tech</span>
           </div>
           <div class="proj-footer">
-            <a href="#" class="proj-link disabled"><i class="bi bi-github"></i> Repo</a>
+            <a href="https://github.com/FrancisSaavedra/GabAI" target="_blank" rel="noopener" class="proj-link"><i class="bi bi-github"></i> Repo</a>
           </div>
         </div>
       </div>
 
-      <!-- Jed's Armory -->
+      <!-- Cathedread -->
       <div class="proj-card reveal" data-category="coursework">
-        <img src="Assets/Images/JedsArmory.png" alt="Jed's Armory" class="proj-img" loading="lazy" decoding="async"/>
+        <img src="Assets/Images/projects/JedsArmory.png" alt="Jed's Armory" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">Computer Programming 3 – Web Development</p>
           <h3 class="proj-title">Jed's Armory</h3>
@@ -1345,72 +1340,9 @@
       </div>
 
       <!-- Attex Luxury Watches -->
-      <div class="proj-card reveal" data-category="personal">
-        <img src="Assets/Images/AttexLuxuryWatches.png" alt="Attex Luxury Watches" class="proj-img" loading="lazy" decoding="async"/>
-        <div class="proj-body">
-          <p class="proj-badge">Hobby / For Fun</p>
-          <h3 class="proj-title">Attex Luxury Watches</h3>
-          <p class="proj-desc">A PHP e-commerce website showcasing a fictional premium watch collection — a Rolex competitor brand concept built for fun, featuring a clean collection catalog and product detail views.</p>
-          <div class="proj-tech">
-            <span>PHP</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
-          </div>
-          <div class="proj-footer">
-            <a href="https://github.com/MarckJedrickMabalot/Attex_Luxury_Watches.github.io" target="_blank" class="proj-link"><i class="bi bi-github"></i> Repo</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- The Archmage's Ledger -->
-      <div class="proj-card reveal" data-category="personal">
-        <img src="Assets/Images/ArchmagesLedger.png" alt="The Archmage's Ledger" class="proj-img" loading="lazy" decoding="async"/>
-        <div class="proj-body">
-          <p class="proj-badge">Hobby / For Fun – OOP PHP</p>
-          <h3 class="proj-title">The Archmage's Ledger</h3>
-          <p class="proj-desc">A high-fantasy single-page web application blending complex data processing with an immersive interface. Built to demonstrate mastery of core OOP principles in PHP across four functional computational modules.</p>
-          <div class="proj-tech">
-            <span>PHP (OOP)</span><span>MySQL</span><span>SQLite</span><span>HTML5</span><span>CSS3</span>
-          </div>
-          <div class="proj-footer">
-            <a href="https://github.com/MarckJedrickMabalot/The-Archmage-s-Ledger" target="_blank" class="proj-link"><i class="bi bi-github"></i> Repo</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Comsoc Night -->
-      <div class="proj-card reveal" data-category="personal">
-        <img src="Assets/Images/GameForGF.jpg" alt="Comsoc Night" class="proj-img" loading="lazy" decoding="async"/>
-        <div class="proj-body">
-          <p class="proj-badge">❤️ Gift for my Girlfriend</p>
-          <h3 class="proj-title">Comsoc Night</h3>
-          <p class="proj-desc">A Pygame recreation of how me and my girlfriend first met — a personal, heartfelt game built as a gift, recreating the magic of Comsoc Night: The Grand ExiT.</p>
-          <div class="proj-tech">
-            <span>Python</span><span>Pygame</span><span>Game Dev</span>
-          </div>
-          <div class="proj-footer">
-            <a href="#" class="proj-link disabled"><i class="bi bi-github"></i> Repo</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cybersphere -->
-      <div class="proj-card reveal" data-category="coursework">
-        <img src="Assets/Images/cybersphere.png" alt="Cybersphere" class="proj-img" loading="lazy" decoding="async"/>
-        <div class="proj-body">
-          <p class="proj-badge">Final Project – OOP, Integrated Programming &amp; Info Management</p>
-          <h3 class="proj-title">Cybersphere</h3>
-          <p class="proj-desc">A web-based platform that combines social networking, recruitment, technical skill validation, and e-commerce into one integrated ecosystem designed for the Philippine technology and cybersecurity industry. Built to simplify how tech professionals connect with recruiters and companies.</p>
-          <div class="proj-tech">
-            <span>PHP</span><span>MySQL</span>
-          </div>
-          <div class="proj-footer">
-            <a href="https://github.com/Yosh-Fukuhara/project" target="_blank" class="proj-link"><i class="bi bi-github"></i> Repo</a>
-          </div>
-        </div>
-      </div>
-
     </div>
     <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-top:1.5rem;" class="reveal">
-      * Repository links coming soon. Greyed-out links will be updated when available.
+      * Showcasing a selection. Browse the full archive, including coursework and personal builds, on the Projects page. Greyed-out links will be updated when available.
     </p>
     <div class="projects-viewall reveal">
       <a href="projects.html">View All Projects <i class="bi bi-arrow-right"></i></a>
@@ -1425,79 +1357,86 @@
     <h2 class="section-title reveal">Achievements &amp; Competitions</h2>
     <div class="comp-list">
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg', this);}">
-        <img src="Assets/Images/PUP_Uthack_ang_PuhunanAwarding2026.jpg" alt="Uthack" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item comp-wide comp-tall reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/PUP_Uthack_ang_PuhunanAwarding2026.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/PUP_Uthack_ang_PuhunanAwarding2026.jpg', this);}">
+        <img src="Assets/Images/achievements/PUP_Uthack_ang_PuhunanAwarding2026.jpg" alt="PUP Hackathon Uthack ang Puhunan 2026 awarding" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🎖️</span><span class="comp-name">PUP Hackathon Uthack ang Puhunan 2026</span></p>
+          <div class="comp-meta"><span class="comp-tag">Hackathon</span></div>
+          <p class="comp-name">PUP Hackathon Uthack ang Puhunan 2026</p>
           <p class="comp-result">4th Runner Up &bull; 2026</p>
         </div>
       </div>
       
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg', this);}">
-        <img src="Assets/Images/PUP_Uthack_ang_PuhunanAwarding2025.jpg" alt="Uthack" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item comp-wide reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/PUP_Uthack_ang_PuhunanAwarding2025.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/PUP_Uthack_ang_PuhunanAwarding2025.jpg', this);}">
+        <img src="Assets/Images/achievements/PUP_Uthack_ang_PuhunanAwarding2025.jpg" alt="PUP Hackathon Uthack ang Puhunan 2025 awarding" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🥉</span><span class="comp-name">PUP Hackathon Uthack ang Puhunan</span></p>
+          <div class="comp-meta"><span class="comp-tag">Hackathon</span></div>
+          <p class="comp-name">PUP Hackathon Uthack ang Puhunan</p>
           <p class="comp-result">3rd Runner Up &bull; 2025</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this);}">
-        <img src="Assets/Images/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg" alt="Trend Micro CTF" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this);}">
+        <img src="Assets/Images/achievements/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg" alt="Trend Micro University Capture the Flag 2025 standing" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🚩</span><span class="comp-name">Trend Micro University Capture the Flag</span></p>
-          <p class="comp-result">84th Place – Preliminary Competitor &bull; 2025</p>
+          <div class="comp-meta"><span class="comp-tag">CTF</span></div>
+          <p class="comp-name">Trend Micro University Capture the Flag</p>
+          <p class="comp-result">84th Place ? Preliminary &bull; 2025</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/UACDebateCategory.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/UACDebateCategory.jpg', this);}">
-        <img src="Assets/Images/UACDebateCategory.jpg" alt="Debate Competition" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/UACDebateCategory.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/UACDebateCategory.jpg', this);}">
+        <img src="Assets/Images/achievements/UACDebateCategory.jpg" alt="University Academic Competition Debate Category" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🥈</span><span class="comp-name">University Academic Competition – Debate Category</span></p>
+          <div class="comp-meta"><span class="comp-tag">Debate</span></div>
+          <p class="comp-name">University Academic Competition ? Debate</p>
           <p class="comp-result">2nd Place Overall &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/AIReadyASEANYouthChallenge.png', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/AIReadyASEANYouthChallenge.png', this);}">
-        <img src="Assets/Images/AIReadyASEANYouthChallenge.png" alt="AI Ready ASEAN" class="comp-thumb" loading="lazy" decoding="async" style="object-fit:contain;background:#fff;padding:12px;"/>
+      <div class="comp-item comp-wide reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/AIReadyASEANYouthChallenge.png', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/AIReadyASEANYouthChallenge.png', this);}">
+        <img src="Assets/Images/achievements/AIReadyASEANYouthChallenge.png" alt="AI Ready ASEAN Youth Challenge" class="comp-thumb" loading="lazy" decoding="async" style="object-fit:contain;object-position:center;background:linear-gradient(180deg,#ffffff 0%,#eef4fb 100%);padding:24px;"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🌏</span><span class="comp-name">AI Ready ASEAN Youth Challenge</span></p>
+          <div class="comp-meta"><span class="comp-tag">AI Challenge</span></div>
+          <p class="comp-name">AI Ready ASEAN Youth Challenge</p>
           <p class="comp-result">Participant &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg', this);}">
-        <img src="Assets/Images/BITS_x_DOST_Student_Pitching_Competition.jpg" alt="BITS x DOST" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item comp-wide reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/BITS_x_DOST_Student_Pitching_Competition.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/BITS_x_DOST_Student_Pitching_Competition.jpg', this);}">
+        <img src="Assets/Images/achievements/BITS_x_DOST_Student_Pitching_Competition.jpg" alt="BITS x DOST Student Pitching Competition" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🎤</span><span class="comp-name">BITS x DOST Student Pitching Competition</span></p>
+          <div class="comp-meta"><span class="comp-tag">Pitching</span></div>
+          <p class="comp-name">BITS x DOST Student Pitching Competition</p>
           <p class="comp-result">Participant &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/MCGIBiblePreaching.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/MCGIBiblePreaching.jpg', this);}">
-        <img src="Assets/Images/MCGIBiblePreaching.jpg" alt="MCGI Bible Preaching" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/MCGIBiblePreaching.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/MCGIBiblePreaching.jpg', this);}">
+        <img src="Assets/Images/achievements/MCGIBiblePreaching.jpg" alt="MCGI Bible Preaching Competition" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">✝️</span><span class="comp-name">MCGI Bible Preaching Competition</span></p>
+          <div class="comp-meta"><span class="comp-tag">Preaching</span></div>
+          <p class="comp-name">MCGI Bible Preaching Competition</p>
           <p class="comp-result">2nd Place &bull; 2026</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/BestCounterSept.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/BestCounterSept.jpg', this);}">
-        <img src="Assets/Images/BestCounterSept.jpg" alt="Best Counter September" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/BestCounterSept.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/BestCounterSept.jpg', this);}">
+        <img src="Assets/Images/achievements/BestCounterSept.jpg" alt="Best Counter September 17, 2024 award" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🏆</span><span class="comp-name">Best Counter September 17, 2024</span></p>
-          <p class="comp-result">Jolibee Crew Award &bull; 2024</p>
+          <div class="comp-meta"><span class="comp-tag">Work Award</span></div>
+          <p class="comp-name">Best Counter</p>
+          <p class="comp-result">Jollibee Crew Award &bull; Sept 17, 2024</p>
         </div>
       </div>
 
-      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/BestCounterJan.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/BestCounterJan.jpg', this);}">
-        <img src="Assets/Images/BestCounterJan.jpg" alt="Best Counter January" class="comp-thumb" loading="lazy" decoding="async"/>
+      <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/BestCounterJan.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/BestCounterJan.jpg', this);}">
+        <img src="Assets/Images/achievements/BestCounterJan.jpg" alt="Best Counter January 8, 2025 award" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <p><span class="comp-icon">🏆</span><span class="comp-name">Best Counter January 8, 2025</span></p>
-          <p class="comp-result">Jolibee Crew Award &bull; 2025</p>
+          <div class="comp-meta"><span class="comp-tag">Work Award</span></div>
+          <p class="comp-name">Best Counter</p>
+          <p class="comp-result">Jollibee Crew Award &bull; Jan 8, 2025</p>
         </div>
-      </div>
-
-    </div>
+      </div>    </div>
   </div>
 </section>
 
