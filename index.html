@@ -567,6 +567,71 @@
     .info-item a:hover { color: var(--cyan); }
     .info-item span { color: var(--text); font-size: .88rem; }
 
+    /* About: fill the space — focus cards, live stats, richer contact card */
+    .about-grid { align-items: stretch; }
+    .about-left { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
+    .about-focus { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+    .focus-card {
+      position: relative; overflow: hidden;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 1rem 1.1rem; display: flex; gap: .85rem; align-items: flex-start;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .focus-card::after {
+      content: ''; position: absolute; inset: 0 auto 0 0; width: 2px;
+      background: linear-gradient(180deg, var(--cyan), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .focus-card:hover { transform: translateY(-3px); border-color: rgba(79,142,247,.4); box-shadow: 0 10px 28px rgba(79,142,247,.1); }
+    .focus-card:hover::after { opacity: 1; }
+    .focus-ico {
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 8px;
+      display: grid; place-items: center; font-size: 1.05rem; color: var(--cyan);
+      background: rgba(79,142,247,.1); border: 1px solid rgba(79,142,247,.22);
+    }
+    .focus-title { font-size: .86rem; font-weight: 700; color: #fff; margin-bottom: .15rem; }
+    .focus-desc { font-size: .76rem; line-height: 1.5; color: var(--muted); }
+    :root.light-mode .focus-title { color: #1e293b; }
+    :root.light-mode .focus-desc { color: #475569; }
+
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border); border-radius: 8px; background: var(--bg); overflow: hidden;
+    }
+    .stat { padding: 1.1rem 1rem; text-align: center; position: relative; }
+    .stat + .stat::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--border); }
+    .stat-num { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.01em; }
+    .stat-num sup { font-size: .95rem; color: var(--cyan); margin-left: 1px; vertical-align: top; position: relative; top: .1em; }
+    .stat-label { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
+    :root.light-mode .stat-num { color: #1e293b; }
+
+    .info-card { display: flex; flex-direction: column; position: relative; overflow: hidden; isolation: isolate; padding: 1.6rem; }
+    .info-card::before {
+      content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 55%;
+      background: radial-gradient(90% 100% at 100% 0%, rgba(79,142,247,.16), transparent 70%);
+      pointer-events: none;
+    }
+    .info-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .info-head-title { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); }
+    .info-head-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(52,211,153,.15); animation: infoPulse 2.4s ease-in-out infinite; }
+    @keyframes infoPulse { 50% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } }
+    .info-list { display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: .35rem; }
+    .info-card .info-item { margin: 0; align-items: center; padding: .55rem .7rem; border-radius: 6px; transition: background .2s, transform .2s; }
+    .info-card .info-item i { margin: 0; }
+    .info-card .info-item a { word-break: normal; overflow-wrap: anywhere; flex: 1; }
+    .info-card .info-item.is-link::after { content: '\2197'; margin-left: auto; color: var(--muted); font-size: .85rem; transition: color .2s, transform .2s; }
+    .info-card .info-item.is-link:hover { background: rgba(79,142,247,.08); transform: translateX(3px); }
+    .info-card .info-item.is-link:hover::after { color: var(--cyan); transform: translate(2px,-2px); }
+    .info-cta {
+      margin-top: 1.3rem; display: flex; align-items: center; justify-content: center; gap: .55rem;
+      font-family: var(--font-mono); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--cyan); text-decoration: none; padding: .8rem 1rem; border-radius: 6px;
+      border: 1px solid rgba(79,142,247,.35); background: rgba(79,142,247,.07);
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .info-cta:hover { background: rgba(79,142,247,.16); transform: translateY(-2px); box-shadow: 0 8px 22px rgba(79,142,247,.15); }
+    @media (max-width: 480px) { .about-focus { grid-template-columns: 1fr; } .stat-num { font-size: 1.55rem; } }
+
     /* ── SKILLS ── */
     #skills { background: var(--bg); }
     .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
@@ -626,7 +691,42 @@
       color: var(--green); font-family: var(--font-mono);
       font-size: .72rem; padding: .2rem .6rem; border-radius: 3px;
     }
-    @media (max-width: 600px) { .exp-card { flex-direction: column; gap: .8rem; } }
+    /* Cinematic photo for each experience card: sits in its own zone, never under the text */
+    .exp-card { position: relative; overflow: hidden; isolation: isolate; }
+    .exp-card::before {
+      content: ''; position: absolute; z-index: -2;
+      background: var(--exp-img) var(--exp-pos, center) / cover no-repeat;
+      filter: grayscale(1) contrast(1.08) brightness(.95);
+      transition: opacity .6s ease, filter .6s ease, transform 1.2s cubic-bezier(.2,.7,.2,1);
+      /* desktop: photo lives in the right-hand panel, fading into the card */
+      inset: 0 0 0 58%; opacity: .5;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+              mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+    }
+    .exp-card::after {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg, var(--bg) 0%, transparent 22%, transparent 78%, var(--bg) 100%);
+      opacity: .45;
+    }
+    .exp-card:hover::before { opacity: .8; filter: grayscale(.25) contrast(1.05) brightness(1.05); transform: scale(1.04); }
+    :root.light-mode .exp-card::before { opacity: .45; }
+    :root.light-mode .exp-card:hover::before { opacity: .7; }
+    @media (min-width: 901px) {
+      .exp-card .exp-body { padding-right: 30%; }
+    }
+    /* tablet + mobile: photo becomes a banner strip above the content */
+    @media (max-width: 900px) {
+      .exp-card { flex-direction: column; gap: .8rem; padding-top: 7.5rem; }
+      .exp-card::before {
+        inset: 0 0 auto 0; height: 9.5rem; opacity: .55;
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+                mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+      }
+      .exp-card::after { display: none; }
+      .exp-card .exp-logo { box-shadow: 0 4px 18px rgba(0,0,0,.45); }
+      :root.light-mode .exp-card::before { opacity: .4; }
+    }
+    @media (prefers-reduced-motion: reduce) { .exp-card::before { transition: none; } .exp-card:hover::before { transform: none; } }
 
     /* ── PROJECTS ── */
     #projects { background: var(--bg); }
@@ -881,19 +981,36 @@
     <p class="section-label reveal">01 // About</p>
     <h2 class="section-title reveal">Who I Am</h2>
     <div class="about-grid">
-      <div class="about-text reveal">
-        <p>I am a <strong class="about-strong">Bachelor of Science in Information Technology</strong> student from Polytechnic University of the Philippines – Sto. Tomas Campus with strong interests in software development, artificial intelligence, cybersecurity, and project management.</p>
-        <br/>
-        <p>I enjoy building technology-driven solutions, leading collaborative projects, and continuously learning emerging technologies that create real-world impact. Currently serving as <strong class="about-strong">Vice President External</strong> at the PUP STC Computer Society and co-founder of <strong class="about-strong">LIQ Solutions</strong>.</p>
+      <div class="about-left">
+        <div class="about-text reveal">
+          <p>I am a <strong class="about-strong">Bachelor of Science in Information Technology</strong> student from Polytechnic University of the Philippines – Sto. Tomas Campus with strong interests in software development, artificial intelligence, cybersecurity, and project management.</p>
+          <br/>
+          <p>I enjoy building technology-driven solutions, leading collaborative projects, and continuously learning emerging technologies that create real-world impact. Currently serving as <strong class="about-strong">Vice President External</strong> at the PUP STC Computer Society and co-founder of <strong class="about-strong">LIQ Solutions</strong>.</p>
+        </div>
+
+        <div class="about-focus">
+          <div class="focus-card reveal"><span class="focus-ico"><i class="bi bi-code-slash"></i></span><div><p class="focus-title">Software Development</p><p class="focus-desc">Web apps and systems built end to end.</p></div></div>
+          <div class="focus-card reveal" style="transition-delay:.08s"><span class="focus-ico"><i class="bi bi-cpu"></i></span><div><p class="focus-title">Artificial Intelligence</p><p class="focus-desc">Applying ML to real-world problems.</p></div></div>
+          <div class="focus-card reveal" style="transition-delay:.16s"><span class="focus-ico"><i class="bi bi-shield-lock"></i></span><div><p class="focus-title">Cybersecurity</p><p class="focus-desc">CTFs, secure systems and awareness.</p></div></div>
+          <div class="focus-card reveal" style="transition-delay:.24s"><span class="focus-ico"><i class="bi bi-kanban"></i></span><div><p class="focus-title">Project Management</p><p class="focus-desc">Agile planning, delivery and leadership.</p></div></div>
+        </div>
+
+        <div class="about-stats reveal">
+          <div class="stat"><p class="stat-num"><span data-count="exp-card">0</span></p><p class="stat-label">Leadership Roles</p></div>
+          <div class="stat"><p class="stat-num"><span data-count="proj-card">0</span></p><p class="stat-label">Projects Built</p></div>
+          <div class="stat"><p class="stat-num"><span data-count="skill-tag">0</span></p><p class="stat-label">Skills &amp; Tools</p></div>
+        </div>
       </div>
+
       <div class="info-card reveal">
-        <div class="info-item"><i class="bi bi-geo-alt"></i><span>PUP – Sto. Tomas Campus, Philippines</span></div>
-        <div class="info-item"><i class="bi bi-envelope"></i><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></div>
-        <div class="info-item"><i class="bi bi-github"></i><a href="https://github.com/MarckJedrickMabalot" target="_blank">github.com/MarckJedrickMabalot</a></div>
-        <div class="info-item"><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/marck-jedrick-mabalot-145821403/" target="_blank">linkedin.com/in/marck-jedrick-mabalot</a></div>
-        <div class="info-item"><i class="bi bi-facebook"></i><a href="https://www.facebook.com/MarckJedSM" target="_blank">facebook.com/MarckJedSM</a></div>
-        <div class="info-item"><i class="bi bi-instagram"></i><a href="https://www.instagram.com/attex.h/" target="_blank">instagram.com/attex.h</a></div>
-      </div>
+        <div class="info-head"><span class="info-head-title">// Get in touch</span><span class="info-head-dot" aria-hidden="true"></span></div>
+        <div class="info-list">
+          <div class="info-item"><i class="bi bi-geo-alt"></i><span>PUP – Sto. Tomas Campus, Philippines</span></div>
+          <div class="info-item is-link"><i class="bi bi-envelope"></i><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></div>
+          <div class="info-item is-link"><i class="bi bi-github"></i><a href="https://github.com/MarckJedrickMabalot" target="_blank" rel="noopener">github.com/MarckJedrickMabalot</a></div>
+          <div class="info-item is-link"><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/marck-jedrick-mabalot-145821403/" target="_blank" rel="noopener">linkedin.com/in/marck-jedrick-mabalot</a></div>
+          <div class="info-item is-link"><i class="bi bi-facebook"></i><a href="https://www.facebook.com/MarckJedSM" target="_blank" rel="noopener">facebook.com/MarckJedSM</a></div>
+          <div class="info-item is-link"><i class="bi bi-instagram"></i><a href="https://www.instagram.com/attex.h/" target="_blank" rel="noopener">instagram.com/attex.h</a></div>
     </div>
   </div>
 </section>
@@ -950,18 +1067,18 @@
     <p class="section-label reveal">03 // Experience</p>
     <h2 class="section-title reveal">Work &amp; Leadership</h2>
 
-    <div class="exp-card reveal">
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-vp.jpg'); --exp-pos:center 55%;">
       <img src="Assets/Images/comsocLogo.jpg" alt="Computer Society Logo" class="exp-logo"/>
       <div class="exp-body">
         <p class="exp-role">Vice President for External Affairs</p>
         <p class="exp-org">Computer Society – PUP Sto. Tomas Campus &nbsp;|&nbsp; 2026 – 2027 | <a href="https://www.facebook.com/PUPSTCCS" target="_blank" style="color:var(--cyan)">FB Page</a></p>
         <div class="exp-desc">
           <ul>
-            <li>Secured sponsorships from external partners to fund and support the society's seminars, competitions, and flagship events.</li>
-            <li>Led event preparations end to end, coordinating logistics, program flow, speakers, and on-the-day execution.</li>
-            <li>Mentored committee heads on planning, delegation, and stakeholder communication to strengthen the organization's leadership pipeline.</li>
-            <li>Built and maintained partnerships with other student organizations, industry contacts, and external stakeholders.</li>
-            <li>Represented the society in external engagements as the main point of contact for sponsors and partner organizations.</li>
+            <li>Secured sponsorships to fund the society’s major events and competitions..</li>
+            <li>Directed end-to-end event planning, logistics, and on-site execution.</li>
+            <li>Mentored committee heads to build the organization's leadership pipeline.</li>
+            <li>Built partnerships with student organizations, industry contacts, and external stakeholders.</li>
+            <li>Represented the society externally as the main point of contact for sponsors and partner organizations.</li>
           </ul>
         </div>
         <div class="exp-tags">
@@ -974,18 +1091,18 @@
       </div>
     </div>
 
-    <div class="exp-card reveal">
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-erc.jpg'); --exp-pos:center 40%;">
       <img src="Assets/Images/ERC.png" alt="ERC Logo" class="exp-logo"/>
       <div class="exp-body">
         <p class="exp-role">Head of Educational &amp; Research Committee</p>
         <p class="exp-org">Computer Society – PUP Sto. Tomas Campus &nbsp;|&nbsp; 2025 – 2026 | <a href="https://www.facebook.com/PUPSTCCS" target="_blank" style="color:var(--cyan)">FB Page</a></p>
         <div class="exp-desc">
           <ul>
-            <li>Led and coordinated educational and technology-focused initiatives for BSIT students.</li>
-            <li>Organized <em>"From Algorithms to Intelligence"</em> — a seminar on AI systems and machine learning.</li>
-            <li>Organized <em>"Ctrl+Alt+Lead: Project Management for the IT Generation"</em> — a seminar on modern software testing, project management, and their real-world applications.</li>
-            <li>Organized <em>EduCTF: 2026 Comsoc Hacking Competition</em> — a school-wide cybersecurity event.</li>
-            <li>Collaborated with officers, speakers, and committees for successful event execution.</li>
+            <li>Led educational and tech initiatives for BSIT students.</li>
+            <li>Organized <em>"From Algorithms to Intelligence,"</em> a seminar on AI and machine learning.</li>
+            <li>Organized <em>"Ctrl+Alt+Lead,"</em> a seminar on software testing and project management.</li>
+            <li>Organized <em>EduCTF: 2026 Comsoc Hacking Competition</em>, a school-wide cybersecurity event.</li>
+            <li>Collaborated with officers, speakers, and committees to execute events.</li>
           </ul>
         </div>
         <div class="exp-tags">
@@ -997,10 +1114,10 @@
       </div>
     </div>
 
-    <div class="exp-card reveal">
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-liq.jpg'); --exp-pos:center 25%;">
       <img src="Assets/Images/LIQ.jpg" alt="LIQ Logo" class="exp-logo"/>
       <div class="exp-body">
-        <p class="exp-role">Co-Founder / Head Developer / Project Manager</p>
+        <p class="exp-role">Co-Founder / Project Manager</p>
         <p class="exp-org">LIQ Solutions (Startup) &nbsp;&bull;&nbsp; <a href="https://www.facebook.com/profile.php?id=61573990467672" target="_blank" style="color:var(--cyan)">FB Page</a></p>
         <div class="exp-desc">
           <p>Co-founded LIQ Solutions, a startup focused on building digital tools and systems that help businesses improve efficiency, streamline operations, and accelerate growth.</p>
@@ -1021,7 +1138,7 @@
       </div>
     </div>
 
-    <div class="exp-card reveal">
+    <div class="exp-card reveal" style="--exp-img:url('Assets/Images/exp-bg-mant.jpg'); --exp-pos:center 35%;">
       <img src="Assets/Images/MgaApoNiTomasLogo.jpg" alt="Mga Apo ni Tomas Logo" class="exp-logo"/>
       <div class="exp-body">
         <p class="exp-role">President</p>
@@ -1534,6 +1651,30 @@
       setTimeout(() => spark.remove(), 600);
     }
   });
+</script>
+<script>
+/* About stats: count real items on the page, animate when scrolled into view */
+(function () {
+  const nums = document.querySelectorAll('[data-count]');
+  if (!nums.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target;
+      const target = document.querySelectorAll('.' + el.dataset.count).length;
+      if (reduce || target < 2) { el.textContent = target; return; }
+      const t0 = performance.now(), dur = 1100;
+      (function tick(t) {
+        const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(target * e);
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }, { threshold: .6 });
+  nums.forEach(n => io.observe(n));
+})();
 </script>
 </body>
 </html>
