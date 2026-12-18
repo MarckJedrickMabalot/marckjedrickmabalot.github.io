@@ -3,237 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Leadership and work experiences of Marck Jedrick S. Mabalot." />
   <title>Marck Jedrick S. Mabalot — Experiences</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
   <link rel="icon" type="image/png" href="Assets/Images/brand/Logo.png">
   <style>
-    :root {
-      --bg: #040810;
-      --surface: #0a1628;
-      --surface2: #0f1e35;
-      --cyan: #4F8EF7;
-      --green: #34d399;
-      --text: #ccd9ec;
-      --muted: #5b7899;
-      --border: rgba(79,142,247,0.15);
-      --font-display: 'Syne', sans-serif;
-      --font-mono: 'Share Tech Mono', monospace;
+    :root { --bg:#040810; --surface:#0a1628; --surface2:#0f1e35; --cyan:#4F8EF7; --green:#34d399; --text:#ccd9ec; --muted:#5b7899; --border:rgba(79,142,247,0.15); --heading:#fff; --font-display:'Syne',sans-serif; --font-mono:'Share Tech Mono',monospace; }
+    :root.light-mode { --bg:#eef2f6; --surface:#ffffff; --surface2:#e4ebf1; --cyan:#1a56db; --green:#059669; --text:#1e293b; --muted:#64748b; --border:rgba(26,86,219,0.12); --heading:#1e293b; }
+    :root.light-mode body::before { opacity:.15; }
+    *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+    html{ scroll-behavior:smooth; scroll-padding-top:84px; }
+    body{ background:var(--bg); color:var(--text); font-family:var(--font-display); overflow-x:hidden; }
+    body::before{ content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:9999; opacity:.4; }
+    nav{ position:fixed; top:0; width:100%; z-index:1000; background:rgba(4,8,16,.88); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); padding:.9rem 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+    .light-mode nav{ background:rgba(248,250,252,.9); }
+    .nav-brand{ display:flex; align-items:center; text-decoration:none; }
+    .nav-brand-logo{ height:36px; width:auto; border-radius:4px; object-fit:contain; filter:brightness(1.15); }
+    .nav-right{ display:flex; align-items:center; gap:1rem; }
+    .nav-links{ display:flex; gap:1.5rem; list-style:none; margin:0; padding:0; }
+    .nav-links a{ color:var(--muted); font-size:.85rem; text-decoration:none; letter-spacing:.08em; text-transform:uppercase; transition:color .2s; }
+    .nav-links a:hover{ color:var(--cyan); }
+    .nav-links a.active{ color:var(--cyan); position:relative; }
+    .nav-links a.active::after{ content:''; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:var(--cyan); border-radius:2px; }
+    .nav-toggle{ display:none; background:none; border:none; color:var(--cyan); font-size:1.4rem; cursor:pointer; }
+    .theme-toggle{ background:transparent; border:1px solid var(--border); color:var(--cyan); padding:.4rem .8rem; border-radius:4px; cursor:pointer; transition:background .3s, transform .2s; font-size:1rem; }
+    .theme-toggle:hover{ background:rgba(79,142,247,.10); transform:translateY(-2px); }
+    @media (max-width:768px){ .nav-links{ display:none; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:rgba(4,8,16,.97); padding:1rem 1.5rem; border-bottom:1px solid var(--border); gap:1rem; } .light-mode .nav-links{ background:rgba(248,250,252,.97); } .nav-links.open{ display:flex; } .nav-toggle{ display:block; } }
+
+    section{ padding:5rem 1.5rem; }
+    .section-label{ font-family:var(--font-mono); color:var(--cyan); font-size:.75rem; letter-spacing:.25em; text-transform:uppercase; margin-bottom:.5rem; display:flex; align-items:center; gap:.75rem; }
+    .section-label::after{ content:''; flex:1; max-width:120px; height:1px; background:linear-gradient(90deg,var(--cyan),transparent); opacity:.5; }
+    .section-title{ font-size:clamp(1.8rem,4vw,2.8rem); font-weight:800; color:var(--heading); line-height:1.1; margin-bottom:2rem; }
+
+    .exp-list{ display:flex; flex-direction:column; gap:1.5rem; max-width:1100px; margin:0 auto; }
+    .exp-card{
+      display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+      background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden;
+      transition:border-color .25s, box-shadow .25s, transform .25s;
     }
-    :root.light-mode {
-      --bg: #eef2f6;
-      --surface: #ffffff;
-      --surface2: #e4ebf1;
-      --cyan: #1a56db;
-      --green: #059669;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: rgba(26,86,219,0.12);
+    .exp-card:hover{ border-color:var(--cyan); transform:translateY(-3px); box-shadow:0 14px 34px rgba(79,142,247,.12); }
+
+    /* Media / carousel - fixed frame, whole image visible */
+    .exp-media{ position:relative; background:#060b14; height:360px; min-height:360px; border-right:1px solid var(--border); overflow:hidden; }
+    .light-mode .exp-media{ background:#dfe8f2; }
+    .exp-media .carousel, .exp-media .carousel-inner, .exp-media .carousel-item{ height:100%; }
+    .exp-media .carousel-item{ background:#060b14; }
+    .light-mode .exp-media .carousel-item{ background:#dfe8f2; }
+    .exp-media .carousel-item.active,.exp-media .carousel-item-next,.exp-media .carousel-item-prev{ display:flex; align-items:center; justify-content:center; }
+    .exp-media .carousel-item img{
+      width:100%; height:100%;
+      object-fit:contain; object-position:center; display:block; padding:10px;
     }
-    :root.light-mode body::before { opacity: 0.15; }
-    :root.light-mode .experience-card:hover { box-shadow: 0 10px 30px rgba(26,86,219,0.13); }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-display);
-      overflow-x: hidden;
+    .exp-media .carousel-control-prev,.exp-media .carousel-control-next{ width:12%; opacity:.9; }
+    .exp-media .carousel-control-prev-icon,.exp-media .carousel-control-next-icon{
+      width:34px; height:34px; background-color:rgba(4,8,16,.55);
+      border:1px solid rgba(255,255,255,.15); border-radius:50%; background-size:50%; backdrop-filter:blur(4px);
     }
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 9999; opacity: .4;
+    .exp-counter{
+      position:absolute; top:12px; right:12px; z-index:5;
+      background:rgba(4,8,16,.72); color:#dceaff; font-size:.66rem; font-weight:700;
+      padding:.28rem .6rem; border-radius:999px; font-family:var(--font-mono);
+      border:1px solid rgba(255,255,255,.12); pointer-events:none;
     }
-    nav {
-      position: fixed; top: 0; width: 100%; z-index: 1000;
-      background: rgba(4,8,16,.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: .9rem 1.5rem;
-      display: flex; align-items: center; justify-content: space-between;
+    .exp-dots{ position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:6px; z-index:5; margin:0; padding:0; list-style:none; }
+    .exp-dots button{ width:7px; height:7px; border-radius:50%; border:0; padding:0; background:rgba(255,255,255,.35); transition:all .2s; }
+    .exp-dots button.active{ background:var(--cyan); transform:scale(1.15); }
+
+    /* Content */
+    .exp-body{ padding:1.6rem 1.6rem 1.5rem; display:flex; flex-direction:column; justify-content:center; min-width:0; }
+    .exp-top{ display:flex; gap:12px; align-items:flex-start; margin-bottom:1rem; }
+    .exp-avatar{ width:44px; height:44px; border-radius:10px; object-fit:cover; background:#fff; border:1px solid var(--border); flex-shrink:0; }
+    .exp-avatar.contain{ object-fit:contain; padding:5px; }
+    .exp-role{ font-size:1.18rem; font-weight:800; color:var(--heading); line-height:1.25; margin:0; }
+    .exp-company{ font-size:.78rem; color:var(--cyan); font-family:var(--font-mono); margin-top:.35rem; line-height:1.5; }
+    .exp-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin-top:.75rem; }
+    .exp-date{ font-family:var(--font-mono); font-size:.66rem; letter-spacing:.06em; color:var(--muted); background:rgba(79,142,247,.07); border:1px solid var(--border); padding:.28rem .6rem; border-radius:999px; }
+    .exp-count{ font-family:var(--font-mono); font-size:.66rem; color:var(--muted); display:inline-flex; align-items:center; gap:.35rem; }
+    .exp-points{ margin:0; padding-left:1.1rem; }
+    .exp-points li{ margin-bottom:.55rem; font-size:.88rem; line-height:1.7; color:var(--text); }
+    .exp-points li:last-child{ margin-bottom:0; }
+    .exp-points li::marker{ color:var(--cyan); }
+
+    @media (max-width: 900px){
+      .exp-card{ grid-template-columns:1fr; }
+      .exp-media{ height:320px; min-height:320px; border-right:none; border-bottom:1px solid var(--border); }
     }
-    .light-mode nav {
-      background: rgba(248, 250, 252, 0.9);
+    @media (max-width: 560px){
+      section{ padding:4.5rem 1rem; }
+      .exp-media{ height:250px; min-height:250px; }
+      .exp-media .carousel-item img{ padding:8px; }
+      .exp-body{ padding:1.15rem 1rem 1.2rem; }
+      .exp-role{ font-size:1.04rem; }
+      .exp-points li{ font-size:.83rem; line-height:1.65; margin-bottom:.45rem; }
     }
-    .nav-brand { display: flex; align-items: center; text-decoration: none; }
-    .nav-brand-logo {
-      height: 36px; width: auto; border-radius: 4px;
-      object-fit: contain; filter: brightness(1.15);
-    }
-    .nav-right { display: flex; align-items: center; gap: 1rem; }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted); font-size: .85rem; text-decoration: none;
-      letter-spacing: .08em; text-transform: uppercase;
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--cyan); }
-    .nav-links a.active { color: var(--cyan); }
-    .nav-toggle { display: none; background: none; border: none; color: var(--cyan); font-size: 1.4rem; cursor: pointer; }
-    .theme-toggle {
-      background: transparent; border: 1px solid var(--border);
-      color: var(--cyan); padding: 0.4rem 0.8rem; border-radius: 4px;
-      cursor: pointer; transition: background 0.3s, transform 0.2s;
-      font-size: 1rem;
-    }
-    .theme-toggle:hover { background: rgba(0,255,231,.08); transform: translateY(-2px); }
-    @media (max-width: 768px) {
-      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(4,8,16,.97); padding: 1rem 1.5rem; border-bottom: 1px solid var(--border); gap: 1rem; }
-      .light-mode .nav-links {
-        background: rgba(248, 250, 252, 0.97);
-      }
-      .nav-links.open { display: flex; }
-      .nav-toggle { display: block; }
-    }
-    section { padding: 5rem 1.5rem; }
-    .section-label {
-      font-family: var(--font-mono); color: var(--cyan);
-      font-size: .75rem; letter-spacing: .25em;
-      text-transform: uppercase; margin-bottom: .5rem;
-    }
-    .section-title {
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 800; color: #fff; margin-bottom: 2.5rem;
-    }
-    .light-mode .section-title {
-      color: #1e293b;
-    }
-    .light-mode .experience-title {
-      color: #1e293b;
-    }
-    .experiences-container {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 2rem;
-    }
-    .experience-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--cyan);
-      border-radius: 0 12px 12px 0;
-      padding: 2rem;
-      transition: transform .25s, box-shadow .25s;
-    }
-    .experience-card:hover {
-      transform: translateX(6px);
-      box-shadow: -4px 0 30px rgba(0,255,231,.15);
-    }
-    .experience-header {
-      display: flex; gap: 1.5rem; align-items: start; flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-    .experience-icon {
-      width: 60px; height: 60px; border-radius: 12px;
-      background: var(--surface2); display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .experience-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 12px;
-      padding: 6px;
-    }
-    .experience-title {
-      font-size: 1.5rem; font-weight: 800; color: #fff;
-    }
-    .experience-company {
-      color: var(--cyan); font-family: var(--font-mono);
-      font-size: .9rem; margin: .3rem 0 .8rem;
-    }
-    .experience-date {
-      color: var(--muted); font-family: var(--font-mono);
-      font-size: .8rem; margin-bottom: 1rem;
-    }
-    .experience-details {
-      color: var(--text); line-height: 1.9;
-    }
-    .experience-details ul {
-      padding-left: 1.5rem; margin-top: .7rem;
-    }
-    .experience-details li {
-      margin-bottom: .5rem;
-    }
-    .experience-carousel {
-      margin-top: 1.5rem;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .experience-carousel .carousel-item {
-      height: 350px;
-      background-color: var(--surface2);
-    }
-    .experience-carousel .carousel-item.active,
-    .experience-carousel .carousel-item-next,
-    .experience-carousel .carousel-item-prev {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .experience-carousel .carousel-item img {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-    }
-    .experience-carousel .carousel-control-prev,
-    .experience-carousel .carousel-control-next {
-      z-index: 10;
-    }
-    @media (max-width: 767px) {
-      .experience-carousel .carousel-item {
-        height: 220px;
-        background-color: var(--surface2);
-      }
-      .experience-carousel .carousel-item.active,
-      .experience-carousel .carousel-item-next,
-      .experience-carousel .carousel-item-prev {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .experience-carousel .carousel-item img {
-        max-height: 100%;
-        max-width: 100%;
-        object-fit: contain;
-      }
-      .experience-card {
-        padding: 1.5rem;
-      }
-      .experience-title {
-        font-size: 1.2rem;
-      }
-    }
-    footer {
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-    footer p { color: var(--muted); font-family: var(--font-mono); font-size: .78rem; }
-    footer a { color: var(--cyan); text-decoration: none; }
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
+
+    footer{ background:var(--bg); border-top:1px solid var(--border); padding:2.5rem 1.5rem; text-align:center; }
+    footer p{ color:var(--muted); font-family:var(--font-mono); font-size:.78rem; }
+    footer a{ color:var(--cyan); text-decoration:none; }
+    .back-to-top{ position:fixed; right:1.2rem; bottom:1.2rem; z-index:900; width:44px; height:44px; border-radius:8px; border:1px solid var(--border); background:rgba(10,22,40,.85); color:var(--cyan); display:grid; place-items:center; cursor:pointer; opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity .25s, transform .25s, background .2s, border-color .2s; backdrop-filter:blur(8px); }
+    .back-to-top:hover{ background:rgba(79,142,247,.12); border-color:var(--cyan); transform:translateY(-2px); }
+    .back-to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+    :root.light-mode .back-to-top{ background:rgba(255,255,255,.9); }
+    .reveal{ opacity:0; transform:translateY(28px); transition:opacity .55s ease, transform .55s ease; }
+    .reveal.visible{ opacity:1; transform:none; }
+    ::-webkit-scrollbar{ width:5px; } ::-webkit-scrollbar-track{ background:var(--bg); } ::-webkit-scrollbar-thumb{ background:var(--cyan); border-radius:3px; }
+    @media (prefers-reduced-motion: reduce){ *,*::before,*::after{ animation:none !important; transition:none !important; scroll-behavior:auto !important; } .reveal{ opacity:1 !important; transform:none !important; } }
   </style>
 </head>
 <body>
 <nav>
-  <a href="index.html" class="nav-brand">
-    <img src="Assets/Images/brand/Logo.png" alt="Logo" class="nav-brand-logo"/>
-  </a>
+  <a href="index.html" class="nav-brand"><img src="Assets/Images/brand/Logo.png" alt="Logo" class="nav-brand-logo"/></a>
   <div class="nav-right">
-    <button class="theme-toggle" id="themeToggle"><i class="bi bi-moon"></i></button>
-    <button class="nav-toggle" id="navToggle"><i class="bi bi-list"></i></button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false"><i class="bi bi-moon"></i></button>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-controls="navLinks" aria-expanded="false"><i class="bi bi-list"></i></button>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html">Home</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="education.html">CV</a></li>
-      <li><a href="experiences.html" class="active">Experiences</a></li>
+      <li><a href="experiences.html" class="active" aria-current="page">Experiences</a></li>
       <li><a href="achievements.html">Achievements</a></li>
     </ul>
   </div>
@@ -243,297 +132,233 @@
   <div class="container">
     <p class="section-label reveal">01 // Experiences</p>
     <h2 class="section-title reveal">My Professional Journey</h2>
-    <div class="experiences-container">
-      
-      <!-- Experience 0: VP External Affairs -->
-      <div class="experience-card reveal">
-        <div class="experience-header">
-          <div class="experience-icon">
-            <img src="Assets/Images/brand/comsocLogo.jpg" alt="Computer Society Logo">
-          </div>
-          <div>
-            <h3 class="experience-title">Vice President for External Affairs</h3>
-            <p class="experience-company">Computer Society - PUP Sto. Tomas Campus</p>
-            <p class="experience-date">2026 - 2027</p>
-          </div>
-        </div>
-        <div class="experience-details">
-          <ul>
-            <li>Secured sponsorships from external partners to fund and support the society's seminars, competitions, and flagship events</li>
-            <li>Led event preparations end to end, coordinating logistics, program flow, speakers, and on-the-day execution</li>
-            <li>Mentored committee heads on planning, delegation, and stakeholder communication to strengthen the organization's leadership pipeline</li>
-            <li>Built and maintained partnerships with other student organizations, industry contacts, and external stakeholders</li>
-            <li>Represented the society in external engagements as the main point of contact for sponsors and partner organizations</li>
-          </ul>
-        </div>
-      </div>
 
-      <!-- Experience 1 -->
-      <div class="experience-card reveal">
-        <div class="experience-header">
-          <div class="experience-icon">
-            <img src="Assets/Images/brand/ERC.png" alt="ERC Logo">
-          </div>
-          <div>
-            <h3 class="experience-title">Head of Educational & Research Committee</h3>
-            <p class="experience-company">Computer Society - PUP Sto. Tomas Campus</p>
-            <p class="experience-date">2025 - 2026</p>
-          </div>
-        </div>
-        <div class="experience-details">
-          <ul>
-            <li>Led and coordinated educational and technology-focused initiatives for BSIT students</li>
-            <li>Organized "From Algorithms to Intelligence" - a seminar on AI systems and machine learning</li>
-            <li>Organized "Ctrl+Alt+Lead: Project Management for the IT Generation" - a seminar on modern software testing</li>
-            <li>Organized "EduCTF: 2026 COMSOC Hacking Competition" - a school-wide cybersecurity event</li>
-            <li>Collaborated with officers, speakers, and committees for successful event execution</li>
-          </ul>
-        </div>
-        <div class="experience-carousel">
-          <div id="carousel1" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="Assets/Images/experience/erc2.jpg" class="d-block w-100" alt="Event 1">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/erc3.jpg" class="d-block w-100" alt="Event 2">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/erc1.jpg" class="d-block w-100" alt="Event 3">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/From-Algo-Sem.jpg" class="d-block w-100" alt="Event 3">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/erc5.jpg" class="d-block w-100" alt="Event 3">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/EduCTF.jpg" class="d-block w-100" alt="Event 3">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/ctrl-alt-leadsem.jpg" class="d-block w-100" alt="Event 3">
-              </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
-        </div>
-      </div>
+    <div class="exp-list">
 
-      <!-- Experience 2 -->
-      <div class="experience-card reveal">
-        <div class="experience-header">
-          <div class="experience-icon">
-            <img src="Assets/Images/brand/LIQ.jpg" alt="LIQ Logo">
+      <article class="exp-card reveal">
+        <div class="exp-media carousel slide" id="vpCarousel" data-bs-ride="false">
+          <div class="exp-counter"><span class="exp-current">1</span>/6</div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><img src="Assets/Images/experience/vp1.jpg" alt="VP External Affairs photo 1" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/vp2.jpg" alt="VP External Affairs photo 2" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/vp3.jpg" alt="VP External Affairs photo 3" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/vp4.jpg" alt="VP External Affairs photo 4" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/vp5.jpg" alt="VP External Affairs photo 5" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/vp6.jpg" alt="VP External Affairs photo 6" loading="lazy" decoding="async"></div>
           </div>
-          <div>
-            <h3 class="experience-title">Co-Founder / Head Developer / Project Manager</h3>
-            <p class="experience-company">LIQ Solutions (Startup)</p>
-            <p class="experience-date">2025 - Present</p>
+          <button class="carousel-control-prev" type="button" data-bs-target="#vpCarousel" data-bs-slide="prev" aria-label="Previous photo"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#vpCarousel" data-bs-slide="next" aria-label="Next photo"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+          <div class="exp-dots">
+            <button type="button" data-bs-target="#vpCarousel" data-bs-slide-to="0" class="active" aria-label="Photo 1"></button>
+            <button type="button" data-bs-target="#vpCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
+            <button type="button" data-bs-target="#vpCarousel" data-bs-slide-to="2" aria-label="Photo 3"></button>
+            <button type="button" data-bs-target="#vpCarousel" data-bs-slide-to="3" aria-label="Photo 4"></button>
+            <button type="button" data-bs-target="#vpCarousel" data-bs-slide-to="4" aria-label="Photo 5"></button>
+            <button type="button" data-bs-target="#vpCarousel" data-bs-slide-to="5" aria-label="Photo 6"></button>
           </div>
         </div>
-        <div class="experience-details">
-          <ul>
-            <li>Leading development planning and project coordination</li>
-            <li>Designing and managing system workflows</li>
-            <li>Collaborating with developers and designers</li>
-            <li>Creating wireframes and project prototypes</li>
-            <li>Managing timelines and technical documentation</li>
+        <div class="exp-body">
+          <div class="exp-top">
+            <img class="exp-avatar" src="Assets/Images/brand/comsocLogo.jpg" alt="Computer Society logo"/>
+            <div>
+              <p class="exp-role">VP for External Affairs</p>
+              <p class="exp-company">Computer Society · PUP Sto. Tomas</p>
+              <div class="exp-meta"><span class="exp-date">2026 – 2027</span><span class="exp-count"><i class="bi bi-images" aria-hidden="true"></i> 6 photos</span></div>
+            </div>
+          </div>
+          <ul class="exp-points">
+            <li>Secured sponsors for seminars, competitions, and flagship events.</li>
+            <li>Led event planning and on-the-day execution.</li>
+            <li>Mentored committee heads on planning and communication.</li>
+            <li>Built partnerships with organizations and industry contacts.</li>
           </ul>
         </div>
-        <div class="experience-carousel">
-          <div id="carousel2" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="Assets/Images/experience/liq2.png" class="d-block w-100" alt="LIQ 1">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/liq1.png" class="d-block w-100" alt="LIQ 2">
-              </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carousel2" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carousel2" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      </article>
 
-      <!-- Experience 3 -->
-      <div class="experience-card reveal">
-        <div class="experience-header">
-          <div class="experience-icon">
-            <img src="Assets/Images/brand/MgaApoNiTomasLogo.jpg" alt="Mga Apo ni Tomas Logo">
+      <article class="exp-card reveal">
+        <div class="exp-media carousel slide" id="ercCarousel" data-bs-ride="false">
+          <div class="exp-counter"><span class="exp-current">1</span>/7</div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><img src="Assets/Images/experience/erc2.jpg" alt="ERC event photo 1" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/erc3.jpg" alt="ERC event photo 2" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/erc1.jpg" alt="ERC event photo 3" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/From-Algo-Sem.jpg" alt="From Algorithms to Intelligence seminar" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/erc5.jpg" alt="ERC event photo 5" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/EduCTF.jpg" alt="EduCTF 2026" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/ctrl-alt-leadsem.jpg" alt="Ctrl+Alt+Lead seminar" loading="lazy" decoding="async"></div>
           </div>
-          <div>
-            <h3 class="experience-title">President</h3>
-            <p class="experience-company">Mga Apo ni Tomas Youth Organization</p>
-            <p class="experience-date">2024 - Present</p>
+          <button class="carousel-control-prev" type="button" data-bs-target="#ercCarousel" data-bs-slide="prev" aria-label="Previous photo"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#ercCarousel" data-bs-slide="next" aria-label="Next photo"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+          <div class="exp-dots">
+            <button type="button" data-bs-target="#ercCarousel" data-bs-slide-to="0" class="active" aria-label="Photo 1"></button>
+            <button type="button" data-bs-target="#ercCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
+            <button type="button" data-bs-target="#ercCarousel" data-bs-slide-to="2" aria-label="Photo 3"></button>
+            <button type="button" data-bs-target="#ercCarousel" data-bs-slide-to="3" aria-label="Photo 4"></button>
+            <button type="button" data-bs-target="#ercCarousel" data-bs-slide-to="4" aria-label="Photo 5"></button>
+            <button type="button" data-bs-target="#ercCarousel" data-bs-slide-to="5" aria-label="Photo 6"></button>
+            <button type="button" data-bs-target="#ercCarousel" data-bs-slide-to="6" aria-label="Photo 7"></button>
           </div>
         </div>
-        <div class="experience-details">
-          <ul>
-            <li>Drafted and organized bylaws for the organization</li>
-            <li>Led events and created accomplishment reports</li>
+        <div class="exp-body">
+          <div class="exp-top">
+            <img class="exp-avatar contain" src="Assets/Images/brand/ERC.png" alt="ERC logo"/>
+            <div>
+              <p class="exp-role">Head of Educational &amp; Research Committee</p>
+              <p class="exp-company">Computer Society · PUP Sto. Tomas</p>
+              <div class="exp-meta"><span class="exp-date">2025 – 2026</span><span class="exp-count"><i class="bi bi-images" aria-hidden="true"></i> 7 photos</span></div>
+            </div>
+          </div>
+          <ul class="exp-points">
+            <li>Led educational and tech initiatives for BSIT students.</li>
+            <li>Organized "From Algorithms to Intelligence" (AI/ML seminar).</li>
+            <li>Organized "Ctrl+Alt+Lead" (project management seminar).</li>
+            <li>Organized "EduCTF 2026" (school-wide cybersecurity CTF).</li>
           </ul>
         </div>
-        <div class="experience-carousel">
-          <div id="carousel3" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="Assets/Images/experience/mant1.jpeg" class="d-block w-100" alt="Org 1">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/mant2.jpeg" class="d-block w-100" alt="Org 2">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/mant3.jpg" class="d-block w-100" alt="Org 3">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/experience/mant4.jpeg" class="d-block w-100" alt="Org 3">
-              </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carousel3" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carousel3" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      </article>
 
-      <!-- Experience 4 -->
-      <div class="experience-card reveal">
-        <div class="experience-header">
-          <div class="experience-icon">
-            <img src="Assets/Images/brand/jolibeelogo.png" alt="Jollibee Logo">
+      <article class="exp-card reveal">
+        <div class="exp-media carousel slide" id="liqCarousel" data-bs-ride="false">
+          <div class="exp-counter"><span class="exp-current">1</span>/2</div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><img src="Assets/Images/experience/liq2.png" alt="LIQ Solutions photo 1" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/liq1.png" alt="LIQ Solutions photo 2" loading="lazy" decoding="async"></div>
           </div>
-          <div>
-            <h3 class="experience-title">Crew Counter and Drivethru Station</h3>
-            <p class="experience-company">Jollibee</p>
-            <p class="experience-date">2024 - 2025</p>
+          <button class="carousel-control-prev" type="button" data-bs-target="#liqCarousel" data-bs-slide="prev" aria-label="Previous photo"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#liqCarousel" data-bs-slide="next" aria-label="Next photo"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+          <div class="exp-dots">
+            <button type="button" data-bs-target="#liqCarousel" data-bs-slide-to="0" class="active" aria-label="Photo 1"></button>
+            <button type="button" data-bs-target="#liqCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
           </div>
         </div>
-        <div class="experience-details">
-          <ul>
-            <li>Won Best Counter September 17, 2024</li>
-            <li>Won Best Counter January 8, 2025</li>
+        <div class="exp-body">
+          <div class="exp-top">
+            <img class="exp-avatar" src="Assets/Images/brand/LIQ.jpg" alt="LIQ Solutions logo"/>
+            <div>
+              <p class="exp-role">Co-Founder / Head Developer / Project Manager</p>
+              <p class="exp-company">LIQ Solutions (Startup)</p>
+              <div class="exp-meta"><span class="exp-date">2025 – Present</span><span class="exp-count"><i class="bi bi-images" aria-hidden="true"></i> 2 photos</span></div>
+            </div>
+          </div>
+          <ul class="exp-points">
+            <li>Led development planning and project coordination.</li>
+            <li>Designed system workflows and built prototypes.</li>
+            <li>Managed timelines and technical documentation.</li>
           </ul>
         </div>
-        <div class="experience-carousel">
-          <div id="carousel4" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-              <div class="carousel-item active">
-                <img src="Assets/Images/experience/jb1.jpg" class="d-block w-100" alt="Jollibee 1">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/achievements/BestCounterSept.jpg" class="d-block w-100" alt="Jollibee 2">
-              </div>
-              <div class="carousel-item">
-                <img src="Assets/Images/achievements/BestCounterJan.jpg" class="d-block w-100" alt="Jollibee 3">
-              </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carousel4" data-bs-slide="prev">
-              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carousel4" data-bs-slide="next">
-              <span class="carousel-control-next-icon" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-media carousel slide" id="mantCarousel" data-bs-ride="false">
+          <div class="exp-counter"><span class="exp-current">1</span>/4</div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><img src="Assets/Images/experience/mant1.jpeg" alt="Mga Apo ni Tomas photo 1" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/mant2.jpeg" alt="Mga Apo ni Tomas photo 2" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/mant3.jpg" alt="Mga Apo ni Tomas photo 3" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/experience/mant4.jpeg" alt="Mga Apo ni Tomas photo 4" loading="lazy" decoding="async"></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#mantCarousel" data-bs-slide="prev" aria-label="Previous photo"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#mantCarousel" data-bs-slide="next" aria-label="Next photo"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+          <div class="exp-dots">
+            <button type="button" data-bs-target="#mantCarousel" data-bs-slide-to="0" class="active" aria-label="Photo 1"></button>
+            <button type="button" data-bs-target="#mantCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
+            <button type="button" data-bs-target="#mantCarousel" data-bs-slide-to="2" aria-label="Photo 3"></button>
+            <button type="button" data-bs-target="#mantCarousel" data-bs-slide-to="3" aria-label="Photo 4"></button>
           </div>
         </div>
-      </div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <img class="exp-avatar" src="Assets/Images/brand/MgaApoNiTomasLogo.jpg" alt="Mga Apo ni Tomas logo"/>
+            <div>
+              <p class="exp-role">President</p>
+              <p class="exp-company">Mga Apo ni Tomas Youth Organization</p>
+              <div class="exp-meta"><span class="exp-date">2024 – Present</span><span class="exp-count"><i class="bi bi-images" aria-hidden="true"></i> 4 photos</span></div>
+            </div>
+          </div>
+          <ul class="exp-points">
+            <li>Drafted and organized the organization bylaws.</li>
+            <li>Led events and prepared accomplishment reports.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="exp-card reveal">
+        <div class="exp-media carousel slide" id="jbCarousel" data-bs-ride="false">
+          <div class="exp-counter"><span class="exp-current">1</span>/3</div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><img src="Assets/Images/experience/jb1.jpg" alt="Jollibee work photo" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/achievements/BestCounterSept.jpg" alt="Best Counter award September 17, 2024" loading="lazy" decoding="async"></div>
+            <div class="carousel-item"><img src="Assets/Images/achievements/BestCounterJan.jpg" alt="Best Counter award January 8, 2025" loading="lazy" decoding="async"></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#jbCarousel" data-bs-slide="prev" aria-label="Previous photo"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#jbCarousel" data-bs-slide="next" aria-label="Next photo"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+          <div class="exp-dots">
+            <button type="button" data-bs-target="#jbCarousel" data-bs-slide-to="0" class="active" aria-label="Photo 1"></button>
+            <button type="button" data-bs-target="#jbCarousel" data-bs-slide-to="1" aria-label="Photo 2"></button>
+            <button type="button" data-bs-target="#jbCarousel" data-bs-slide-to="2" aria-label="Photo 3"></button>
+          </div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-top">
+            <img class="exp-avatar contain" src="Assets/Images/brand/jolibeelogo.png" alt="Jollibee logo"/>
+            <div>
+              <p class="exp-role">Crew (Counter &amp; Drive-Thru)</p>
+              <p class="exp-company">Jollibee</p>
+              <div class="exp-meta"><span class="exp-date">2024 – 2025</span><span class="exp-count"><i class="bi bi-images" aria-hidden="true"></i> 3 photos</span></div>
+            </div>
+          </div>
+          <ul class="exp-points">
+            <li>Best Counter — Sept 17, 2024.</li>
+            <li>Best Counter — Jan 8, 2025.</li>
+          </ul>
+        </div>
+      </article>
 
     </div>
   </div>
 </section>
 
 <footer>
-  <p>Designed & Built by <a href="index.html">Marck Jedrick S. Mabalot</a></p>
-  <p style="margin-top:.4rem;">mabalotmarckjedrick@gmail.com</p>
+  <p>Designed &amp; Built by <a href="index.html">Marck Jedrick S. Mabalot</a></p>
+  <p style="margin-top:.4rem;"><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></p>
 </footer>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // Theme Toggle
   const themeToggle = document.getElementById('themeToggle');
   const savedTheme = localStorage.getItem('portfolioTheme');
-  if (savedTheme) {
-    document.documentElement.classList.add(savedTheme);
-    updateThemeIcon();
+  if (savedTheme) document.documentElement.classList.add(savedTheme);
+  function updateThemeIcon() {
+    const isLight = document.documentElement.classList.contains('light-mode');
+    themeToggle.innerHTML = isLight ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
+    themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    themeToggle.setAttribute('aria-pressed', String(isLight));
   }
-
+  updateThemeIcon();
   themeToggle.addEventListener('click', () => {
     document.documentElement.classList.toggle('light-mode');
-    const isLight = document.documentElement.classList.contains('light-mode');
-    localStorage.setItem('portfolioTheme', isLight ? 'light-mode' : '');
+    localStorage.setItem('portfolioTheme', document.documentElement.classList.contains('light-mode') ? 'light-mode' : '');
     updateThemeIcon();
   });
-
-  function updateThemeIcon() {
-    themeToggle.innerHTML = document.documentElement.classList.contains('light-mode')
-      ? '<i class="bi bi-sun"></i>'
-      : '<i class="bi bi-moon"></i>';
-  }
-
-  // Navbar Toggle
-  document.getElementById('navToggle').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
-  });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
-  });
-  // Track which carousels have been initialized
-  const initializedCarousels = new Set();
-
-  function initCarouselsInCard(card) {
-    card.querySelectorAll('.carousel').forEach(el => {
-      if (!initializedCarousels.has(el.id)) {
-        initializedCarousels.add(el.id);
-        // Force a reflow so Bootstrap reads correct dimensions
-        el.style.display = 'none';
-        void el.offsetHeight;
-        el.style.display = '';
-        new bootstrap.Carousel(el, { interval: 4000, ride: 'carousel' });
-      }
-    });
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        // Init any carousels inside this newly-visible element
-        initCarouselsInCard(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => { const isOpen = navLinks.classList.toggle('open'); navToggle.setAttribute('aria-expanded', String(isOpen)); });
+  document.querySelectorAll('.nav-links a').forEach(a => { a.addEventListener('click', () => { navLinks.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }); });
+  const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-  // Also init carousels that may already be visible on load
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.carousel').forEach(el => {
-      if (!initializedCarousels.has(el.id)) {
-        initializedCarousels.add(el.id);
-        new bootstrap.Carousel(el, { interval: 4000, ride: 'carousel' });
-      }
-    });
+  document.querySelectorAll('.exp-media.carousel').forEach(carousel => {
+    const total = carousel.querySelectorAll('.carousel-item').length;
+    const counter = carousel.querySelector('.exp-counter');
+    const update = () => { const active = Array.from(carousel.querySelectorAll('.carousel-item')).findIndex(i => i.classList.contains('active')); if (counter) counter.innerHTML = '<span class="exp-current">' + ((active >= 0 ? active : 0) + 1) + '</span>/' + total; };
+    carousel.addEventListener('slid.bs.carousel', update);
+    update();
   });
+  const backToTop = document.getElementById('backToTop');
+  const toggleBackToTop = () => backToTop.classList.toggle('show', window.scrollY > 500);
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  toggleBackToTop();
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 </script>
 </body>
 </html>
