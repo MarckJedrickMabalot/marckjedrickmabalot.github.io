@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Portfolio of Marck Jedrick S. Mabalot — BSIT student, developer, and leader specializing in software development, cybersecurity, and AI."/>
+  <meta name="description" content="Portfolio of Marck Jedrick S. Mabalot — BSIT student and project manager focused on leading teams, planning delivery, and shipping digital products."/>
   <title>Marck Jedrick S. Mabalot — Portfolio</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
@@ -145,15 +145,6 @@
         linear-gradient(rgba(26,86,219,.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(26,86,219,.04) 1px, transparent 1px);
     }
-
-    /* Corner brackets decoration */
-    .hero-corner {
-      position: absolute; width: 60px; height: 60px; pointer-events: none;
-    }
-    .hero-corner--tl { top: 80px; left: 20px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); opacity: 0.3; animation: fadeUp 1s 1s ease both; }
-    .hero-corner--tr { top: 80px; right: 20px; border-top: 2px solid var(--cyan); border-right: 2px solid var(--cyan); opacity: 0.3; animation: fadeUp 1s 1.1s ease both; }
-    .hero-corner--bl { bottom: 40px; left: 20px; border-bottom: 2px solid var(--cyan); border-left: 2px solid var(--cyan); opacity: 0.3; animation: fadeUp 1s 1.2s ease both; }
-    .hero-corner--br { bottom: 40px; right: 20px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); opacity: 0.3; animation: fadeUp 1s 1.3s ease both; }
 
     /* Radial glow that tracks cursor */
     .hero-glow {
@@ -339,6 +330,15 @@
     @keyframes blink {
       0%, 100% { opacity: 1; }
       50% { opacity: 0; }
+    }
+
+    .hero-desc {
+      margin-top: 1rem;
+      max-width: 34rem;
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.65;
+      animation: fadeUp .7s .45s ease both;
     }
 
     /* Stat chips floating near photo */
@@ -952,12 +952,6 @@
   <div class="hero-glow" id="heroGlow"></div>
   <div class="hero-glow2"></div>
   <div class="hero-particles" id="heroParticles"></div>
-  <!-- Corner brackets -->
-  <div class="hero-corner hero-corner--tl"></div>
-  <div class="hero-corner hero-corner--tr"></div>
-  <div class="hero-corner hero-corner--bl"></div>
-  <div class="hero-corner hero-corner--br"></div>
-
   <div class="container">
     <div class="hero-inner">
 
@@ -978,9 +972,11 @@
 
         <!-- Animated role rotator -->
         <div class="hero-roles">
-          <span class="hero-roles-prefix">I build —&nbsp;</span>
-          <span class="hero-role-rotating" id="heroRole">Secure Systems</span>
+          <span class="hero-roles-prefix">I lead —&nbsp;</span>
+          <span class="hero-role-rotating" id="heroRole">Tech Projects</span>
         </div>
+
+        <p class="hero-desc">IT student &amp; project manager turning ideas into shipped products through planning, teamwork, and clear execution.</p>
 
         <div class="hero-btns">
           <a href="#projects" class="btn-primary-c">View Projects</a>
@@ -1001,16 +997,16 @@
       <div class="hero-photo-col" id="heroPhotoCol">
         <!-- Floating stat chips -->
         <div class="hero-stat-chip chip-dost">
-          <i class="bi bi-award"></i>
-          <span>Student Leader</span>
+          <i class="bi bi-kanban"></i>
+          <span>Project Manager</span>
         </div>
         <div class="hero-stat-chip chip-ctf">
-          <i class="bi bi-flag"></i>
-          <span>CTF Competitor</span>
+          <i class="bi bi-people"></i>
+          <span>Team Leader</span>
         </div>
         <div class="hero-stat-chip chip-hack">
           <i class="bi bi-lightning"></i>
-          <span>Hackathon Competitor</span>
+          <span>Hackathon Builder</span>
         </div>
 
         <div class="hero-photo-orbit">
@@ -1042,21 +1038,21 @@
     <div class="about-grid">
       <div class="about-left">
         <div class="about-text reveal">
-          <p>I am a <strong class="about-strong">Bachelor of Science in Information Technology</strong> student from Polytechnic University of the Philippines – Sto. Tomas Campus with strong interests in software development, artificial intelligence, cybersecurity, and project management.</p>
+          <p>I'm a <strong class="about-strong">BS Information Technology</strong> student at PUP Sto. Tomas, focused on <strong class="about-strong">project management</strong> and product delivery.</p>
           <br/>
-          <p>I enjoy building technology-driven solutions, leading collaborative projects, and continuously learning emerging technologies that create real-world impact. Currently serving as <strong class="about-strong">Vice President External</strong> at the PUP STC Computer Society and co-founder of <strong class="about-strong">LIQ Solutions</strong>.</p>
+          <p>I like turning ideas into working products by planning clearly, coordinating teams, and keeping delivery on track. Currently <strong class="about-strong">VP for External Affairs</strong> at PUP STC Computer Society and Co-Founder of <strong class="about-strong">LIQ Solutions</strong>.</p>
         </div>
 
         <div class="about-focus">
-          <div class="focus-card reveal"><span class="focus-ico"><i class="bi bi-code-slash"></i></span><div><p class="focus-title">Software Development</p><p class="focus-desc">Web apps and systems built end to end.</p></div></div>
-          <div class="focus-card reveal" style="transition-delay:.08s"><span class="focus-ico"><i class="bi bi-cpu"></i></span><div><p class="focus-title">Artificial Intelligence</p><p class="focus-desc">Applying ML to real-world problems.</p></div></div>
-          <div class="focus-card reveal" style="transition-delay:.16s"><span class="focus-ico"><i class="bi bi-shield-lock"></i></span><div><p class="focus-title">Cybersecurity</p><p class="focus-desc">CTFs, secure systems and awareness.</p></div></div>
-          <div class="focus-card reveal" style="transition-delay:.24s"><span class="focus-ico"><i class="bi bi-kanban"></i></span><div><p class="focus-title">Project Management</p><p class="focus-desc">Agile planning, delivery and leadership.</p></div></div>
+          <div class="focus-card reveal"><span class="focus-ico"><i class="bi bi-kanban"></i></span><div><p class="focus-title">Project Management</p><p class="focus-desc">Planning, scope, and on-time delivery.</p></div></div>
+          <div class="focus-card reveal" style="transition-delay:.08s"><span class="focus-ico"><i class="bi bi-people"></i></span><div><p class="focus-title">Team Leadership</p><p class="focus-desc">Coordinating people and momentum.</p></div></div>
+          <div class="focus-card reveal" style="transition-delay:.16s"><span class="focus-ico"><i class="bi bi-lightbulb"></i></span><div><p class="focus-title">Product &amp; Strategy</p><p class="focus-desc">Turning needs into clear plans.</p></div></div>
+          <div class="focus-card reveal" style="transition-delay:.24s"><span class="focus-ico"><i class="bi bi-megaphone"></i></span><div><p class="focus-title">Stakeholder Comms</p><p class="focus-desc">Aligning sponsors, teams, and partners.</p></div></div>
         </div>
 
         <div class="about-stats reveal">
           <div class="stat"><p class="stat-num"><span data-count="exp-card">0</span></p><p class="stat-label">Leadership Roles</p></div>
-          <div class="stat"><p class="stat-num">13<sup>+</sup></p><p class="stat-label">Projects Built</p></div>
+          <div class="stat"><p class="stat-num">13<sup>+</sup></p><p class="stat-label">Projects Delivered</p></div>
           <div class="stat"><p class="stat-num"><span data-count="skill-tag">0</span></p><p class="stat-label">Skills &amp; Tools</p></div>
         </div>
       </div>
@@ -1080,27 +1076,8 @@
 <section id="skills">
   <div class="container">
     <p class="section-label reveal">02 // Skills</p>
-    <h2 class="section-title reveal">Technical Arsenal</h2>
+    <h2 class="section-title reveal">How I Work</h2>
     <div class="skills-grid">
-      <div class="skill-group reveal">
-        <p class="skill-group-title"><i class="bi bi-code-slash"></i> &nbsp;Programming &amp; Development</p>
-        <div class="skill-tags">
-          <span class="skill-tag"><i class="bi bi-filetype-py"></i> Python</span>
-          <span class="skill-tag"><i class="bi bi-server"></i> Flask</span>
-          <span class="skill-tag"><i class="bi bi-phone"></i> Dart</span>
-          <span class="skill-tag"><i class="bi bi-braces"></i> C++</span>
-          <span class="skill-tag"><i class="bi bi-braces"></i> C#</span>
-          <span class="skill-tag"><i class="bi bi-filetype-php"></i> PHP</span>
-          <span class="skill-tag"><i class="bi bi-filetype-html"></i> HTML</span>
-          <span class="skill-tag"><i class="bi bi-filetype-css"></i> CSS</span>
-          <span class="skill-tag"><i class="bi bi-filetype-js"></i> JavaScript</span>
-          <span class="skill-tag"><i class="bi bi-bootstrap"></i> Bootstrap</span>
-          <span class="skill-tag"><i class="bi bi-database"></i> MySQL</span>
-          <span class="skill-tag"><i class="bi bi-database"></i> SQLite</span>
-          <span class="skill-tag"><i class="bi bi-cpu"></i> CTurbo</span>
-          <span class="skill-tag"><i class="bi bi-database"></i> PostgreSQL</span>
-        </div>
-      </div>
       <div class="skill-group reveal">
         <p class="skill-group-title"><i class="bi bi-kanban"></i> &nbsp;Project Management</p>
         <div class="skill-tags">
@@ -1109,13 +1086,20 @@
           <span class="skill-tag"><i class="bi bi-columns-gap"></i> GitHub Projects</span>
           <span class="skill-tag"><i class="bi bi-calendar3"></i> Sprint Planning</span>
           <span class="skill-tag"><i class="bi bi-bar-chart-steps"></i> Gantt Charts</span>
-          <span class="skill-tag"><i class="bi bi-file-earmark-text"></i> Technical Documentation</span>
           <span class="skill-tag"><i class="bi bi-people"></i> Team Coordination</span>
           <span class="skill-tag"><i class="bi bi-geo-alt"></i> Scope &amp; Risk Management</span>
-          <span class="skill-tag"><i class="bi bi-pencil-square"></i> Wireframing</span>
-          <span class="skill-tag"><i class="bi bi-arrow-repeat"></i> Iterative Development</span>
           <span class="skill-tag"><i class="bi bi-chat-dots"></i> Stakeholder Communication</span>
           <span class="skill-tag"><i class="bi bi-clipboard-check"></i> Deliverable Tracking</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <p class="skill-group-title"><i class="bi bi-code-slash"></i> &nbsp;Programming &amp; Development</p>
+        <div class="skill-tags">
+          <span class="skill-tag"><i class="bi bi-filetype-py"></i> Python</span>
+          <span class="skill-tag"><i class="bi bi-filetype-html"></i> HTML/CSS</span>
+          <span class="skill-tag"><i class="bi bi-filetype-js"></i> JavaScript</span>
+          <span class="skill-tag"><i class="bi bi-database"></i> MySQL</span>
         </div>
       </div>
     </div>
@@ -1135,11 +1119,10 @@
         <p class="exp-org">Computer Society – PUP Sto. Tomas Campus &nbsp;|&nbsp; 2026 – 2027 | <a href="https://www.facebook.com/PUPSTCCS" target="_blank" style="color:var(--cyan)">FB Page</a></p>
         <div class="exp-desc">
           <ul>
-            <li>Secured sponsorships to fund the society’s major events and competitions.</li>
-            <li>Directed end-to-end event planning, logistics, and on-site execution.</li>
-            <li>Mentored committee heads to build the organization's leadership pipeline.</li>
-            <li>Built partnerships with student organizations, industry contacts, and external stakeholders.</li>
-            <li>Represented the society externally as the main point of contact for sponsors and partner organizations.</li>
+            <li>Secured sponsors for events and competitions.</li>
+            <li>Led event planning and execution.</li>
+            <li>Mentored committee heads.</li>
+            <li>Built partner and sponsor relationships.</li>
           </ul>
         </div>
         <div class="exp-tags">
@@ -1160,16 +1143,15 @@
         <div class="exp-desc">
           <ul>
             <li>Led educational and tech initiatives for BSIT students.</li>
-            <li>Organized <em>"From Algorithms to Intelligence,"</em> a seminar on AI and machine learning.</li>
-            <li>Organized <em>"Ctrl+Alt+Lead,"</em> a seminar on software testing and project management.</li>
-            <li>Organized <em>EduCTF: 2026 Comsoc Hacking Competition</em>, a school-wide cybersecurity event.</li>
-            <li>Collaborated with officers, speakers, and committees to execute events.</li>
+            <li>Organized an AI/ML seminar.</li>
+            <li>Organized a project management seminar.</li>
+            <li>Organized EduCTF 2026, a school-wide tech competition.</li>
+            <li>Coordinated officers, speakers, and committees.</li>
           </ul>
         </div>
         <div class="exp-tags">
           <span class="exp-tag">Event Management</span>
           <span class="exp-tag">AI / ML</span>
-          <span class="exp-tag">CTF</span>
           <span class="exp-tag">Leadership</span>
         </div>
       </div>
@@ -1181,18 +1163,16 @@
         <p class="exp-role">Co-Founder / Project Manager</p>
         <p class="exp-org">LIQ Solutions (Startup) &nbsp;&bull;&nbsp; <a href="https://www.facebook.com/profile.php?id=61573990467672" target="_blank" style="color:var(--cyan)">FB Page</a></p>
         <div class="exp-desc">
-          <p>Co-founded LIQ Solutions, a startup focused on building digital tools and systems that help businesses improve efficiency, streamline operations, and accelerate growth.</p>
+          <p>Co-founded a startup building digital tools for business operations.</p>
           <ul>
-            <li>Leading development planning and project coordination</li>
-            <li>Designing and managing system workflows</li>
-            <li>Collaborating with developers and designers</li>
-            <li>Creating wireframes and project prototypes</li>
-            <li>Managing timelines and technical documentation</li>
-          </ul>
+            <li>Lead planning and project coordination.</li>
+            <li>Manage workflows and deliverables.</li>
+            <li>Coordinate developers and designers.</li>
+                                  </ul>
         </div>
         <div class="exp-tags">
           <span class="exp-tag">Project Management</span>
-          <span class="exp-tag">Web Apps</span>
+          <span class="exp-tag">Product Delivery</span>
           <span class="exp-tag">UI/UX</span>
           <span class="exp-tag">Startup</span>
         </div>
@@ -1226,44 +1206,23 @@
   <div class="container">
     <p class="section-label reveal">04 // Projects</p>
     <h2 class="section-title reveal">Selected Work</h2>
-    <p class="section-subtitle reveal">A few highlights — the full archive is on the <a href="projects.html">Projects page</a>.</p>
+    <p class="section-subtitle reveal">Four highlights — the full archive is on the <a href="projects.html">Projects page</a>.</p>
     <div class="project-filter-bar reveal">
       <button class="project-filter-btn active" data-filter="all">All</button>
-      <button class="project-filter-btn" data-filter="webdev">Web Dev</button>
       <button class="project-filter-btn" data-filter="competition">Competitions</button>
       <button class="project-filter-btn" data-filter="coursework">Coursework</button>
     </div>
     <div class="projects-grid">
       
-      <div class="proj-card reveal" data-category="webdev">
-  <img src="Assets/Images/projects/API.png" alt="API" class="proj-img" loading="lazy" decoding="async"/>
-  <div class="proj-body">
-    <p class="proj-badge">Web Dev Activity</p>
-    <h3 class="proj-title">API</h3>
-    <p class="proj-desc">Assignment in our website development subject where we were tasked to build a page that consumes an API using a GET request. I built the SDN Dispatch Dossier, a character database for the game Dispatch that pulls hero data live from the Dispatch Wiki through the MediaWiki API, with search and paginated personnel files.</p>
-    <div class="proj-tech">
-      <span>HTML/CSS</span><span>JavaScript</span><span>REST API</span>
-    </div>
-    <div class="proj-footer">
-      <a href="https://github.com/MarckJedrickMabalot/WebDevelopment/tree/main/activity3API" target="_blank" rel="noopener" class="proj-link">
-        <i class="bi bi-github"></i> Repo
-      </a>
-      <a href="https://marckjedrickmabalot.github.io/WebDevelopment/activity3API/index.html" target="_blank" rel="noopener" class="proj-link">
-        <i class="bi bi-box-arrow-up-right"></i> Live
-      </a>
-    </div>
-  </div>
-</div>
-
       <!-- SagipQ -->
       <div class="proj-card reveal" data-category="competition">
         <img src="Assets/Images/projects/Sagipq.png" alt="SagipQ Hackathon" class="proj-img" loading="lazy" decoding="async"/>
         <div class="proj-body">
           <p class="proj-badge">🏆 3rd Runner Up – PUP Hackathon 2025</p>
           <h3 class="proj-title">SagipQ</h3>
-          <p class="proj-desc">AI-powered incident reporting system designed to improve emergency response and public safety. Users quickly submit reports with AI-assisted categorization to streamline response management.</p>
+          <p class="proj-desc">Hackathon build: AI-assisted incident reporting that speeds up triage and emergency response.</p>
           <div class="proj-tech">
-            <span>Python</span><span>Flask</span><span>MySQL</span><span>HTML/CSS</span><span>JavaScript</span><span>Bootstrap</span>
+            <span>Python</span><span>Flask</span><span>MySQL</span><span>AI</span>
           </div>
           <div class="proj-footer">
             <a href="https://youtu.be/yvPCN1qrgyg?si=SDQKDG5Tn3gyTa4c" target="_blank" class="proj-link"><i class="bi bi-youtube"></i> Pitch Video</a>
@@ -1278,9 +1237,9 @@
         <div class="proj-body">
           <p class="proj-badge">AI Ready ASEAN Youth Challenge 2026</p>
           <h3 class="proj-title">Fronesis</h3>
-          <p class="proj-desc">AI-Powered Adaptive Learning System that personalizes educational content based on student performance, learning behavior, and response patterns with intelligent recommendations.</p>
+          <p class="proj-desc">Adaptive learning app that personalizes lessons using student performance and response patterns.</p>
           <div class="proj-tech">
-            <span>Dart</span><span>Python</span><span>SQL Database</span><span>Ollama Open-Source AI</span><span>AI/ML</span><span>Educational Tech</span>
+            <span>Dart</span><span>Python</span><span>AI/ML</span><span>Educational Tech</span>
           </div>
           <div class="proj-footer">
             <a href="https://youtu.be/c4ypLnhL77U?si=NiOvO4pJcjFmzCta" target="_blank" class="proj-link"><i class="bi bi-youtube"></i> Pitch Video</a>
@@ -1295,9 +1254,9 @@
         <div class="proj-body">
           <p class="proj-badge">🏆 4th Runner Up – PUP Hackathon 2026</p>
           <h3 class="proj-title">NexGrid</h3>
-          <p class="proj-desc">A B2B SaaS solar energy platform that helps utilities administer the government-mandated Virtual Net Metering (VNM) program, with dynamic energy settlement pricing and a blockchain-based audit layer for tamper-proof record keeping.</p>
+          <p class="proj-desc">B2B solar platform for Virtual Net Metering, with dynamic settlement pricing and a tamper-proof audit trail.</p>
           <div class="proj-tech">
-            <span>Solar Energy</span><span>B2B SaaS</span><span>Blockchain</span><span>Virtual Net Metering</span><span>CleanTech</span>
+            <span>B2B SaaS</span><span>CleanTech</span><span>Blockchain</span><span>VNM</span>
           </div>
           <div class="proj-footer">
             <a href="https://youtu.be/TegYeEOQhAc?si=Ky2YFVLSSbSQ67B1" target="_blank" class="proj-link"><i class="bi bi-youtube"></i> Pitch Video</a>
@@ -1313,9 +1272,9 @@
         <div class="proj-body">
           <p class="proj-badge">Capstone Project – Early Development</p>
           <h3 class="proj-title">GabAI</h3>
-          <p class="proj-desc">An AI-powered voice assistant that helps residents of Santo Tomas City, Batangas complete civil registry request forms. It asks spoken questions in Filipino one at a time and generates a typed, print-ready copy that follows the office’s official form layout.</p>
+          <p class="proj-desc">Voice-guided assistant for civil registry forms in Filipino; produces a print-ready copy of the official form.</p>
           <div class="proj-tech">
-            <span>AI</span><span>Voice Assistant</span><span>Web App</span><span>Filipino/Tagalog</span><span>Civic Tech</span>
+            <span>AI</span><span>Voice Assistant</span><span>Web App</span><span>Civic Tech</span>
           </div>
           <div class="proj-footer">
             <a href="https://github.com/FrancisSaavedra/GabAI" target="_blank" rel="noopener" class="proj-link"><i class="bi bi-github"></i> Repo</a>
@@ -1323,26 +1282,9 @@
         </div>
       </div>
 
-      <!-- Cathedread -->
-      <div class="proj-card reveal" data-category="coursework">
-        <img src="Assets/Images/projects/JedsArmory.png" alt="Jed's Armory" class="proj-img" loading="lazy" decoding="async"/>
-        <div class="proj-body">
-          <p class="proj-badge">Computer Programming 3 – Web Development</p>
-          <h3 class="proj-title">Jed's Armory</h3>
-          <p class="proj-desc">A web-based inventory and management system designed to streamline the tracking, organization, and monitoring of equipment, items, and records through a centralized digital platform with real-time operations.</p>
-          <div class="proj-tech">
-            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span><span>PHP</span><span>MySQL</span><span>XAMPP</span><span>Figma</span>
-          </div>
-          <div class="proj-footer">
-            <a href="https://github.com/MarckJedrickMabalot/jeds_armory.github.io" target="_blank" class="proj-link"><i class="bi bi-github"></i> Repo</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Attex Luxury Watches -->
     </div>
     <p style="font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin-top:1.5rem;" class="reveal">
-      * Showcasing a selection. Browse the full archive, including coursework and personal builds, on the Projects page. Greyed-out links will be updated when available.
+      * Greyed-out links go live when available.
     </p>
     <div class="projects-viewall reveal">
       <a href="projects.html">View All Projects <i class="bi bi-arrow-right"></i></a>
@@ -1378,9 +1320,9 @@
       <div class="comp-item reveal" role="button" tabindex="0" onclick="openLightbox('Assets/Images/achievements/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('Assets/Images/achievements/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg', this);}">
         <img src="Assets/Images/achievements/Trend_Micro_Careers_Philippines_University_Capture_the_Flag_2025_STANDING_84thPLACE.jpg" alt="Trend Micro University Capture the Flag 2025 standing" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
-          <div class="comp-meta"><span class="comp-tag">CTF</span></div>
+          <div class="comp-meta"><span class="comp-tag">Competition</span></div>
           <p class="comp-name">Trend Micro University Capture the Flag</p>
-          <p class="comp-result">84th Place ? Preliminary &bull; 2025</p>
+          <p class="comp-result">84th Place — Preliminary &bull; 2025</p>
         </div>
       </div>
 
@@ -1388,7 +1330,7 @@
         <img src="Assets/Images/achievements/UACDebateCategory.jpg" alt="University Academic Competition Debate Category" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <div class="comp-meta"><span class="comp-tag">Debate</span></div>
-          <p class="comp-name">University Academic Competition ? Debate</p>
+          <p class="comp-name">University Academic Competition — Debate</p>
           <p class="comp-result">2nd Place Overall &bull; 2026</p>
         </div>
       </div>
@@ -1584,14 +1526,7 @@
   });
 
   // Role rotator
-  const roles = [
-    'Secure Systems',
-    'Web Applications',
-    'CTF Challenges',
-    'Full-Stack Apps',
-    'Hackathon Projects',
-    'Network Solutions',
-  ];
+  const roles = ["Tech Projects", "Product Delivery", "Team Coordination", "Client Plans"];
   let roleIdx = 0;
   const roleEl = document.getElementById('heroRole');
   function typeRole(text, cb) {
