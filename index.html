@@ -46,8 +46,11 @@
     :root.light-mode nav { background: rgba(248, 250, 252, 0.9); }
     :root.light-mode .section-title,
     :root.light-mode .exp-role,
-    :root.light-mode .proj-title,
-    :root.light-mode .comp-name { color: #1e293b; }
+    :root.light-mode .proj-title { color: #1e293b; }
+    /* Competition/achievement cards keep their dark-image overlay text in both themes. */
+    :root.light-mode .comp-name { color: #fff; }
+    :root.light-mode .comp-result { color: #8ec5ff; }
+    :root.light-mode .comp-tag { color: #d7e7ff; }
     :root.light-mode .skill-tag { background: rgba(14,116,144,.08); border-color: rgba(14,116,144,.25); }
     :root.light-mode .skill-tag:hover { background: rgba(14,116,144,.15); }
     :root.light-mode .exp-tag { background: rgba(16,185,129,.08); border-color: rgba(16,185,129,.25); }
