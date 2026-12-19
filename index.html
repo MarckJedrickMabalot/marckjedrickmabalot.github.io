@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Portfolio of Marck Jedrick S. Mabalot ΓÇö BSIT student and project manager focused on leading teams, planning delivery, and shipping digital products."/>
-  <title>Marck Jedrick S. Mabalot ΓÇö Portfolio</title>
+  <meta name="description" content="Portfolio of Marck Jedrick S. Mabalot &mdash; BSIT student and project manager focused on leading teams, planning delivery, and shipping digital products."/>
+  <title>Marck Jedrick S. Mabalot &mdash; Portfolio</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
@@ -63,7 +63,7 @@
       overflow-x: hidden;
     }
 
-    /* ΓöÇΓöÇ NOISE OVERLAY ΓöÇΓöÇ */
+    /* == NOISE OVERLAY == */
     body::before {
       content: '';
       position: fixed; inset: 0;
@@ -71,7 +71,7 @@
       pointer-events: none; z-index: 9999; opacity: .4;
     }
 
-    /* ΓöÇΓöÇ NAVBAR ΓöÇΓöÇ */
+    /* == NAVBAR == */
     nav {
       position: fixed; top: 0; width: 100%; z-index: 1000;
       background: rgba(4,8,16,0.88);
@@ -117,7 +117,7 @@
       .nav-toggle { display: block; }
     }
 
-    /* ΓöÇΓöÇ HERO ΓöÇΓöÇ */
+    /* == HERO == */
     #hero {
       position: relative; overflow: hidden;
       min-height: 100vh; min-height: 100svh;
@@ -228,7 +228,7 @@
       .hero-btns { flex-direction: column; align-items: stretch; max-width: 18rem; }
     }
 
-    /* ΓöÇΓöÇ BACK TO TOP ΓöÇΓöÇ */
+    /* == BACK TO TOP == */
     .back-to-top {
       position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 900;
       width: 44px; height: 44px; border-radius: 8px;
@@ -246,7 +246,7 @@
       .reveal { opacity: 1 !important; transform: none !important; }
     }
 
-    /* ΓöÇΓöÇ SECTION BASE ΓöÇΓöÇ */
+    /* == SECTION BASE == */
     section { padding: 5rem 1.5rem; }
     .section-label {
       font-family: var(--font-mono); color: var(--cyan);
@@ -270,7 +270,7 @@
     .section-subtitle a { color: var(--cyan); text-decoration: none; }
     .section-subtitle a:hover { text-decoration: underline; }
 
-    /* ΓöÇΓöÇ ABOUT ΓöÇΓöÇ */
+    /* == ABOUT == */
     #about { background: var(--surface); }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
     @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
@@ -288,7 +288,7 @@
     .info-item a:hover { color: var(--cyan); }
     .info-item span { color: var(--text); font-size: .88rem; }
 
-    /* About: fill the space ΓÇö focus cards, live stats, richer contact card */
+    /* About: fill the space - focus cards, live stats, richer contact card */
     .about-grid { align-items: stretch; }
     .about-left { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
     .about-focus { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
@@ -345,7 +345,7 @@
     .info-card .info-item.is-link:hover::after { color: var(--cyan); transform: translate(2px,-2px); }
     @media (max-width: 480px) { .about-focus { grid-template-columns: 1fr; } .stat-num { font-size: 1.55rem; } }
 
-    /* ΓöÇΓöÇ SKILLS ΓöÇΓöÇ */
+    /* == SKILLS == */
     #skills { background: var(--bg); }
     .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     @media (max-width: 768px) { .skills-grid { grid-template-columns: 1fr; } }
@@ -373,7 +373,7 @@
     .skill-tag i { font-size: .82rem; opacity: .85; }
     .skill-tag:hover { background: rgba(79,142,247,.16); border-color: rgba(79,142,247,.45); }
 
-    /* ΓöÇΓöÇ EXPERIENCE ΓöÇΓöÇ */
+    /* == EXPERIENCE == */
     #experience { background: var(--surface); }
     .exp-card {
       background: var(--bg);
@@ -442,7 +442,7 @@
     }
     @media (prefers-reduced-motion: reduce) { .exp-card::before { transition: none; } .exp-card:hover::before { transform: none; } }
 
-    /* ΓöÇΓöÇ PROJECTS ΓöÇΓöÇ */
+    /* == PROJECTS == */
     #projects { background: var(--bg); }
     .project-filter-bar { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.8rem; }
     .project-filter-btn {
@@ -506,7 +506,7 @@
     .proj-link:hover { background: rgba(79,142,247,.1); border-color: var(--cyan); color: var(--cyan); }
     .proj-link.disabled { opacity: .4; pointer-events: none; cursor: default; }
 
-    /* ΓöÇΓöÇ COMPETITIONS ΓöÇΓöÇ */
+    /* == COMPETITIONS == */
     #competitions { background: var(--surface); }
     .comp-list {
       display: grid;
@@ -568,7 +568,7 @@
       .comp-item.comp-tall .comp-name { max-width: none; font-size: 1rem; }
     }
 
-    /* ΓöÇΓöÇ LIGHTBOX ΓöÇΓöÇ */
+    /* == LIGHTBOX == */
     .lightbox {
       display: none; position: fixed; inset: 0; z-index: 2000;
       background: rgba(4,8,16,.95); backdrop-filter: blur(6px);
@@ -586,7 +586,7 @@
       font-size: 2rem; cursor: pointer; line-height: 1;
     }
 
-    /* ΓöÇΓöÇ FOOTER ΓöÇΓöÇ */
+    /* == FOOTER == */
     footer {
       background: var(--bg);
       border-top: 1px solid var(--border);
@@ -596,11 +596,11 @@
     footer p { color: var(--muted); font-family: var(--font-mono); font-size: .78rem; }
     footer a { color: var(--cyan); text-decoration: none; }
 
-    /* ΓöÇΓöÇ SCROLL REVEAL ΓöÇΓöÇ */
+    /* == SCROLL REVEAL == */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity .55s ease, transform .55s ease; }
     .reveal.visible { opacity: 1; transform: none; }
 
-    /* ΓöÇΓöÇ SCROLLBAR ΓöÇΓöÇ */
+    /* == SCROLLBAR == */
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
@@ -608,7 +608,7 @@
 </head>
 <body>
 
-<!-- ΓöÇΓöÇ NAVBAR ΓöÇΓöÇ -->
+<!-- == NAVBAR == -->
 <nav>
   <a href="index.html" class="nav-brand">
     <img src="Assets/Images/brand/Logo.png" alt="Marck Jedrick Mabalot logo" class="nav-brand-logo"/>
@@ -626,7 +626,7 @@
   </div>
 </nav>
 
-<!-- ΓöÇΓöÇ HERO ΓöÇΓöÇ -->
+<!-- == HERO == -->
 <section id="hero">
   <div class="hero-photo">
     <img src="Assets/Images/brand/Profile_Picture.jpg" alt="Marck Jedrick S. Mabalot" decoding="async" fetchpriority="high"/>
@@ -664,7 +664,7 @@
   </div>
 </section>
 
-<!-- ΓöÇΓöÇ ABOUT ΓöÇΓöÇ -->
+<!-- == ABOUT == -->
 <section id="about">
   <div class="container">
     <p class="section-label reveal">01 // About</p>
@@ -706,7 +706,7 @@
   </div>
 </section>
 
-<!-- ΓöÇΓöÇ SKILLS ΓöÇΓöÇ -->
+<!-- == SKILLS == -->
 <section id="skills">
   <div class="container">
     <p class="section-label reveal">02 // Skills</p>
@@ -745,7 +745,7 @@
   </div>
 </section>
 
-<!-- ΓöÇΓöÇ EXPERIENCE ΓöÇΓöÇ -->
+<!-- == EXPERIENCE == -->
 <section id="experience">
   <div class="container">
     <p class="section-label reveal">03 // Experience</p>
@@ -840,12 +840,12 @@
   </div>
 </section>
 
-<!-- ΓöÇΓöÇ PROJECTS ΓöÇΓöÇ -->
+<!-- == PROJECTS == -->
 <section id="projects">
   <div class="container">
     <p class="section-label reveal">04 // Projects</p>
     <h2 class="section-title reveal">Selected Work</h2>
-    <p class="section-subtitle reveal">Four highlights ΓÇö the full archive is on the <a href="projects.html">Projects page</a>.</p>
+    <p class="section-subtitle reveal">Four highlights &mdash; the full archive is on the <a href="projects.html">Projects page</a>.</p>
     <div class="project-filter-bar reveal">
       <button class="project-filter-btn active" data-filter="all">All</button>
       <button class="project-filter-btn" data-filter="competition">Competitions</button>
@@ -931,7 +931,7 @@
   </div>
 </section>
 
-<!-- ΓöÇΓöÇ COMPETITIONS ΓöÇΓöÇ -->
+<!-- == COMPETITIONS == -->
 <section id="competitions">
   <div class="container">
     <p class="section-label reveal">05 // Competitions</p>
@@ -961,7 +961,7 @@
         <div class="comp-body">
           <div class="comp-meta"><span class="comp-tag">Competition</span></div>
           <p class="comp-name">Trend Micro University Capture the Flag</p>
-          <p class="comp-result">84th Place ΓÇö Preliminary &bull; 2025</p>
+          <p class="comp-result">84th Place &mdash; Preliminary &bull; 2025</p>
         </div>
       </div>
 
@@ -969,7 +969,7 @@
         <img src="Assets/Images/achievements/UACDebateCategory.jpg" alt="University Academic Competition Debate Category" class="comp-thumb" loading="lazy" decoding="async"/>
         <div class="comp-body">
           <div class="comp-meta"><span class="comp-tag">Debate</span></div>
-          <p class="comp-name">University Academic Competition ΓÇö Debate</p>
+          <p class="comp-name">University Academic Competition &mdash; Debate</p>
           <p class="comp-result">2nd Place Overall &bull; 2026</p>
         </div>
       </div>
@@ -1021,13 +1021,13 @@
   </div>
 </section>
 
-<!-- ΓöÇΓöÇ LIGHTBOX ΓöÇΓöÇ -->
+<!-- == LIGHTBOX == -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" onclick="closeLightbox()">
   <button class="lightbox-close" aria-label="Close image preview" onclick="closeLightbox()">&times;</button>
   <img id="lightbox-img" src="" alt=""/>
 </div>
 
-<!-- ΓöÇΓöÇ FOOTER ΓöÇΓöÇ -->
+<!-- == FOOTER == -->
 <footer>
   <p>Designed &amp; Built by <a href="#hero">Marck Jedrick S. Mabalot</a></p>
   <p style="margin-top:.4rem;"><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></p>
