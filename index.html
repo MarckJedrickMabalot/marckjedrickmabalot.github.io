@@ -161,12 +161,13 @@
     }
     :root.light-mode .hero-title { color: #1e293b; }
 
-    /* Typed role. The hidden copies reserve room for the longest one, so nothing jumps while it types. */
+    /* Typed role. The hidden copies reserve one-line room so the layout never jumps. */
     .hero-role-wrap {
-      display: grid; margin-top: .15em;
-      font-size: .55em; line-height: 1.15; letter-spacing: -.01em;
+      display: grid; margin-top: .05em;
+      font-size: min(.46em, 5.5vw); line-height: 1.1; letter-spacing: -.01em;
+      white-space: nowrap;
     }
-    .hero-role, .hero-role-size { grid-area: 1 / 1; }
+    .hero-role, .hero-role-size { grid-area: 1 / 1; white-space: nowrap; }
     .hero-role-size { visibility: hidden; }
     .hero-role { color: var(--cyan); }
     .hero-role::after {
@@ -179,7 +180,7 @@
     }
 
     .hero-desc {
-      margin-top: 1.4rem; max-width: 34rem;
+      margin-top: .75rem; max-width: 34rem;
       color: var(--text); font-size: 1.02rem; line-height: 1.65;
     }
 
