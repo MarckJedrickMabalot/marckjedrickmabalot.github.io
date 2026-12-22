@@ -43,7 +43,7 @@
     :root.light-mode .section-title,
     :root.light-mode .exp-role,
     :root.light-mode .proj-title { color: #1e293b; }
-    /* Competition/achievement cards keep their dark-image overlay text in both themes. */
+    
     :root.light-mode .comp-name { color: #fff; }
     :root.light-mode .comp-result { color: #8ec5ff; }
     :root.light-mode .comp-tag { color: #d7e7ff; }
@@ -63,7 +63,6 @@
       overflow-x: hidden;
     }
 
-    /* == NOISE OVERLAY == */
     body::before {
       content: '';
       position: fixed; inset: 0;
@@ -125,7 +124,6 @@
       padding: 7rem 1.5rem 4rem;
     }
 
-    /* Photo on the right, fading out toward the left and the bottom */
     .hero-photo {
       position: absolute; top: 0; right: 0; bottom: 0;
       width: 60%; z-index: 0;
@@ -161,7 +159,6 @@
     }
     :root.light-mode .hero-title { color: #1e293b; }
 
-    /* Typed role. The hidden copies reserve one-line room so the layout never jumps. */
     .hero-role-wrap {
       display: grid; margin-top: .05em;
       font-size: min(.46em, 5.5vw); line-height: 1.1; letter-spacing: -.01em;
@@ -211,7 +208,6 @@
     .hero-social a:hover { color: var(--cyan); background: rgba(79,142,247,.1); }
     .hero-social a:focus-visible { color: var(--cyan); outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-    /* Tablet and phone: photo on top, fading down into the text */
     @media (max-width: 900px) {
       #hero { flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 4.5rem 1.5rem 3.5rem; }
       .hero-photo {
@@ -229,7 +225,6 @@
       .hero-btns { flex-direction: column; align-items: stretch; max-width: 18rem; }
     }
 
-    /* == BACK TO TOP == */
     .back-to-top {
       position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 900;
       width: 44px; height: 44px; border-radius: 8px;
@@ -324,14 +319,12 @@
       color: var(--green); font-family: var(--font-mono);
       font-size: .72rem; padding: .2rem .6rem; border-radius: 3px;
     }
-    /* Cinematic photo for each experience card: sits in its own zone, never under the text */
     .exp-card { position: relative; overflow: hidden; isolation: isolate; }
     .exp-card::before {
       content: ''; position: absolute; z-index: -2;
       background: var(--exp-img) var(--exp-pos, center) / cover no-repeat;
       filter: grayscale(1) contrast(1.08) brightness(.95);
       transition: opacity .6s ease, filter .6s ease, transform 1.2s cubic-bezier(.2,.7,.2,1);
-      /* desktop: photo lives in the right-hand panel, fading into the card */
       inset: 0 0 0 58%; opacity: .5;
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
               mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
@@ -347,17 +340,21 @@
     @media (min-width: 901px) {
       .exp-card .exp-body { padding-right: 30%; }
     }
-    /* tablet + mobile: photo becomes a banner strip above the content */
     @media (max-width: 900px) {
-      .exp-card { flex-direction: column; gap: .8rem; padding-top: 7.5rem; }
+      .exp-card { flex-direction: column; gap: .8rem; padding-top: 8.5rem; }
       .exp-card::before {
-        inset: 0 0 auto 0; height: 9.5rem; opacity: .55;
-        -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
-                mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+        inset: 0 0 auto 0; height: 10rem; opacity: .5;
+        -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+                mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
       }
-      .exp-card::after { display: none; }
-      .exp-card .exp-logo { box-shadow: 0 4px 18px rgba(0,0,0,.45); }
-      :root.light-mode .exp-card::before { opacity: .4; }
+      .exp-card::after {
+        display: block;
+        background: linear-gradient(180deg, transparent 0%, var(--bg) 8.5rem);
+        opacity: 1;
+      }
+      .exp-card .exp-logo { box-shadow: 0 4px 18px rgba(0,0,0,.45); position: relative; z-index: 1; }
+      .exp-card .exp-body { position: relative; z-index: 1; }
+      :root.light-mode .exp-card::before { opacity: .35; }
     }
     @media (prefers-reduced-motion: reduce) { .exp-card::before { transition: none; } .exp-card:hover::before { transform: none; } }
 
@@ -487,7 +484,6 @@
       .comp-item.comp-tall .comp-name { max-width: none; font-size: 1rem; }
     }
 
-    /* == LIGHTBOX == */
     .lightbox {
       display: none; position: fixed; inset: 0; z-index: 2000;
       background: rgba(4,8,16,.95); backdrop-filter: blur(6px);
@@ -540,8 +536,9 @@
       .about-list b { display: block; }
       .tiles { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
       .tiles li { min-height: 88px; font-size: .72rem; }
-      .exp-card { padding: 1.2rem; margin-bottom: .8rem; }
-      .exp-card::before { height: 100%; opacity: .15; }
+      .exp-card { padding: 1.2rem; padding-top: 8.5rem; margin-bottom: .8rem; }
+      .exp-card::before { inset: 0 0 auto 0; height: 10rem; opacity: .45; -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%); mask-image: linear-gradient(180deg, #000 35%, transparent 100%); }
+      .exp-card::after { display: block; background: linear-gradient(180deg, transparent 0%, var(--bg) 8.5rem); opacity: 1; }
       .exp-card:not(.open) .exp-desc, .exp-card:not(.open) .exp-tags { display: none; }
       .exp-more { display: inline-block; background: none; border: 0; padding: .4rem 0 0; color: var(--cyan); font: 600 .8rem var(--font-display); }
       .projects-grid, .comp-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .8rem; }
