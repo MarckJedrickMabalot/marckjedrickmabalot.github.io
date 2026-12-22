@@ -433,7 +433,69 @@
       object-fit: cover;
       border-radius: 8px;
       filter: brightness(.9) saturate(.9);
+      display: block;
     }
+    .project-media {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .project-media .project-detail-img {
+      width: 100%;
+      height: 170px;
+    }
+    .project-video-badge {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .45rem .75rem;
+      border-radius: 999px;
+      background: rgba(4,8,16,.72);
+      border: 1px solid rgba(255,255,255,.16);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      letter-spacing: .06em;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .project-video-badge i { color: #ff6b6b; font-size: .85rem; }
+    .project-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4,8,16,.45), rgba(4,8,16,0) 55%);
+      pointer-events: none;
+    }
+    .project-media .project-play {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(4,8,16,.55);
+      border: 1px solid rgba(255,255,255,.28);
+      color: #fff;
+      font-size: 1.35rem;
+      z-index: 2;
+      transition: transform .2s, background .2s, border-color .2s;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,.28);
+    }
+    .project-media .project-play i { margin-left: 2px; }
+    .project-media:hover .project-play,
+    .project-media:focus-visible .project-play {
+      transform: translate(-50%, -50%) scale(1.06);
+      background: rgba(255,77,77,.88);
+      border-color: rgba(255,77,77,.9);
+    }
+    .project-media:hover .project-detail-img { filter: brightness(1) saturate(1); transform: scale(1.02); }
 
     .project-detail-meta h2 {
       font-size: 1.15rem;
@@ -840,12 +902,36 @@
 
     .project-detail-img {
       cursor: pointer;
-      transition: transform 0.3s;
+      transition: transform 0.3s, filter .25s;
     }
 
     .project-detail-img:hover {
       transform: scale(1.02);
     }
+    .project-modal-media {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .project-modal-media .project-modal-img { display:block; width:100%; }
+    .project-modal-play {
+      position: absolute; inset: 0;
+      display: none;
+      align-items: center; justify-content: center;
+      background: linear-gradient(to top, rgba(4,8,16,.35), rgba(4,8,16,.05));
+      color: #fff; font-size: 2rem;
+      pointer-events: none;
+    }
+    .project-modal-play span {
+      width: 64px; height: 64px; border-radius: 50%; display:grid; place-items:center;
+      background: rgba(4,8,16,.55); border: 1px solid rgba(255,255,255,.28);
+      box-shadow: 0 8px 24px rgba(0,0,0,.28);
+    }
+    .project-modal-play span i { margin-left: 3px; }
+    .project-modal-media.has-video .project-modal-play { display:flex; }
+    .project-modal-media.has-video { cursor: pointer; }
+    .project-modal-media.has-video:hover .project-modal-play span { background: rgba(255,77,77,.88); border-color: rgba(255,77,77,.9); }
+    .project-modal-media.has-video:hover .project-modal-img { filter: brightness(1) saturate(1); }
 
     .video-modal {
       display: none;
@@ -912,7 +998,10 @@
   <div class="project-modal" id="projectModal">
     <div class="project-modal-inner">
       <button class="project-modal-close" id="projectModalClose">&times;</button>
-      <img class="project-modal-img" id="projectModalImg" src="" alt="" />
+      <div class="project-modal-media" id="projectModalMedia">
+        <img class="project-modal-img" id="projectModalImg" src="" alt="" />
+        <div class="project-modal-play" aria-hidden="true"><span><i class="bi bi-play-fill"></i></span></div>
+      </div>
       <div class="project-modal-body">
         <h2 id="projectModalTitle"></h2>
         <p class="project-detail-badge" id="projectModalBadge"></p>
@@ -1038,8 +1127,8 @@
 
         <div class="project-detail-card reveal" data-category="competition">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/Sagipq.png" alt="SagipQ" class="project-detail-img"
-              data-video="Assets/Videos/SagipQ.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/Sagipq.png" alt="SagipQ" class="project-detail-img"
+              data-video="Assets/Videos/SagipQ.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>SagipQ</h2>
               <p class="project-detail-badge">🏆 3rd Runner Up – PUP Hackathon 2025</p>
@@ -1087,8 +1176,8 @@
 
         <div class="project-detail-card reveal" data-category="competition">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/Fronesis.png" alt="Fronesis" class="project-detail-img"
-              data-video="Assets/Videos/Fronesis.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/Fronesis.png" alt="Fronesis" class="project-detail-img"
+              data-video="Assets/Videos/Fronesis.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>Fronesis</h2>
               <p class="project-detail-badge">AI Ready ASEAN Youth Challenge 2026</p>
@@ -1215,8 +1304,8 @@
 
         <div class="project-detail-card reveal" data-category="coursework">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/Cathedread.png" alt="Cathedread" class="project-detail-img"
-              style="object-position: center;" data-video="Assets/Videos/Cathedread.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/Cathedread.png" alt="Cathedread" class="project-detail-img"
+              style="object-position: center;" data-video="Assets/Videos/Cathedread.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>Cathedread</h2>
               <p class="project-detail-badge">Computer Programming 2 – 2025</p>
@@ -1257,8 +1346,8 @@
 
         <div class="project-detail-card reveal" data-category="coursework">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/JedsArmory.png" alt="Jed's Armory" class="project-detail-img"
-              data-video="Assets/Videos/JedsArmory.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/JedsArmory.png" alt="Jed's Armory" class="project-detail-img"
+              data-video="Assets/Videos/JedsArmory.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>Jed's Armory</h2>
               <p class="project-detail-badge">Computer Programming 3 – Web Development</p>
@@ -1292,8 +1381,8 @@
 
         <div class="project-detail-card reveal" data-category="personal">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/AttexLuxuryWatches.png" alt="Attex Luxury Watches" class="project-detail-img"
-              data-video="Assets/Videos/AttexLuxuryWatches.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/AttexLuxuryWatches.png" alt="Attex Luxury Watches" class="project-detail-img"
+              data-video="Assets/Videos/AttexLuxuryWatches.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>Attex Luxury Watches</h2>
               <p class="project-detail-badge">Hobby / For Fun</p>
@@ -1325,8 +1414,8 @@
 
         <div class="project-detail-card reveal" data-category="personal">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/ArchmagesLedger.png" alt="The Archmage's Ledger" class="project-detail-img"
-              data-video="Assets/Videos/ArchmagesLedger.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/ArchmagesLedger.png" alt="The Archmage's Ledger" class="project-detail-img"
+              data-video="Assets/Videos/ArchmagesLedger.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>The Archmage's Ledger</h2>
               <p class="project-detail-badge">Hobby / For Fun – OOP PHP</p>
@@ -1360,8 +1449,8 @@
 
         <div class="project-detail-card reveal" data-category="personal">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/GameForGF.jpg" alt="Comsoc Night" class="project-detail-img"
-              data-video="Assets/Videos/ComsocNight.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/GameForGF.jpg" alt="Comsoc Night" class="project-detail-img"
+              data-video="Assets/Videos/ComsocNight.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>Comsoc Night</h2>
               <p class="project-detail-badge">❤️ Gift for my Girlfriend</p>
@@ -1385,8 +1474,8 @@
 
         <div class="project-detail-card reveal" data-category="coursework">
           <div class="project-detail-header">
-            <img src="Assets/Images/projects/cybersphere.png" alt="Cybersphere" class="project-detail-img"
-              data-video="Assets/Videos/CyberSphere.mp4" />
+            <div class="project-media" role="button" tabindex="0" aria-label="Play project video"><img src="Assets/Images/projects/cybersphere.png" alt="Cybersphere" class="project-detail-img"
+              data-video="Assets/Videos/CyberSphere.mp4" /><span class="project-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span><span class="project-video-badge"><i class="bi bi-play-circle-fill"></i> Watch demo</span></div>
             <div class="project-detail-meta">
               <h2>Cybersphere</h2>
               <p class="project-detail-badge">Final Project – OOP, Integrated Programming &amp; Info Management</p>
@@ -1486,13 +1575,20 @@
     const modalVideo = document.getElementById('modalVideo');
     const videoModalClose = document.getElementById('videoModalClose');
 
-    document.querySelectorAll('.project-detail-img[data-video]').forEach(img => {
-      img.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const videoSrc = img.getAttribute('data-video');
-        modalVideo.src = videoSrc;
-        videoModal.style.display = 'flex';
-        modalVideo.play();
+    function openVideo(src) {
+      if (!src) return;
+      modalVideo.src = src;
+      videoModal.style.display = 'flex';
+      modalVideo.play().catch(() => {});
+    }
+
+    document.querySelectorAll('.project-media').forEach(media => {
+      const img = media.querySelector('.project-detail-img[data-video]');
+      if (!img) return;
+      const play = () => openVideo(img.getAttribute('data-video'));
+      media.addEventListener('click', (e) => { e.stopPropagation(); play(); });
+      media.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); play(); }
       });
     });
 
@@ -1583,21 +1679,26 @@
     }
 
     function updateProjectQr(card) {
-      // Only projects with a live GitHub Pages link get a QR code
-      // (match the hostname, since some repo links like github.com/.../x.github.io also contain "github.io")
-      const liveLink = Array.from(card.querySelectorAll('.project-detail-link[href]')).find(a => {
-        try { return new URL(a.href).hostname.endsWith('.github.io'); }
-        catch { return false; }
+      // Prefer a live demo link (GitHub Pages, Vercel, etc.). Skip repo/video/social links.
+      const links = Array.from(card.querySelectorAll('.project-detail-link[href]'));
+      const liveLink = links.find(a => /live|demo|site/i.test(a.textContent)) || links.find(a => {
+        try {
+          const u = new URL(a.href);
+          const host = u.hostname.toLowerCase();
+          const isRepo = host.includes('github.com') || host.includes('youtu.be') || host.includes('youtube.com') || host.includes('facebook.com');
+          return !isRepo && (host.endsWith('.github.io') || host.endsWith('.vercel.app') || host.endsWith('.netlify.app') || a.textContent.toLowerCase().includes('live'));
+        } catch { return false; }
       });
       if (!liveLink) {
         projectModalQr.hidden = true;
         projectModalQrImg.removeAttribute('src');
+        projectModalQrLink.removeAttribute('href');
         return;
       }
       const liveUrl = liveLink.href;
       projectModalQrImg.src = buildQrUrl(liveUrl);
       projectModalQrLink.href = liveUrl;
-      projectModalQrUrl.textContent = liveUrl.replace(/^https?:\/\//, '');
+      projectModalQrUrl.textContent = liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
       projectModalQr.hidden = false;
     }
 
@@ -1631,6 +1732,10 @@
       projectModalTech.innerHTML = tech;
       projectModalLinks.innerHTML = links;
       projectModalContent.innerHTML = tpl ? tpl.innerHTML : '';
+      projectModalMedia.classList.toggle('has-video', !!img.getAttribute('data-video'));
+      projectModalMedia.setAttribute('aria-label', img.getAttribute('data-video') ? 'Play project video' : '');
+      projectModalMedia.setAttribute('role', img.getAttribute('data-video') ? 'button' : '');
+      projectModalMedia.tabIndex = img.getAttribute('data-video') ? 0 : -1;
       updateProjectQr(card);
 
       projectModal.classList.add('open');
@@ -1642,16 +1747,21 @@
       document.body.classList.remove('modal-locked');
     }
 
-    projectModalImg.addEventListener('click', () => {
-      const videoSrc = document.querySelector(
+    const projectModalMedia = document.getElementById('projectModalMedia');
+    function currentProjectVideo() {
+      return document.querySelector(
         `.project-detail-img[alt="${CSS.escape(projectModalTitle.textContent)}"]`
       )?.getAttribute('data-video');
+    }
+    projectModalMedia.addEventListener('click', () => {
+      const videoSrc = currentProjectVideo();
       if (videoSrc) {
         closeProjectModal();
-        modalVideo.src = videoSrc;
-        videoModal.style.display = 'flex';
-        modalVideo.play();
+        openVideo(videoSrc);
       }
+    });
+    projectModalMedia.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && currentProjectVideo()) { e.preventDefault(); projectModalMedia.click(); }
     });
 
     projectModalClose.addEventListener('click', closeProjectModal);
