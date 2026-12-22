@@ -541,10 +541,10 @@
       .exp-card::after { display: block; background: linear-gradient(180deg, transparent 0%, var(--bg) 8.5rem); opacity: 1; }
       .exp-card:not(.open) .exp-desc, .exp-card:not(.open) .exp-tags { display: none; }
       .exp-more { display: inline-block; background: none; border: 0; padding: .4rem 0 0; color: var(--cyan); font: 600 .8rem var(--font-display); }
-      .projects-grid, .comp-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .8rem; }
+      .projects-grid, .comp-list { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .8rem; -webkit-overflow-scrolling: touch; }
       .proj-card { flex: 0 0 85%; scroll-snap-align: start; }
       .proj-card.hidden { display: none; }
-      .comp-item { flex: 0 0 82%; height: 260px; scroll-snap-align: start; }
+      .comp-item { flex: 0 0 82%; height: 260px; scroll-snap-align: start; overflow: hidden; }
     }
   </style>
 </head>
