@@ -273,106 +273,24 @@
 
     /* == ABOUT == */
     #about { background: var(--surface); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
-    .about-text { color: var(--text); line-height: 1.8; font-size: .95rem; }
-    .about-strong { color: #fff; }
-    :root.light-mode .about-strong { color: #1e293b; }
-    .info-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px; padding: 1.5rem;
-    }
-    .info-item { display: flex; gap: .8rem; margin-bottom: 1rem; align-items: flex-start; }
-    .info-item i { color: var(--cyan); font-size: 1.1rem; margin-top: .1rem; flex-shrink: 0; }
-    .info-item a { color: var(--text); text-decoration: none; font-size: .88rem; word-break: break-all; }
-    .info-item a:hover { color: var(--cyan); }
-    .info-item span { color: var(--text); font-size: .88rem; }
-
-    /* About: fill the space - focus cards, live stats, richer contact card */
-    .about-grid { align-items: stretch; }
-    .about-left { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
-    .about-focus { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
-    .focus-card {
-      position: relative; overflow: hidden;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 1rem 1.1rem; display: flex; gap: .85rem; align-items: flex-start;
-      transition: transform .25s, border-color .25s, box-shadow .25s;
-    }
-    .focus-card::after {
-      content: ''; position: absolute; inset: 0 auto 0 0; width: 2px;
-      background: linear-gradient(180deg, var(--cyan), transparent);
-      opacity: 0; transition: opacity .25s;
-    }
-    .focus-card:hover { transform: translateY(-3px); border-color: rgba(79,142,247,.4); box-shadow: 0 10px 28px rgba(79,142,247,.1); }
-    .focus-card:hover::after { opacity: 1; }
-    .focus-ico {
-      width: 38px; height: 38px; flex-shrink: 0; border-radius: 8px;
-      display: grid; place-items: center; font-size: 1.05rem; color: var(--cyan);
-      background: rgba(79,142,247,.1); border: 1px solid rgba(79,142,247,.22);
-    }
-    .focus-title { font-size: .86rem; font-weight: 700; color: #fff; margin-bottom: .15rem; }
-    .focus-desc { font-size: .76rem; line-height: 1.5; color: var(--muted); }
-    :root.light-mode .focus-title { color: #1e293b; }
-    :root.light-mode .focus-desc { color: #475569; }
-
-    .about-stats {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border); border-radius: 8px; background: var(--bg); overflow: hidden;
-    }
-    .stat { padding: 1.1rem 1rem; text-align: center; position: relative; }
-    .stat + .stat::before { content: ''; position: absolute; left: 0; top: 22%; bottom: 22%; width: 1px; background: var(--border); }
-    .stat-num { font-size: 1.9rem; font-weight: 800; color: #fff; line-height: 1; letter-spacing: -.01em; }
-    .stat-num sup { font-size: .95rem; color: var(--cyan); margin-left: 1px; vertical-align: top; position: relative; top: .1em; }
-    .stat-label { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
-    :root.light-mode .stat-num { color: #1e293b; }
-
-    .info-card { display: flex; flex-direction: column; position: relative; overflow: hidden; isolation: isolate; padding: 1.6rem; }
-    .info-card::before {
-      content: ''; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 55%;
-      background: radial-gradient(90% 100% at 100% 0%, rgba(79,142,247,.16), transparent 70%);
-      pointer-events: none;
-    }
-    .info-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.3rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-    .info-head-title { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--cyan); }
-    .info-head-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(52,211,153,.15); animation: infoPulse 2.4s ease-in-out infinite; }
-    @keyframes infoPulse { 50% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } }
-    .info-list { display: flex; flex-direction: column; flex: 1; justify-content: space-between; gap: .35rem; }
-    .info-card .info-item { margin: 0; align-items: center; padding: .55rem .7rem; border-radius: 6px; transition: background .2s, transform .2s; }
-    .info-card .info-item i { margin: 0; }
-    .info-card .info-item a { word-break: normal; overflow-wrap: anywhere; flex: 1; }
-    .info-card .info-item.is-link::after { content: '\2197'; margin-left: auto; color: var(--muted); font-size: .85rem; transition: color .2s, transform .2s; }
-    .info-card .info-item.is-link:hover { background: rgba(79,142,247,.08); transform: translateX(3px); }
-    .info-card .info-item.is-link:hover::after { color: var(--cyan); transform: translate(2px,-2px); }
-    @media (max-width: 480px) { .about-focus { grid-template-columns: 1fr; } .stat-num { font-size: 1.55rem; } }
+    .about-lead { font-size: clamp(1.15rem, 2.6vw, 1.55rem); line-height: 1.55; max-width: 44rem; }
+    .about-list { list-style: none; padding: 0; margin: 1.8rem 0; max-width: 44rem; }
+    .about-list li { display: flex; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--border); }
+    .about-list i { color: var(--cyan); font-size: 1.25rem; }
+    .about-list b { display: inline-block; min-width: 7rem; margin-right: .5rem; }
 
     /* == SKILLS == */
     #skills { background: var(--bg); }
-    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-    @media (max-width: 768px) { .skills-grid { grid-template-columns: 1fr; } }
-    .skill-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px; padding: 1.5rem;
-      transition: border-color .3s;
-    }
-    .skill-group:hover { border-color: var(--cyan); }
-    .skill-group-title {
-      font-family: var(--font-mono); color: var(--cyan);
-      font-size: .8rem; letter-spacing: .15em;
-      text-transform: uppercase; margin-bottom: 1rem;
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .skill-tag {
-      display: inline-flex; align-items: center; gap: .35rem;
-      background: rgba(79,142,247,.08);
-      border: 1px solid rgba(79,142,247,.25);
-      color: var(--cyan); font-family: var(--font-mono);
-      font-size: .78rem; padding: .3rem .75rem; border-radius: 3px;
-      transition: background .2s, border-color .2s;
-    }
-    .skill-tag i { font-size: .82rem; opacity: .85; }
-    .skill-tag:hover { background: rgba(79,142,247,.16); border-color: rgba(79,142,247,.45); }
+    .skill-tabs { display: inline-flex; gap: .25rem; padding: .25rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); margin-bottom: 1.5rem; }
+    .skill-tabs button { border: 0; background: none; color: var(--muted); font: 600 .85rem var(--font-display); padding: .55rem 1.1rem; border-radius: 999px; cursor: pointer; }
+    .skill-tabs button[aria-pressed="true"] { background: var(--cyan); color: var(--bg); }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: .7rem; list-style: none; padding: 0; }
+    .tiles[hidden] { display: none; }
+    .tiles li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 100px; padding: .8rem .4rem; text-align: center; font-size: .8rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; transition: transform .2s, border-color .2s; }
+    .tiles li:hover { transform: translateY(-4px); border-color: var(--cyan); }
+    .tiles img { width: 36px; height: 36px; }
+    .tiles i { font-size: 2.1rem; line-height: 1; color: var(--cyan); }
+    :root:not(.light-mode) .tiles img.mono { filter: invert(1); }
 
     /* == EXPERIENCE == */
     #experience { background: var(--surface); }
@@ -605,6 +523,32 @@
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: var(--bg); }
     ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
+    /* == PARALLAX HERO == */
+    .hero-photo { overflow: hidden; }
+    .hero-photo img { transform: translate3d(0, calc(var(--y, 0) * .3px), 0) scale(calc(1 + var(--p, 0) * .15)); }
+    #hero .container { transform: translate3d(0, calc(var(--y, 0) * -.2px), 0); opacity: calc(1.15 - var(--p, 0) * 1.3); }
+    .exp-more { display: none; }
+
+    /* == COMPACT MOBILE == */
+    @media (max-width: 640px) {
+      section { padding: 3rem 1.25rem; }
+      #hero { padding-top: 4.5rem; padding-bottom: 2rem; }
+      .hero-photo { height: 40svh; min-height: 240px; }
+      .hero-btns { flex-direction: row; }
+      .section-title { margin-bottom: 1.3rem; }
+      .section-subtitle { margin-top: -.8rem; }
+      .about-list b { display: block; }
+      .tiles { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+      .tiles li { min-height: 88px; font-size: .72rem; }
+      .exp-card { padding: 1.2rem; margin-bottom: .8rem; }
+      .exp-card::before { height: 100%; opacity: .15; }
+      .exp-card:not(.open) .exp-desc, .exp-card:not(.open) .exp-tags { display: none; }
+      .exp-more { display: inline-block; background: none; border: 0; padding: .4rem 0 0; color: var(--cyan); font: 600 .8rem var(--font-display); }
+      .projects-grid, .comp-list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .8rem; padding-bottom: .8rem; }
+      .proj-card { flex: 0 0 85%; scroll-snap-align: start; }
+      .proj-card.hidden { display: none; }
+      .comp-item { flex: 0 0 82%; height: 260px; scroll-snap-align: start; }
+    }
   </style>
 </head>
 <body>
@@ -668,41 +612,16 @@
 <!-- == ABOUT == -->
 <section id="about">
   <div class="container">
-    <p class="section-label reveal">01 // About</p>
-    <h2 class="section-title reveal">Who I Am</h2>
-    <div class="about-grid">
-      <div class="about-left">
-        <div class="about-text reveal">
-          <p>I'm a <strong class="about-strong">BS Information Technology</strong> student at PUP Sto. Tomas, focused on <strong class="about-strong">project management</strong> and product delivery.</p>
-          <br/>
-          <p>I like turning ideas into working products by planning clearly, coordinating teams, and keeping delivery on track. Currently <strong class="about-strong">VP for External Affairs</strong> at PUP STC Computer Society and Co-Founder of <strong class="about-strong">LIQ Solutions</strong>.</p>
-        </div>
-
-        <div class="about-focus">
-          <div class="focus-card reveal"><span class="focus-ico"><i class="bi bi-kanban"></i></span><div><p class="focus-title">Project Management</p><p class="focus-desc">Planning, scope, and on-time delivery.</p></div></div>
-          <div class="focus-card reveal" style="transition-delay:.08s"><span class="focus-ico"><i class="bi bi-people"></i></span><div><p class="focus-title">Team Leadership</p><p class="focus-desc">Coordinating people and momentum.</p></div></div>
-          <div class="focus-card reveal" style="transition-delay:.16s"><span class="focus-ico"><i class="bi bi-lightbulb"></i></span><div><p class="focus-title">Product &amp; Strategy</p><p class="focus-desc">Turning needs into clear plans.</p></div></div>
-          <div class="focus-card reveal" style="transition-delay:.24s"><span class="focus-ico"><i class="bi bi-megaphone"></i></span><div><p class="focus-title">Stakeholder Comms</p><p class="focus-desc">Aligning sponsors, teams, and partners.</p></div></div>
-        </div>
-
-        <div class="about-stats reveal">
-          <div class="stat"><p class="stat-num"><span data-count="exp-card">0</span></p><p class="stat-label">Leadership Roles</p></div>
-          <div class="stat"><p class="stat-num">13<sup>+</sup></p><p class="stat-label">Projects Delivered</p></div>
-          <div class="stat"><p class="stat-num"><span data-count="skill-tag">0</span></p><p class="stat-label">Skills &amp; Tools</p></div>
-        </div>
-      </div>
-
-      <div class="info-card reveal">
-        <div class="info-head"><span class="info-head-title">// Get in touch</span><span class="info-head-dot" aria-hidden="true"></span></div>
-        <div class="info-list">
-          <div class="info-item"><i class="bi bi-geo-alt"></i><span>PUP &ndash; Sto. Tomas Campus, Philippines</span></div>
-          <div class="info-item is-link"><i class="bi bi-envelope"></i><a href="mailto:mabalotmarckjedrick@gmail.com">mabalotmarckjedrick@gmail.com</a></div>
-          <div class="info-item is-link"><i class="bi bi-github"></i><a href="https://github.com/MarckJedrickMabalot" target="_blank" rel="noopener">github.com/MarckJedrickMabalot</a></div>
-          <div class="info-item is-link"><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/marck-jedrick-mabalot-145821403/" target="_blank" rel="noopener">linkedin.com/in/marck-jedrick-mabalot</a></div>
-          <div class="info-item is-link"><i class="bi bi-facebook"></i><a href="https://www.facebook.com/MarckJedSM" target="_blank" rel="noopener">facebook.com/MarckJedSM</a></div>
-          <div class="info-item is-link"><i class="bi bi-instagram"></i><a href="https://www.instagram.com/attex.h/" target="_blank" rel="noopener">instagram.com/attex.h</a></div>
-        </div>
-      </div>
+    <h2 class="section-title reveal">About me</h2>
+    <p class="about-lead reveal">I'm an IT student at PUP Sto. Tomas who helps teams turn ideas into working products.</p>
+    <ul class="about-list reveal">
+      <li><i class="bi bi-kanban" aria-hidden="true"></i><div><b>I plan</b>Scope, tasks and timelines.</div></li>
+      <li><i class="bi bi-people" aria-hidden="true"></i><div><b>I lead</b>VP for External Affairs at PUP STC Computer Society.</div></li>
+      <li><i class="bi bi-rocket-takeoff" aria-hidden="true"></i><div><b>I build</b>Co-Founder and Project Manager at LIQ Solutions.</div></li>
+    </ul>
+    <div class="hero-btns reveal" style="margin-top:0">
+      <a class="hero-btn hero-btn-primary" href="mailto:mabalotmarckjedrick@gmail.com">Email me</a>
+      <a class="hero-btn hero-btn-ghost" href="https://www.linkedin.com/in/marck-jedrick-mabalot-145821403/" target="_blank" rel="noopener">View LinkedIn</a>
     </div>
   </div>
 </section>
@@ -710,46 +629,40 @@
 <!-- == SKILLS == -->
 <section id="skills">
   <div class="container">
-    <p class="section-label reveal">02 // Skills</p>
-    <h2 class="section-title reveal">How I Work</h2>
-    <div class="skills-grid">
-      <div class="skill-group reveal">
-        <p class="skill-group-title"><i class="bi bi-kanban"></i> &nbsp;Project Management</p>
-        <div class="skill-tags">
-          <span class="skill-tag"><i class="bi bi-list-task"></i> Agile / Scrum</span>
-          <span class="skill-tag"><i class="bi bi-diagram-3"></i> Trello</span>
-          <span class="skill-tag"><i class="bi bi-columns-gap"></i> GitHub Projects</span>
-          <span class="skill-tag"><i class="bi bi-calendar3"></i> Sprint Planning</span>
-          <span class="skill-tag"><i class="bi bi-bar-chart-steps"></i> Gantt Charts</span>
-          <span class="skill-tag"><i class="bi bi-people"></i> Team Coordination</span>
-          <span class="skill-tag"><i class="bi bi-geo-alt"></i> Scope &amp; Risk Management</span>
-          <span class="skill-tag"><i class="bi bi-chat-dots"></i> Stakeholder Communication</span>
-          <span class="skill-tag"><i class="bi bi-clipboard-check"></i> Deliverable Tracking</span>
-        </div>
-      </div>
-
-      <div class="skill-group reveal">
-        <p class="skill-group-title"><i class="bi bi-code-slash"></i> &nbsp;Programming &amp; Development</p>
-        <div class="skill-tags">
-          <span class="skill-tag"><i class="bi bi-filetype-py"></i> Python</span>
-          <span class="skill-tag"><i class="bi bi-filetype-html"></i> HTML/CSS</span>
-          <span class="skill-tag"><i class="bi bi-filetype-js"></i> JavaScript</span>
-          <span class="skill-tag"><i class="bi bi-filetype-jsx"></i> React.js</span>
-          <span class="skill-tag"><i class="bi bi-filetype-php"></i> PHP</span>
-          <span class="skill-tag"><i class="bi bi-code-square"></i> C++</span>
-          <span class="skill-tag"><i class="bi bi-code-square"></i> Turbo C</span>
-          <span class="skill-tag"><i class="bi bi-database"></i> MySQL</span>
-          <span class="skill-tag"><i class="bi bi-database"></i> PostgreSQL</span>
-        </div>
-      </div>
+    <h2 class="section-title reveal">Skills and tools</h2>
+    <div class="skill-tabs" role="group" aria-label="Skill category">
+      <button type="button" data-tab="pm" aria-pressed="true">Project management</button>
+      <button type="button" data-tab="dev" aria-pressed="false">Programming</button>
     </div>
+    <ul class="tiles" id="tab-pm">
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/trello/trello-original.svg" alt="" loading="lazy">Trello</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/github/github-original.svg" alt="" loading="lazy" class=mono>GitHub Projects</li>
+        <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Agile / Scrum</li>
+        <li><i class="bi bi-calendar3" aria-hidden="true"></i>Sprint Planning</li>
+        <li><i class="bi bi-bar-chart-steps" aria-hidden="true"></i>Gantt Charts</li>
+        <li><i class="bi bi-people" aria-hidden="true"></i>Team Coordination</li>
+        <li><i class="bi bi-shield-check" aria-hidden="true"></i>Scope &amp; Risk</li>
+        <li><i class="bi bi-chat-dots" aria-hidden="true"></i>Stakeholder Comms</li>
+        <li><i class="bi bi-clipboard-check" aria-hidden="true"></i>Deliverable Tracking</li>
+    </ul>
+    <ul class="tiles" id="tab-dev" hidden>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/python/python-original.svg" alt="" loading="lazy">Python</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy">HTML</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/css3/css3-original.svg" alt="" loading="lazy">CSS</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy">JavaScript</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/react/react-original.svg" alt="" loading="lazy">React</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/php/php-original.svg" alt="" loading="lazy">PHP</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy">C++</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/c/c-original.svg" alt="" loading="lazy">Turbo C</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/mysql/mysql-original.svg" alt="" loading="lazy">MySQL</li>
+        <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy">PostgreSQL</li>
+    </ul>
   </div>
 </section>
 
 <!-- == EXPERIENCE == -->
 <section id="experience">
   <div class="container">
-    <p class="section-label reveal">03 // Experience</p>
     <h2 class="section-title reveal">Work &amp; Leadership</h2>
 
     <div class="exp-card reveal" style="--exp-img:url('Assets/Images/experience/exp-bg-vp.jpg'); --exp-pos:center 55%;">
@@ -844,7 +757,6 @@
 <!-- == PROJECTS == -->
 <section id="projects">
   <div class="container">
-    <p class="section-label reveal">04 // Projects</p>
     <h2 class="section-title reveal">Selected Work</h2>
     <p class="section-subtitle reveal">Four highlights &mdash; the full archive is on the <a href="projects.html">Projects page</a>.</p>
     <div class="project-filter-bar reveal">
@@ -935,7 +847,6 @@
 <!-- == COMPETITIONS == -->
 <section id="competitions">
   <div class="container">
-    <p class="section-label reveal">05 // Competitions</p>
     <h2 class="section-title reveal">Achievements &amp; Competitions</h2>
     <div class="comp-list">
 
@@ -1187,6 +1098,44 @@
     });
   }, { threshold: .6 });
   nums.forEach(n => io.observe(n));
+})();
+</script>
+<script>
+// Skill tabs
+const tabs = document.querySelectorAll('.skill-tabs button');
+tabs.forEach(b => b.addEventListener('click', () => tabs.forEach(t => {
+  t.setAttribute('aria-pressed', String(t === b));
+  document.getElementById('tab-' + t.dataset.tab).hidden = t !== b;
+})));
+
+// Mobile: collapse experience details
+document.querySelectorAll('.exp-card .exp-body').forEach(body => {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'exp-more'; btn.textContent = 'Show details';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', () => {
+    const open = btn.closest('.exp-card').classList.toggle('open');
+    btn.textContent = open ? 'Hide details' : 'Show details';
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  body.querySelector('.exp-org').after(btn);
+});
+
+// Hero parallax
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hero = document.getElementById('hero');
+  let waiting = false;
+  function update() {
+    const y = Math.min(window.scrollY, hero.offsetHeight);
+    hero.style.setProperty('--y', y);
+    hero.style.setProperty('--p', y / hero.offsetHeight);
+    waiting = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 })();
 </script>
 </body>
